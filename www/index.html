@@ -96,9 +96,7 @@
       --badge-done-fg: #A7F3D0;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -113,25 +111,10 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      padding: 0;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .font-serif {
-      font-family: 'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', Georgia, serif;
-    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; padding: 0; }
+    .hidden { display: none !important; }
+    .font-serif { font-family: 'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', Georgia, serif; }
 
     .app-shell {
       display: flex;
@@ -142,7 +125,6 @@
       overflow: hidden;
     }
 
-    /* Inline SVG icon helper */
     .ico {
       display: inline-flex;
       align-items: center;
@@ -163,14 +145,12 @@
     .ico-sm { width: 13px; height: 13px; }
     .ico-xs { width: 11px; height: 11px; }
     .ico-lg { width: 17px; height: 17px; }
-    .ico-xl { width: 30px; height: 30px; }
 
-    /* Scrollbars */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
 
-    /* Top Header */
+    /* Header */
     .topbar {
       height: 56px;
       flex-shrink: 0;
@@ -183,22 +163,18 @@
       gap: 8px;
       z-index: 30;
     }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .brand-btn {
       display: flex;
       align-items: center;
       gap: 8px;
       min-width: 0;
       text-align: left;
+      padding: 4px 6px;
+      border-radius: 10px;
+      transition: background-color 0.15s;
     }
-
+    .brand-btn:hover { background-color: var(--hover-bg); }
     .brand-mark {
       width: 30px;
       height: 30px;
@@ -210,21 +186,15 @@
       justify-content: center;
       flex-shrink: 0;
     }
-
     .brand-title {
       font-size: 14px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 170px;
+      max-width: 175px;
     }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
+    .brand-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
 
     .nav-tabs {
       display: flex;
@@ -236,7 +206,6 @@
       border: 1px solid var(--border);
       flex-shrink: 0;
     }
-
     .tab-btn {
       display: inline-flex;
       align-items: center;
@@ -249,23 +218,10 @@
       white-space: nowrap;
       transition: background-color 0.15s, color 0.15s;
     }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active { background-color: var(--accent-soft); color: var(--accent); font-weight: 600; }
 
-    .tab-btn:hover {
-      color: var(--text-primary);
-    }
-
-    .tab-btn.active {
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     /* Buttons */
     .btn {
@@ -283,100 +239,27 @@
       transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
       white-space: nowrap;
     }
-    .btn:hover {
-      border-color: var(--border-strong);
-      background-color: var(--bg-elevated);
-    }
-
-    .btn-elevated {
-      background-color: var(--bg-elevated);
-    }
-
-    .btn-icon {
-      padding: 7px;
-      color: var(--text-secondary);
-    }
-
-    .btn-accent {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-fg);
-    }
-    .btn-accent:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .btn-soft {
-      background-color: var(--accent-soft);
-      border-color: transparent;
-      color: var(--accent);
-    }
-    .btn-soft:hover {
-      opacity: 0.9;
-    }
-
-    .btn-danger-ghost {
-      border-color: transparent;
-      background: transparent;
-      color: var(--danger);
-      padding: 6px 10px;
-    }
-    .btn-danger-ghost:hover {
-      background-color: var(--danger-soft);
-    }
-
-    .btn-danger-solid {
-      background-color: var(--danger);
-      border-color: var(--danger);
-      color: #FFFFFF;
-    }
+    .btn:hover { border-color: var(--border-strong); background-color: var(--bg-elevated); }
+    .btn-elevated { background-color: var(--bg-elevated); }
+    .btn-icon { padding: 7px; color: var(--text-secondary); }
+    .btn-accent { background-color: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+    .btn-accent:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-soft { background-color: var(--accent-soft); border-color: transparent; color: var(--accent); }
+    .btn-soft:hover { opacity: 0.9; }
+    .btn-danger-ghost { border-color: transparent; background: transparent; color: var(--danger); padding: 6px 10px; }
+    .btn-danger-ghost:hover { background-color: var(--danger-soft); }
+    .btn-danger-solid { background-color: var(--danger); border-color: var(--danger); color: #FFFFFF; }
 
     /* Workspace */
-    .workspace {
-      flex: 1;
-      display: flex;
-      min-height: 0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .view-section {
-      flex: 1;
-      display: flex;
-      min-width: 0;
-      min-height: 0;
-    }
-
-    .view-scroll {
-      flex: 1;
-      flex-direction: column;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 24px 20px 40px;
-    }
-
-    .container-lg {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .container-xl {
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
+    .workspace { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidden; }
+    .view-section { flex: 1; display: flex; min-width: 0; min-height: 0; }
+    .view-scroll { flex: 1; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 24px 20px 40px; }
+    .container-lg { width: 100%; max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .container-xl { width: 100%; max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
 
     /* Sidebar */
     .sidebar {
-      width: 260px;
+      width: 262px;
       flex-shrink: 0;
       background-color: var(--bg-panel);
       border-right: 1px solid var(--border);
@@ -385,9 +268,30 @@
       min-height: 0;
       z-index: 35;
     }
-
+    .sidebar-novel-bar {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--bg-elevated);
+    }
+    .novel-switch-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+      text-align: left;
+      padding: 4px 6px;
+      border-radius: 8px;
+      transition: background-color 0.15s;
+    }
+    .novel-switch-btn:hover { background-color: var(--hover-bg); }
+    .novel-color-bar { width: 4px; height: 26px; border-radius: 99px; flex-shrink: 0; }
     .sidebar-head {
-      padding: 12px 14px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -396,7 +300,6 @@
       font-weight: 600;
       color: var(--text-secondary);
     }
-
     .chapter-list {
       flex: 1;
       overflow-y: auto;
@@ -406,7 +309,6 @@
       flex-direction: column;
       gap: 6px;
     }
-
     .chapter-item {
       border-radius: 12px;
       padding: 10px 11px;
@@ -414,87 +316,25 @@
       cursor: pointer;
       transition: background-color 0.15s, border-color 0.15s;
     }
-    .chapter-item:hover {
-      background-color: var(--hover-bg);
-    }
+    .chapter-item:hover { background-color: var(--hover-bg); }
     .chapter-item.active {
       background-color: var(--bg-surface);
       border-color: var(--border-strong);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
-
-    .chapter-item-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .chapter-item-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .chapter-item-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 3px;
-    }
-
-    .chapter-num {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .chapter-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .chapter-item.active .chapter-name {
-      color: var(--text-primary);
-    }
-
-    .chapter-actions {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      flex-shrink: 0;
-      opacity: 0.35;
-      transition: opacity 0.15s;
-    }
-    .chapter-item:hover .chapter-actions,
-    .chapter-item.active .chapter-actions {
-      opacity: 1;
-    }
-    .chapter-act-btn {
-      padding: 3px;
-      border-radius: 5px;
-      color: var(--text-secondary);
-    }
-    .chapter-act-btn:hover {
-      background-color: var(--hover-bg);
-      color: var(--text-primary);
-    }
-    .chapter-act-btn.del:hover {
-      background-color: var(--danger-soft);
-      color: var(--danger);
-    }
-    .chapter-act-btn:disabled {
-      opacity: 0.25;
-      pointer-events: none;
-    }
-
-    .chapter-count {
-      margin-top: 6px;
-      font-size: 10px;
-      color: var(--text-muted);
-    }
+    .chapter-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .chapter-item-info { min-width: 0; flex: 1; }
+    .chapter-item-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .chapter-num { font-size: 10px; font-weight: 600; color: var(--text-muted); }
+    .chapter-name { font-size: 13px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chapter-item.active .chapter-name { color: var(--text-primary); }
+    .chapter-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; opacity: 0.35; transition: opacity 0.15s; }
+    .chapter-item:hover .chapter-actions, .chapter-item.active .chapter-actions { opacity: 1; }
+    .chapter-act-btn { padding: 3px; border-radius: 5px; color: var(--text-secondary); }
+    .chapter-act-btn:hover { background-color: var(--hover-bg); color: var(--text-primary); }
+    .chapter-act-btn.del:hover { background-color: var(--danger-soft); color: var(--danger); }
+    .chapter-act-btn:disabled { opacity: 0.25; pointer-events: none; }
+    .chapter-count { margin-top: 6px; font-size: 10px; color: var(--text-muted); }
 
     .sidebar-foot {
       padding: 12px;
@@ -505,57 +345,21 @@
       font-size: 11px;
       color: var(--text-muted);
     }
+    .sidebar-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .sidebar-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background-color: #A8A29E; flex-shrink: 0; }
+    .sync-dot.on { background-color: #059669; }
 
-    .sidebar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .sidebar-btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    .sync-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: #A8A29E;
-      flex-shrink: 0;
-    }
-    .sync-dot.on {
-      background-color: #059669;
-    }
-
-    /* Status Badges */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 7px;
-      border-radius: 99px;
-      font-size: 10px;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    /* Badges */
+    .badge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 99px; font-size: 10px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
     .badge-idea { background-color: var(--badge-idea-bg); color: var(--badge-idea-fg); }
     .badge-draft { background-color: var(--badge-draft-bg); color: var(--badge-draft-fg); }
     .badge-revise { background-color: var(--badge-revise-bg); color: var(--badge-revise-fg); }
     .badge-done { background-color: var(--badge-done-bg); color: var(--badge-done-fg); }
     .badge-accent { background-color: var(--accent-soft); color: var(--accent); }
 
-    /* Editor Column */
-    .editor-main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      min-height: 0;
-    }
-
+    /* Editor */
+    .editor-main { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
     .editor-toolbar {
       padding: 8px 18px;
       border-bottom: 1px solid var(--border);
@@ -567,18 +371,8 @@
       flex-wrap: wrap;
       flex-shrink: 0;
     }
-
-    .toolbar-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .dropdown-wrap {
-      position: relative;
-    }
-
+    .toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .dropdown-wrap { position: relative; }
     .dropdown-menu {
       position: absolute;
       left: 0;
@@ -594,46 +388,13 @@
       flex-direction: column;
       gap: 2px;
     }
+    .dropdown-item { width: 100%; text-align: left; padding: 9px 10px; border-radius: 8px; display: flex; flex-direction: column; gap: 2px; }
+    .dropdown-item:hover { background-color: var(--hover-bg); }
+    .dropdown-item strong { font-size: 12px; color: var(--text-primary); }
+    .dropdown-item span { font-size: 11px; color: var(--text-muted); }
+    .select-input { font-size: 12px; padding: 6px 9px; border-radius: 9px; border: 1px solid var(--border); background-color: var(--bg-surface); color: var(--text-secondary); outline: none; }
 
-    .dropdown-item {
-      width: 100%;
-      text-align: left;
-      padding: 9px 10px;
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .dropdown-item:hover {
-      background-color: var(--hover-bg);
-    }
-    .dropdown-item strong {
-      font-size: 12px;
-      color: var(--text-primary);
-    }
-    .dropdown-item span {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .select-input {
-      font-size: 12px;
-      padding: 6px 9px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background-color: var(--bg-surface);
-      color: var(--text-secondary);
-      outline: none;
-    }
-
-    /* Manuscript */
-    .manuscript-scroll {
-      flex: 1;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 28px 20px 44px;
-    }
-
+    .manuscript-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 28px 20px 44px; }
     .manuscript-sheet {
       max-width: 740px;
       width: 100%;
@@ -647,27 +408,9 @@
       display: flex;
       flex-direction: column;
     }
-
-    .sheet-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .sheet-ep {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-    }
-
-    .sheet-font-badge {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
+    .sheet-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .sheet-ep { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: var(--text-muted); }
+    .sheet-font-badge { font-size: 11px; color: var(--text-muted); }
     .chapter-title-input {
       font-family: var(--editor-font);
       font-size: 26px;
@@ -681,7 +424,6 @@
       padding: 0 0 14px;
       margin-bottom: 24px;
     }
-
     #manuscript-editor {
       font-family: var(--editor-font);
       font-size: var(--editor-size);
@@ -695,7 +437,6 @@
       -webkit-user-select: text;
       user-select: text;
     }
-
     #manuscript-editor p {
       margin: 0 0 var(--editor-para-gap) 0;
       text-indent: var(--editor-indent);
@@ -705,12 +446,7 @@
       color: inherit !important;
       background: transparent !important;
     }
-
-    #manuscript-editor p.is-empty-line {
-      text-indent: 0;
-      min-height: calc(var(--editor-size) * 1.1);
-    }
-
+    #manuscript-editor p.is-empty-line { text-indent: 0; min-height: calc(var(--editor-size) * 1.1); }
     #manuscript-editor * {
       font-family: inherit !important;
       font-size: inherit !important;
@@ -720,16 +456,13 @@
       font-weight: 400 !important;
       font-style: normal !important;
     }
-
-    #manuscript-editor:empty::before,
-    #manuscript-editor.is-blank::before {
+    #manuscript-editor:empty::before, #manuscript-editor.is-blank::before {
       content: attr(data-placeholder);
       color: var(--text-muted);
       pointer-events: none;
       display: block;
     }
 
-    /* Status Footer */
     .statusbar {
       height: 40px;
       flex-shrink: 0;
@@ -743,107 +476,49 @@
       font-size: 11px;
       color: var(--text-secondary);
     }
+    .stats-left { display: flex; align-items: center; gap: 16px; overflow-x: auto; white-space: nowrap; }
+    .stats-left strong { color: var(--text-primary); font-weight: 600; }
+    .goal-btn { display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 11px; color: var(--text-muted); }
+    .goal-track { width: 78px; height: 6px; border-radius: 99px; background-color: var(--bg-panel); border: 1px solid var(--border); overflow: hidden; }
+    .goal-fill { height: 100%; border-radius: 99px; background-color: var(--accent); transition: width 0.25s ease; }
 
-    .stats-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-    .stats-left strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
+    /* Headers / Filters */
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .page-header h1 { margin: 0; font-size: 22px; font-weight: 700; }
+    .page-header p { margin: 4px 0 0; font-size: 13px; color: var(--text-secondary); }
+    .filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .filter-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .search-box { position: relative; width: 240px; max-width: 100%; }
+    .search-box .ico { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+    .search-input { width: 100%; padding: 7px 11px 7px 32px; border-radius: 9px; border: 1px solid var(--border); background-color: var(--bg-surface); font-size: 12px; outline: none; }
+    .search-input:focus { border-color: var(--accent); }
 
-    .goal-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-      font-size: 11px;
-      color: var(--text-muted);
+    /* Bookshelf Grid */
+    .novel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
-
-    .goal-track {
-      width: 78px;
-      height: 6px;
-      border-radius: 99px;
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-    .goal-fill {
-      height: 100%;
-      border-radius: 99px;
-      background-color: var(--accent);
-      transition: width 0.25s ease;
-    }
-
-    /* Characters & Plot headers */
-    .page-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .page-header h1 {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 700;
-    }
-    .page-header p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    .filter-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .filter-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .search-box {
-      position: relative;
-      width: 240px;
-      max-width: 100%;
-    }
-    .search-box .ico {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-    }
-    .search-input {
-      width: 100%;
-      padding: 7px 11px 7px 32px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
+    .novel-card {
       background-color: var(--bg-surface);
-      font-size: 12px;
-      outline: none;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
     }
-    .search-input:focus {
-      border-color: var(--accent);
-    }
+    .novel-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .novel-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .novel-spine { width: 10px; flex-shrink: 0; }
+    .novel-card-body { flex: 1; min-width: 0; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .novel-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .novel-card h4 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .novel-card-stats { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--text-secondary); flex-wrap: wrap; }
+    .novel-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 10px; color: var(--text-muted); }
 
     /* Character Cards */
-    .char-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
+    .char-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .char-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
@@ -855,308 +530,51 @@
       gap: 12px;
       transition: transform 0.15s, border-color 0.15s;
     }
-    .char-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-
-    .char-card-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .char-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-      font-size: 19px;
-      font-weight: 700;
-    }
-
-    .char-name-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-    .char-name-row h3 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .char-meta {
-      margin: 3px 0 0;
-      font-size: 11px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .char-tagline {
-      margin: 0;
-      font-size: 12px;
-      line-height: 1.55;
-      color: var(--text-secondary);
-      min-height: 36px;
-    }
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .trait-pill {
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 10px;
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-    }
-    .char-speech {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 11px;
-      color: var(--text-muted);
-      font-style: italic;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 44px 20px;
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 13px;
-    }
+    .char-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .char-card-top { display: flex; align-items: flex-start; gap: 12px; }
+    .char-avatar { width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 19px; font-weight: 700; }
+    .char-name-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .char-name-row h3 { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .char-meta { margin: 3px 0 0; font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .char-tagline { margin: 0; font-size: 12px; line-height: 1.55; color: var(--text-secondary); min-height: 36px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .trait-pill { padding: 2px 8px; border-radius: 99px; font-size: 10px; background-color: var(--bg-panel); border: 1px solid var(--border); color: var(--text-secondary); }
+    .char-speech { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .empty-state { grid-column: 1 / -1; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 44px 20px; text-align: center; color: var(--text-secondary); font-size: 13px; }
 
     /* Plot */
-    .segmented {
-      display: inline-flex;
-      padding: 3px;
-      border-radius: 9px;
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border);
-    }
-    .seg-btn {
-      padding: 5px 11px;
-      border-radius: 7px;
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-    .seg-btn.active {
-      background-color: var(--bg-surface);
-      color: var(--text-primary);
-      font-weight: 600;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    }
+    .segmented { display: inline-flex; padding: 3px; border-radius: 9px; background-color: var(--bg-panel); border: 1px solid var(--border); }
+    .seg-btn { padding: 5px 11px; border-radius: 7px; font-size: 12px; color: var(--text-secondary); }
+    .seg-btn.active { background-color: var(--bg-surface); color: var(--text-primary); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+    .logline-bar { background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .logline-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent); flex-shrink: 0; }
+    .logline-input { flex: 1; min-width: 200px; background: transparent; border: none; border-bottom: 1px solid transparent; outline: none; font-size: 14px; padding: 2px 0; }
+    .logline-input:focus { border-bottom-color: var(--accent); }
+    .plot-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .plot-column { background-color: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 240px; transition: background-color 0.15s, border-color 0.15s; }
+    .plot-column.drag-over { background-color: var(--accent-soft); border-color: var(--accent); }
+    .plot-col-head { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 8px; border-bottom: 1px solid var(--border); }
+    .plot-col-title { display: flex; align-items: center; gap: 7px; }
+    .act-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .plot-col-title strong { font-size: 14px; }
+    .plot-col-title span { font-size: 11px; color: var(--text-muted); }
+    .plot-cards { display: flex; flex-direction: column; gap: 9px; }
+    .plot-card { background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03); transition: transform 0.15s, border-color 0.15s; }
+    .plot-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .plot-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .plot-card h4 { margin: 0; font-size: 13px; line-height: 1.4; font-weight: 700; }
+    .plot-card p { margin: 0; font-size: 11px; line-height: 1.55; color: var(--text-secondary); }
+    .plot-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .char-pill { padding: 2px 7px; border-radius: 99px; font-size: 10px; font-weight: 500; color: #FFFFFF; }
+    .jump-btn { display: inline-flex; align-items: center; gap: 2px; font-size: 10px; font-weight: 600; color: var(--accent); }
+    .jump-btn:hover { text-decoration: underline; }
+    .plot-drop-empty { text-align: center; padding: 28px 10px; font-size: 11px; color: var(--text-muted); border: 1px dashed var(--border-strong); border-radius: 12px; }
+    .plot-list { display: flex; flex-direction: column; gap: 10px; }
+    .plot-list-row { background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; cursor: pointer; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .plot-list-row:hover { border-color: var(--border-strong); }
+    .act-circle { width: 28px; height: 28px; border-radius: 50%; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-    .logline-bar {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .logline-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-    .logline-input {
-      flex: 1;
-      min-width: 200px;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid transparent;
-      outline: none;
-      font-size: 14px;
-      padding: 2px 0;
-    }
-    .logline-input:focus {
-      border-bottom-color: var(--accent);
-    }
-
-    .plot-board {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      align-items: start;
-    }
-
-    .plot-column {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 240px;
-      transition: background-color 0.15s, border-color 0.15s;
-    }
-    .plot-column.drag-over {
-      background-color: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .plot-col-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2px 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .plot-col-title {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .act-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .plot-col-title strong {
-      font-size: 14px;
-    }
-    .plot-col-title span {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .plot-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .plot-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-      transition: transform 0.15s, border-color 0.15s;
-    }
-    .plot-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-    .plot-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .plot-card h4 {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.4;
-      font-weight: 700;
-    }
-    .plot-card p {
-      margin: 0;
-      font-size: 11px;
-      line-height: 1.55;
-      color: var(--text-secondary);
-    }
-    .plot-card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .char-pill {
-      padding: 2px 7px;
-      border-radius: 99px;
-      font-size: 10px;
-      font-weight: 500;
-      color: #FFFFFF;
-    }
-
-    .jump-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--accent);
-    }
-    .jump-btn:hover {
-      text-decoration: underline;
-    }
-
-    .plot-drop-empty {
-      text-align: center;
-      padding: 28px 10px;
-      font-size: 11px;
-      color: var(--text-muted);
-      border: 1px dashed var(--border-strong);
-      border-radius: 12px;
-    }
-
-    .plot-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .plot-list-row {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .plot-list-row:hover {
-      border-color: var(--border-strong);
-    }
-    .act-circle {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* Typography Popover */
+    /* Popover */
     .popover {
       position: fixed;
       top: 64px;
@@ -1175,226 +593,58 @@
       flex-direction: column;
       gap: 14px;
     }
-    .popover-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .popover-head h3 {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .font-list {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .font-opt {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background-color: var(--bg-surface);
-      font-size: 14px;
-    }
-    .font-opt.active {
-      background-color: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .font-opt small {
-      font-size: 10px;
-      color: var(--text-muted);
-    }
+    .popover-head { display: flex; align-items: center; justify-content: space-between; }
+    .popover-head h3 { margin: 0; font-size: 14px; font-weight: 700; }
+    .font-list { display: flex; flex-direction: column; gap: 5px; }
+    .font-opt { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border); background-color: var(--bg-surface); font-size: 14px; }
+    .font-opt.active { background-color: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .font-opt small { font-size: 10px; color: var(--text-muted); }
+    .pop-divider { border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .slider-label { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px; color: var(--text-secondary); }
+    .slider-label strong { color: var(--text-primary); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; cursor: pointer; }
+    .toggle-row input { accent-color: var(--accent); width: 16px; height: 16px; }
 
-    .pop-divider {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; background-color: var(--backdrop); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-card { width: 100%; max-width: 640px; max-height: 90dvh; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-pop); display: flex; flex-direction: column; overflow: hidden; }
+    .modal-card.lg { max-width: 780px; }
+    .modal-card.sm { max-width: 460px; }
+    .modal-card.md { max-width: 520px; }
+    .modal-card.xs { max-width: 360px; padding: 20px; gap: 16px; }
+    .modal-head { padding: 15px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
+    .modal-body { padding: 18px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 14px; }
+    .modal-foot { padding: 12px 18px; border-top: 1px solid var(--border); background-color: var(--bg-elevated); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+    .field input[type="text"], .field input[type="number"], .field select, .field textarea {
+      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border); background-color: var(--bg-elevated); font-size: 13px; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .field textarea { resize: vertical; line-height: 1.5; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid-3 { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+    .color-dots { display: flex; align-items: center; gap: 8px; padding-top: 6px; }
+    .color-dot-btn { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; transition: transform 0.12s; }
+    .color-dot-btn.active { transform: scale(1.15); border-color: var(--text-primary); }
+    .sync-box { border-radius: 12px; border: 1px solid var(--border); background-color: var(--bg-elevated); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn { padding: 5px 11px; border-radius: 99px; font-size: 12px; border: 1px solid var(--border); background-color: var(--bg-elevated); color: var(--text-secondary); }
+    .chip-btn.active { color: #FFFFFF; border-color: transparent; }
+
+    .new-novel-form {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .slider-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      margin-bottom: 3px;
-      color: var(--text-secondary);
-    }
-    .slider-label strong {
-      color: var(--text-primary);
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-    }
 
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .toggle-row input {
-      accent-color: var(--accent);
-      width: 16px;
-      height: 16px;
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background-color: var(--backdrop);
-      z-index: 60;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-card {
-      width: 100%;
-      max-width: 640px;
-      max-height: 90dvh;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: var(--shadow-pop);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .modal-card.sm { max-width: 440px; }
-    .modal-card.md { max-width: 520px; }
-    .modal-card.xs { max-width: 360px; padding: 20px; gap: 16px; }
-
-    .modal-head {
-      padding: 15px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .modal-head h3 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-    }
-    .modal-body {
-      padding: 18px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .modal-foot {
-      padding: 12px 18px;
-      border-top: 1px solid var(--border);
-      background-color: var(--bg-elevated);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .field label {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-    .field input[type="text"],
-    .field input[type="number"],
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background-color: var(--bg-elevated);
-      font-size: 13px;
-      outline: none;
-    }
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--accent);
-    }
-    .field textarea {
-      resize: vertical;
-      line-height: 1.5;
-    }
-
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .form-grid-3 {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 12px;
-    }
-
-    .color-dots {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding-top: 6px;
-    }
-    .color-dot-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      transition: transform 0.12s;
-    }
-    .color-dot-btn.active {
-      transform: scale(1.15);
-      border-color: var(--text-primary);
-    }
-
-    .sync-box {
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background-color: var(--bg-elevated);
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .chip-btn {
-      padding: 5px 11px;
-      border-radius: 99px;
-      font-size: 12px;
-      border: 1px solid var(--border);
-      background-color: var(--bg-elevated);
-      color: var(--text-secondary);
-    }
-    .chip-btn.active {
-      color: #FFFFFF;
-      border-color: transparent;
-    }
-
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 54px;
@@ -1417,45 +667,22 @@
       text-overflow: ellipsis;
     }
 
-    /* Focus mode */
-    .focus-mode .sidebar {
-      display: none !important;
-    }
+    .focus-mode .sidebar { display: none !important; }
 
-    /* Responsive breakpoints (iPad portrait & Phone) */
     @media (max-width: 1100px) {
-      .plot-board {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .char-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .plot-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
     @media (max-width: 820px) {
-      .sidebar {
-        position: fixed;
-        top: 56px;
-        bottom: 0;
-        left: 0;
-        width: 270px;
-        box-shadow: var(--shadow-pop);
-      }
-      .sidebar.mobile-hidden {
-        display: none;
-      }
-      .manuscript-sheet {
-        padding: 32px 24px 44px;
-      }
+      .sidebar { position: fixed; top: 56px; bottom: 0; left: 0; width: 270px; box-shadow: var(--shadow-pop); }
+      .sidebar.mobile-hidden { display: none; }
+      .manuscript-sheet { padding: 32px 24px 44px; }
     }
-
     @media (max-width: 600px) {
       .hide-xs { display: none !important; }
       .brand-title { max-width: 96px; font-size: 13px; }
       .tab-btn { padding: 6px 9px; font-size: 12px; }
-      .char-grid, .plot-board, .form-grid-2, .form-grid-3 {
-        grid-template-columns: 1fr;
-      }
+      .char-grid, .plot-board, .novel-grid, .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
       .chapter-title-input { font-size: 22px; }
       .manuscript-scroll { padding: 14px 10px 30px; }
       .manuscript-sheet { padding: 24px 18px 36px; border-radius: 14px; }
@@ -1471,8 +698,8 @@
         <button id="btn-toggle-sidebar" class="btn btn-icon" style="border:none;background:transparent;" title="챕터 목록 열기/닫기" aria-label="챕터 목록">
           <span class="ico ico-lg" data-icon="panel-left"></span>
         </button>
-        <button id="btn-open-project-modal" class="brand-btn" title="작품 정보 및 백업">
-          <span class="brand-mark"><span class="ico" data-icon="feather"></span></span>
+        <button id="btn-open-library" class="brand-btn" title="내 서재 (여러 작품 관리 및 전환)">
+          <span class="brand-mark"><span class="ico" data-icon="library"></span></span>
           <span style="min-width:0;display:flex;flex-direction:column;">
             <span id="project-title-display" class="brand-title font-serif">안개 낀 항구의 시계공</span>
             <span id="save-status" class="brand-sub hide-xs">자동 저장됨</span>
@@ -1511,6 +738,18 @@
       <!-- ==================== TAB 1: WRITE ==================== -->
       <section id="view-write" class="view-section">
         <aside id="chapter-sidebar" class="sidebar">
+          <div class="sidebar-novel-bar">
+            <button id="btn-sidebar-library" class="novel-switch-btn" title="작품 전환 및 새 소설 추가">
+              <span id="sidebar-novel-color" class="novel-color-bar" style="background-color:#8A653A;"></span>
+              <span style="min-width:0;display:flex;flex-direction:column;">
+                <span style="font-size:10px;color:var(--text-muted);">내 서재 · 작품 전환</span>
+                <span id="sidebar-novel-name" class="font-serif" style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">안개 낀 항구의 시계공</span>
+              </span>
+            </button>
+            <button id="btn-open-project-settings" class="btn btn-icon" style="padding:5px;border:none;background:transparent;" title="현재 작품 설정">
+              <span class="ico ico-sm" data-icon="settings"></span>
+            </button>
+          </div>
           <div class="sidebar-head">
             <span>회차 / 챕터 목록</span>
             <button id="btn-add-chapter" class="btn btn-soft" style="padding:4px 8px;font-size:11px;">
@@ -1520,13 +759,13 @@
           <div id="chapter-list" class="chapter-list"></div>
           <div class="sidebar-foot">
             <div class="sidebar-row">
-              <span>전체 원고 분량</span>
+              <span>현재 작품 분량</span>
               <strong id="total-project-chars" style="color:var(--text-secondary);">0자</strong>
             </div>
             <button id="btn-sidebar-file-sync" class="btn" style="width:100%;justify-content:space-between;padding:6px 9px;font-size:11px;">
               <span style="display:flex;align-items:center;gap:6px;min-width:0;">
                 <span id="sidebar-sync-dot" class="sync-dot"></span>
-                <span id="sidebar-sync-label" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-secondary);">파일 자동 저장 연결</span>
+                <span id="sidebar-sync-label" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-secondary);">자동 저장 상태</span>
               </span>
               <span class="ico ico-xs" data-icon="hard-drive" style="color:var(--text-muted);"></span>
             </button>
@@ -1623,13 +862,12 @@
           <div class="page-header">
             <div>
               <h1 class="font-serif">캐릭터 설정집</h1>
-              <p>등장인물의 성격, 배경, 말투와 관계를 정리하고 관리하세요.</p>
+              <p>현재 선택한 작품의 등장인물 성격, 배경, 말투와 관계를 관리하세요.</p>
             </div>
             <button id="btn-new-character" class="btn btn-accent" style="padding:9px 14px;font-size:13px;">
               <span class="ico" data-icon="user-plus"></span> 새 캐릭터 추가
             </button>
           </div>
-
           <div class="filter-bar">
             <div id="char-role-filters" class="filter-pills">
               <button data-role="all" class="btn btn-soft char-filter-btn">전체</button>
@@ -1643,7 +881,6 @@
               <input id="char-search-input" type="text" placeholder="이름, 키워드 검색..." class="search-input" />
             </div>
           </div>
-
           <div id="character-grid" class="char-grid"></div>
         </div>
       </section>
@@ -1666,14 +903,10 @@
               </button>
             </div>
           </div>
-
           <div class="logline-bar">
-            <div class="logline-label">
-              <span class="ico" data-icon="compass"></span> 핵심 로그라인
-            </div>
+            <div class="logline-label"><span class="ico" data-icon="compass"></span> 핵심 로그라인</div>
             <input id="story-logline-input" type="text" placeholder="이 이야기가 무엇에 관한 이야기인지 한 문장으로 적어보세요." class="logline-input font-serif" />
           </div>
-
           <div id="plot-board-container" class="plot-board"></div>
           <div id="plot-list-container" class="plot-list hidden"></div>
         </div>
@@ -1683,37 +916,28 @@
       <div id="type-popover" class="popover hidden">
         <div class="popover-head">
           <h3>글꼴 및 서식 설정</h3>
-          <button id="btn-close-type-popover" class="btn btn-icon" style="border:none;background:transparent;">
-            <span class="ico" data-icon="x"></span>
-          </button>
+          <button id="btn-close-type-popover" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
         </div>
-
         <div class="field">
           <label>본문 글꼴</label>
           <div class="font-list">
             <button data-font="'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', Georgia, serif" data-label="고운바탕" class="font-opt">
-              <span style="font-family:'Gowun Batang','AppleMyungjo',serif;">고운바탕</span>
-              <small>감성 명조</small>
+              <span style="font-family:'Gowun Batang','AppleMyungjo',serif;">고운바탕</span><small>감성 명조</small>
             </button>
             <button data-font="'Noto Serif KR', 'AppleMyungjo', Georgia, serif" data-label="노토 명조" class="font-opt">
-              <span style="font-family:'Noto Serif KR','AppleMyungjo',serif;">노토 명조</span>
-              <small>단정한 출판체</small>
+              <span style="font-family:'Noto Serif KR','AppleMyungjo',serif;">노토 명조</span><small>단정한 출판체</small>
             </button>
             <button data-font="'Nanum Myeongjo', 'AppleMyungjo', Georgia, serif" data-label="나눔명조" class="font-opt">
-              <span style="font-family:'Nanum Myeongjo','AppleMyungjo',serif;">나눔명조</span>
-              <small>고전 문학체</small>
+              <span style="font-family:'Nanum Myeongjo','AppleMyungjo',serif;">나눔명조</span><small>고전 문학체</small>
             </button>
             <button data-font="'Gowun Dodum', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" data-label="고운돋움" class="font-opt">
-              <span style="font-family:'Gowun Dodum','Apple SD Gothic Neo',sans-serif;">고운돋움</span>
-              <small>부드러운 고딕</small>
+              <span style="font-family:'Gowun Dodum','Apple SD Gothic Neo',sans-serif;">고운돋움</span><small>부드러운 고딕</small>
             </button>
             <button data-font="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" data-label="노토 고딕" class="font-opt">
-              <span style="font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;">노토 고딕</span>
-              <small>웹소설용 산세리프</small>
+              <span style="font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;">노토 고딕</span><small>웹소설용 산세리프</small>
             </button>
           </div>
         </div>
-
         <div class="pop-divider">
           <div>
             <div class="slider-label"><span>글자 크기</span><strong id="val-font-size">17px</strong></div>
@@ -1728,7 +952,6 @@
             <input id="range-para-gap" type="range" min="0" max="28" step="2" value="10" />
           </div>
         </div>
-
         <div class="pop-divider">
           <div style="font-size:11px;font-weight:600;color:var(--text-secondary);">복사·붙여넣기 서식 통일 규칙</div>
           <label class="toggle-row"><span>문단 첫 줄 들여쓰기 (1칸)</span><input id="toggle-indent" type="checkbox" checked /></label>
@@ -1737,6 +960,57 @@
           <label class="toggle-row"><span>말줄임표 자동 변환 (... → …)</span><input id="toggle-ellipsis" type="checkbox" checked /></label>
           <label class="toggle-row"><span>복사 시 문단 사이 빈 줄 포함</span><input id="toggle-copy-blank-line" type="checkbox" checked /></label>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIBRARY (MULTI-NOVEL BOOKSHELF) MODAL -->
+  <div id="library-modal" class="modal-backdrop hidden">
+    <div class="modal-card lg">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <h3 class="font-serif">내 서재 (작품 목록)</h3>
+          <span id="library-count-badge" class="badge badge-accent">1편</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="btn-toggle-new-novel" type="button" class="btn btn-accent">
+            <span class="ico ico-sm" data-icon="plus"></span> 새 소설 만들기
+          </button>
+          <button id="btn-close-library" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <!-- Quick Create New Novel Form -->
+        <div id="new-novel-form" class="new-novel-form hidden">
+          <div class="form-grid-3">
+            <div class="field">
+              <label>새 소설 제목 *</label>
+              <input id="new-novel-title" type="text" placeholder="예: 겨울 기차의 승객들" />
+            </div>
+            <div class="field">
+              <label>장르 / 태그</label>
+              <input id="new-novel-genre" type="text" placeholder="예: 미스터리" />
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:11px;color:var(--text-secondary);">표지 색</span>
+              <div id="new-novel-colors" class="color-dots" style="padding-top:0;"></div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button id="btn-cancel-new-novel" type="button" class="btn">취소</button>
+              <button id="btn-confirm-new-novel" type="button" class="btn btn-accent">만들고 열기</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="novel-grid" class="novel-grid"></div>
+      </div>
+      <div class="modal-foot">
+        <span id="library-storage-note" style="font-size:11px;color:var(--text-muted);">모든 작품이 자동으로 저장됩니다.</span>
+        <button id="btn-library-open-backup" type="button" class="btn">
+          <span class="ico ico-sm" data-icon="archive"></span> 백업·저장 설정
+        </button>
       </div>
     </div>
   </div>
@@ -1751,10 +1025,7 @@
       <div class="modal-body">
         <input type="hidden" id="char-id" />
         <div class="form-grid-3">
-          <div class="field">
-            <label>이름 *</label>
-            <input id="char-name" type="text" placeholder="예: 이서준" />
-          </div>
+          <div class="field"><label>이름 *</label><input id="char-name" type="text" placeholder="예: 이서준" /></div>
           <div class="field">
             <label>역할</label>
             <select id="char-role">
@@ -1766,46 +1037,19 @@
           </div>
         </div>
         <div class="form-grid-2">
-          <div class="field">
-            <label>나이 / 직업 / 소속</label>
-            <input id="char-meta" type="text" placeholder="예: 29세 · 회중시계 수리공" />
-          </div>
-          <div class="field">
-            <label>대표 색상</label>
-            <div id="char-color-picker" class="color-dots"></div>
-          </div>
+          <div class="field"><label>나이 / 직업 / 소속</label><input id="char-meta" type="text" placeholder="예: 29세 · 회중시계 수리공" /></div>
+          <div class="field"><label>대표 색상</label><div id="char-color-picker" class="color-dots"></div></div>
         </div>
-        <div class="field">
-          <label>한 줄 소개</label>
-          <input id="char-tagline" type="text" placeholder="이 인물을 가장 잘 보여주는 한 문장" />
-        </div>
-        <div class="field">
-          <label>성격 키워드 (쉼표로 구분)</label>
-          <input id="char-traits" type="text" placeholder="예: 신중함, 관찰력, 고집스러움" />
-        </div>
+        <div class="field"><label>한 줄 소개</label><input id="char-tagline" type="text" placeholder="이 인물을 가장 잘 보여주는 한 문장" /></div>
+        <div class="field"><label>성격 키워드 (쉼표로 구분)</label><input id="char-traits" type="text" placeholder="예: 신중함, 관찰력, 고집스러움" /></div>
         <div class="form-grid-2">
-          <div class="field">
-            <label>외모 및 인상</label>
-            <textarea id="char-appearance" rows="2" placeholder="체격, 눈빛, 복장, 습관 등"></textarea>
-          </div>
-          <div class="field">
-            <label>목표 / 결핍 / 약점</label>
-            <textarea id="char-goal" rows="2" placeholder="무엇을 원하고 무엇을 두려워하나요?"></textarea>
-          </div>
+          <div class="field"><label>외모 및 인상</label><textarea id="char-appearance" rows="2" placeholder="체격, 눈빛, 복장, 습관 등"></textarea></div>
+          <div class="field"><label>목표 / 결핍 / 약점</label><textarea id="char-goal" rows="2" placeholder="무엇을 원하고 무엇을 두려워하나요?"></textarea></div>
         </div>
-        <div class="field">
-          <label>배경 서사</label>
-          <textarea id="char-backstory" rows="3" placeholder="과거 사건, 현재에 이르게 된 경위"></textarea>
-        </div>
+        <div class="field"><label>배경 서사</label><textarea id="char-backstory" rows="3" placeholder="과거 사건, 현재에 이르게 된 경위"></textarea></div>
         <div class="form-grid-2">
-          <div class="field">
-            <label>대표 대사 / 말투 특징</label>
-            <textarea id="char-speech" rows="2" placeholder='예: "시간은 거짓말을 하지 않아요."'></textarea>
-          </div>
-          <div class="field">
-            <label>주요 관계 메모</label>
-            <textarea id="char-relations" rows="2" placeholder="다른 캐릭터와의 관계나 감정선"></textarea>
-          </div>
+          <div class="field"><label>대표 대사 / 말투 특징</label><textarea id="char-speech" rows="2" placeholder='예: "시간은 거짓말을 하지 않아요."'></textarea></div>
+          <div class="field"><label>주요 관계 메모</label><textarea id="char-relations" rows="2" placeholder="다른 캐릭터와의 관계나 감정선"></textarea></div>
         </div>
       </div>
       <div class="modal-foot">
@@ -1827,10 +1071,7 @@
       </div>
       <div class="modal-body">
         <input type="hidden" id="plot-id" />
-        <div class="field">
-          <label>장면 제목 *</label>
-          <input id="plot-title" type="text" placeholder="예: 12시 정각에 멈춘 회중시계 발견" />
-        </div>
+        <div class="field"><label>장면 제목 *</label><input id="plot-title" type="text" placeholder="예: 12시 정각에 멈춘 회중시계 발견" /></div>
         <div class="form-grid-2">
           <div class="field">
             <label>단계 (기승전결)</label>
@@ -1850,18 +1091,9 @@
             </select>
           </div>
         </div>
-        <div class="field">
-          <label>연결할 회차</label>
-          <select id="plot-chapter"><option value="">연결 안 함</option></select>
-        </div>
-        <div class="field">
-          <label>장면 요약 / 핵심 사건</label>
-          <textarea id="plot-summary" rows="4" placeholder="이 장면에서 일어나는 핵심 갈등, 복선, 감정 변화를 적어두세요."></textarea>
-        </div>
-        <div class="field">
-          <label>등장 캐릭터</label>
-          <div id="plot-char-chips" class="chip-group"></div>
-        </div>
+        <div class="field"><label>연결할 회차</label><select id="plot-chapter"><option value="">연결 안 함</option></select></div>
+        <div class="field"><label>장면 요약 / 핵심 사건</label><textarea id="plot-summary" rows="4" placeholder="이 장면에서 일어나는 핵심 갈등, 복선, 감정 변화를 적어두세요."></textarea></div>
+        <div class="field"><label>등장 캐릭터</label><div id="plot-char-chips" class="chip-group"></div></div>
       </div>
       <div class="modal-foot">
         <button id="btn-delete-plot" class="btn btn-danger-ghost hidden">장면 삭제</button>
@@ -1873,29 +1105,47 @@
     </div>
   </div>
 
-  <!-- PROJECT & BACKUP MODAL -->
+  <!-- PROJECT SETTINGS & BACKUP MODAL -->
   <div id="project-modal" class="modal-backdrop hidden">
     <div class="modal-card sm">
       <div class="modal-head">
-        <h3 class="font-serif">작품 정보 및 백업</h3>
+        <h3 class="font-serif">작품 설정 및 자동 저장</h3>
         <button id="btn-close-project-modal" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
       </div>
       <div class="modal-body">
-        <div class="field">
-          <label>작품 제목</label>
-          <input id="input-project-title" type="text" class="font-serif" />
+        <div class="form-grid-3">
+          <div class="field"><label>현재 작품 제목</label><input id="input-project-title" type="text" class="font-serif" /></div>
+          <div class="field"><label>장르 / 태그</label><input id="input-project-genre" type="text" placeholder="예: 판타지" /></div>
         </div>
-        <div class="field">
-          <label>회차당 목표 글자 수</label>
-          <input id="input-chapter-goal" type="number" min="100" step="100" />
+        <div class="form-grid-2">
+          <div class="field"><label>회차당 목표 글자 수</label><input id="input-chapter-goal" type="number" min="100" step="100" /></div>
+          <div class="field"><label>작품 표지 색</label><div id="project-color-picker" class="color-dots"></div></div>
         </div>
 
-        <div class="pop-divider">
+        <!-- iPad Native App Filesystem Auto-save -->
+        <div id="native-sync-section" class="pop-divider hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <strong style="font-size:12px;">아이패드 ‘파일’ 앱 자동 저장</strong>
+            <span class="badge badge-done">자동 ON</span>
+          </div>
+          <p style="margin:0;font-size:11px;line-height:1.5;color:var(--text-muted);">모든 작품과 원고가 <strong>파일 앱 → 나의 iPad → 서재 → seojae_library.json</strong>에 실시간으로 자동 저장됩니다.</p>
+          <div class="form-grid-2" style="gap:8px;">
+            <button id="btn-native-save-now" type="button" class="btn btn-accent" style="padding:8px;">
+              <span class="ico ico-sm" data-icon="check"></span> 지금 파일 저장
+            </button>
+            <button id="btn-native-load-now" type="button" class="btn btn-elevated" style="padding:8px;">
+              <span class="ico ico-sm" data-icon="folder-open"></span> 파일에서 복원
+            </button>
+          </div>
+        </div>
+
+        <!-- Desktop PC File System Access API -->
+        <div id="pc-sync-section" class="pop-divider">
           <div style="display:flex;align-items:center;justify-content:space-between;">
             <strong style="font-size:12px;">내 PC 파일에 자동 저장</strong>
             <span id="modal-sync-badge" class="badge badge-idea">연결 안 됨</span>
           </div>
-          <p style="margin:0;font-size:11px;line-height:1.5;color:var(--text-muted);">PC의 Chrome·Edge에서 HTML 파일을 직접 열어 사용할 때, 지정한 `.json` 파일에 실시간으로 덮어쓰기 저장합니다. (아이패드·모바일에서는 아래 수동 백업을 이용해 주세요.)</p>
+          <p style="margin:0;font-size:11px;line-height:1.5;color:var(--text-muted);">PC Chrome·Edge에서 HTML을 직접 열면, 지정한 `.json` 파일에 전체 서재를 실시간 자동 저장합니다. (IPA 앱 안에서는 ‘파일’ 앱 자동 저장이 자동 활성화됩니다.)</p>
           <div id="sync-connected-box" class="sync-box hidden">
             <div style="display:flex;align-items:center;gap:7px;min-width:0;">
               <span class="sync-dot on"></span>
@@ -1917,19 +1167,16 @@
         </div>
 
         <div class="pop-divider">
-          <strong style="font-size:12px;color:var(--text-secondary);">수동 백업 및 복원</strong>
+          <strong style="font-size:12px;color:var(--text-secondary);">전체 서재 수동 백업 및 복원</strong>
           <div class="form-grid-2" style="gap:8px;">
             <button id="btn-export-json" type="button" class="btn btn-elevated" style="padding:8px;">
-              <span class="ico ico-sm" data-icon="download"></span> JSON 백업
+              <span class="ico ico-sm" data-icon="download"></span> 전체 JSON 백업
             </button>
             <label class="btn btn-elevated" style="padding:8px;cursor:pointer;">
               <span class="ico ico-sm" data-icon="upload"></span> 백업 불러오기
               <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
             </label>
           </div>
-          <button id="btn-reset-demo" type="button" class="btn btn-danger-ghost" style="width:100%;font-size:11px;color:var(--text-muted);">
-            새 빈 작품으로 시작하기
-          </button>
         </div>
       </div>
       <div class="modal-foot" style="justify-content:flex-end;">
@@ -1960,10 +1207,10 @@
 
   <script>
     (function () {
-      // Built-in SVG icon paths (zero external dependencies)
       const ICONS = {
         'panel-left': '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>',
-        'feather': '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>',
+        'library': '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
+        'settings': '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
         'pen-line': '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>',
         'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
         'layers': '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
@@ -1991,21 +1238,19 @@
         'check': '<path d="M20 6 9 17l-5-5"/>'
       };
 
-      function svgIcon(name) {
-        return `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
-      }
-
+      function svgIcon(name) { return `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`; }
       function renderIcons(root) {
         (root || document).querySelectorAll('[data-icon]').forEach(el => {
           const name = el.getAttribute('data-icon');
-          if (ICONS[name] && !el.firstChild) {
-            el.innerHTML = svgIcon(name);
-          }
+          if (ICONS[name] && !el.firstChild) el.innerHTML = svgIcon(name);
         });
       }
 
-      const STORAGE_KEY = 'seojae_novel_studio_v1';
-      const CHAR_COLORS = ['#8A653A', '#3B6682', '#6C567B', '#4F7759', '#B3534A', '#A87D32'];
+      const LIB_STORAGE_KEY = 'seojae_library_v2';
+      const LEGACY_STORAGE_KEY = 'seojae_novel_studio_v1';
+      const NATIVE_BACKUP_FILE = 'seojae_library.json';
+
+      const PALETTE = ['#8A653A', '#3B6682', '#6C567B', '#4F7759', '#B3534A', '#A87D32'];
       const ACT_META = {
         gi: { label: '기', subtitle: '발단 · 일상과 사건', dot: '#8A653A' },
         seung: { label: '승', subtitle: '전개 · 갈등 심화', dot: '#3B6682' },
@@ -2023,31 +1268,41 @@
         return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
       }
 
-      function getDefaultState() {
-        const ch1Id = 'ch_1', ch2Id = 'ch_2';
-        const c1Id = 'c_1', c2Id = 'c_2', c3Id = 'c_3';
+      function formatDate(ts) {
+        const d = new Date(ts || Date.now());
+        const m = d.getMonth() + 1;
+        const day = d.getDate();
+        return `${d.getFullYear()}.${m < 10 ? '0' + m : m}.${day < 10 ? '0' + day : day}`;
+      }
+
+      function getDefaultSettings() {
         return {
-          projectTitle: '안개 낀 항구의 시계공',
+          theme: 'paper',
+          fontFamily: "'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', Georgia, serif",
+          fontLabel: '고운바탕',
+          fontSize: 17,
+          lineHeight: 1.95,
+          paraGap: 10,
+          indent: true,
+          trimLeading: true,
+          collapseBlank: true,
+          convertEllipsis: true,
+          copyBlankLine: true
+        };
+      }
+
+      function createSampleNovel() {
+        const ch1Id = uid('ch'), ch2Id = uid('ch');
+        const c1Id = uid('c'), c2Id = uid('c'), c3Id = uid('c');
+        return {
+          id: uid('nv'),
+          title: '안개 낀 항구의 시계공',
+          genre: '미스터리',
+          color: '#8A653A',
           logline: '멈춘 회중시계에 얽힌 실종 사건을 쫓던 시계 수리공이 항구의 잊힌 하룻밤과 마주한다.',
           chapterGoal: 3000,
-          activeTab: 'write',
           activeChapterId: ch1Id,
-          plotView: 'board',
-          charFilterRole: 'all',
-          charSearch: '',
-          settings: {
-            theme: 'paper',
-            fontFamily: "'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', Georgia, serif",
-            fontLabel: '고운바탕',
-            fontSize: 17,
-            lineHeight: 1.95,
-            paraGap: 10,
-            indent: true,
-            trimLeading: true,
-            collapseBlank: true,
-            convertEllipsis: true,
-            copyBlankLine: true
-          },
+          updatedAt: Date.now(),
           chapters: [
             {
               id: ch1Id,
@@ -2108,69 +1363,247 @@
             }
           ],
           plots: [
-            {
-              id: 'p_1', act: 'gi', title: '주인 없는 회중시계 배달', status: 'done',
-              chapterId: ch1Id, characterIds: [c1Id, c2Id],
-              summary: '비 안개가 낀 새벽, 시계방 우체통에 11시 56분에 멈춘 은빛 회중시계가 놓여 있다. 지유가 낡은 수첩을 들고 찾아온다.'
-            },
-            {
-              id: 'p_2', act: 'seung', title: '구 부두에서의 첫 조우', status: 'draft',
-              chapterId: ch2Id, characterIds: [c1Id, c3Id],
-              summary: '수첩에 적힌 날짜와 부두 창고 좌표를 따라간 서준이 시계를 되찾으려는 강태오와 처음 마주친다.'
-            },
-            {
-              id: 'p_3', act: 'jeon', title: '시계 뒷판에 숨겨진 각인', status: 'idea',
-              chapterId: '', characterIds: [c1Id, c2Id, c3Id],
-              summary: '시계를 분해하던 서준이 형의 글씨체로 새겨진 미세한 숫자를 발견하고, 실종 사건이 단순 사고가 아님을 알게 된다.'
-            },
-            {
-              id: 'p_4', act: 'gyeol', title: '새벽 첫 뱃고동과 다시 흐르는 초침', status: 'idea',
-              chapterId: '', characterIds: [c1Id, c2Id],
-              summary: '모든 진실이 드러난 뒤, 서준이 멈춰 있던 시계의 태엽을 다시 감으며 항구에 첫 아침 해가 떠오른다.'
-            }
+            { id: uid('p'), act: 'gi', title: '주인 없는 회중시계 배달', status: 'done', chapterId: ch1Id, characterIds: [c1Id, c2Id], summary: '비 안개가 낀 새벽, 시계방 우체통에 11시 56분에 멈춘 은빛 회중시계가 놓여 있다. 지유가 낡은 수첩을 들고 찾아온다.' },
+            { id: uid('p'), act: 'seung', title: '구 부두에서의 첫 조우', status: 'draft', chapterId: ch2Id, characterIds: [c1Id, c3Id], summary: '수첩에 적힌 날짜와 부두 창고 좌표를 따라간 서준이 시계를 되찾으려는 강태오와 처음 마주친다.' },
+            { id: uid('p'), act: 'jeon', title: '시계 뒷판에 숨겨진 각인', status: 'idea', chapterId: '', characterIds: [c1Id, c2Id, c3Id], summary: '시계를 분해하던 서준이 형의 글씨체로 새겨진 미세한 숫자를 발견하고, 실종 사건이 단순 사고가 아님을 알게 된다.' },
+            { id: uid('p'), act: 'gyeol', title: '새벽 첫 뱃고동과 다시 흐르는 초침', status: 'idea', chapterId: '', characterIds: [c1Id, c2Id], summary: '모든 진실이 드러난 뒤, 서준이 멈춰 있던 시계의 태엽을 다시 감으며 항구에 첫 아침 해가 떠오른다.' }
           ]
         };
       }
 
-      let state = loadState();
+      function createBlankNovel(title, genre, color) {
+        const chId = uid('ch');
+        return {
+          id: uid('nv'),
+          title: title || '새 소설',
+          genre: genre || '',
+          color: color || PALETTE[0],
+          logline: '',
+          chapterGoal: 3000,
+          activeChapterId: chId,
+          updatedAt: Date.now(),
+          chapters: [{ id: chId, title: '1화 초안', status: 'draft', content: '' }],
+          characters: [],
+          plots: []
+        };
+      }
+
+      function getDefaultLibrary() {
+        const sample = createSampleNovel();
+        return {
+          version: 2,
+          activeTab: 'write',
+          plotView: 'board',
+          charFilterRole: 'all',
+          charSearch: '',
+          activeNovelId: sample.id,
+          settings: getDefaultSettings(),
+          novels: [sample]
+        };
+      }
+
+      function convertLegacySingleNovel(oldData) {
+        const fallback = getDefaultLibrary();
+        const chId = oldData.activeChapterId || (oldData.chapters && oldData.chapters[0]?.id) || uid('ch');
+        const migrated = {
+          id: uid('nv'),
+          title: oldData.projectTitle || '내 소설',
+          genre: '',
+          color: '#8A653A',
+          logline: oldData.logline || '',
+          chapterGoal: oldData.chapterGoal || 3000,
+          activeChapterId: chId,
+          updatedAt: Date.now(),
+          chapters: Array.isArray(oldData.chapters) && oldData.chapters.length ? oldData.chapters : [{ id: chId, title: '1화', status: 'draft', content: '' }],
+          characters: Array.isArray(oldData.characters) ? oldData.characters : [],
+          plots: Array.isArray(oldData.plots) ? oldData.plots : []
+        };
+        return {
+          ...fallback,
+          activeTab: oldData.activeTab || 'write',
+          plotView: oldData.plotView || 'board',
+          activeNovelId: migrated.id,
+          settings: { ...getDefaultSettings(), ...(oldData.settings || {}) },
+          novels: [migrated]
+        };
+      }
+
+      function normalizeImportedData(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        if (Array.isArray(raw.novels) && raw.novels.length > 0) {
+          const fallback = getDefaultLibrary();
+          return {
+            ...fallback,
+            ...raw,
+            settings: { ...getDefaultSettings(), ...(raw.settings || {}) },
+            activeNovelId: raw.novels.some(n => n.id === raw.activeNovelId) ? raw.activeNovelId : raw.novels[0].id
+          };
+        }
+        if (Array.isArray(raw.chapters)) {
+          return convertLegacySingleNovel(raw);
+        }
+        return null;
+      }
+
+      function loadLibrary() {
+        try {
+          const v2 = localStorage.getItem(LIB_STORAGE_KEY);
+          if (v2) {
+            const norm = normalizeImportedData(JSON.parse(v2));
+            if (norm) return norm;
+          }
+          const v1 = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (v1) {
+            const norm = normalizeImportedData(JSON.parse(v1));
+            if (norm) {
+              try { localStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(norm)); } catch (e) {}
+              return norm;
+            }
+          }
+        } catch (e) {}
+        return getDefaultLibrary();
+      }
+
+      let lib = loadLibrary();
       let isComposing = false;
       let saveTimer = null;
       let confirmCallback = null;
       let draggedPlotId = null;
+
+      // PC File System Access API
       let fileHandle = null;
       let fileSaveTimer = null;
       let isWritingFile = false;
 
-      function loadState() {
+      // Capacitor Native Filesystem (iPad IPA -> Files app -> 나의 iPad -> 서재)
+      function getNativeFilesystem() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            const fallback = getDefaultState();
-            return { ...fallback, ...parsed, settings: { ...fallback.settings, ...(parsed.settings || {}) } };
+          const cap = window.Capacitor;
+          if (cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() && cap.Plugins && cap.Plugins.Filesystem) {
+            return cap.Plugins.Filesystem;
           }
         } catch (e) {}
-        return getDefaultState();
+        return null;
+      }
+
+      let nativeFs = getNativeFilesystem();
+      let nativeSaveTimer = null;
+      let isWritingNative = false;
+
+      async function writeLibraryToNativeFs(showFeedback) {
+        if (!nativeFs || isWritingNative) return;
+        isWritingNative = true;
+        const statusEl = document.getElementById('save-status');
+        try {
+          await nativeFs.writeFile({
+            path: NATIVE_BACKUP_FILE,
+            data: JSON.stringify(lib, null, 2),
+            directory: 'DOCUMENTS',
+            encoding: 'utf8',
+            recursive: true
+          });
+          if (statusEl) statusEl.textContent = '파일 앱 저장됨';
+          updateFileSyncUI('파일 앱 자동 저장 ON');
+          if (showFeedback) showToast(`나의 iPad → 서재 → ${NATIVE_BACKUP_FILE} 저장 완료`);
+        } catch (err) {
+          if (statusEl) statusEl.textContent = '내부 저장됨';
+          if (showFeedback) showToast('파일 앱 저장에 실패했습니다');
+        } finally {
+          isWritingNative = false;
+        }
+      }
+
+      async function loadLibraryFromNativeFs(silent) {
+        if (!nativeFs) return false;
+        try {
+          const res = await nativeFs.readFile({
+            path: NATIVE_BACKUP_FILE,
+            directory: 'DOCUMENTS',
+            encoding: 'utf8'
+          });
+          if (!res || !res.data) return false;
+          const parsed = normalizeImportedData(JSON.parse(res.data));
+          if (!parsed) return false;
+          lib = parsed;
+          try { localStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(lib)); } catch (e) {}
+          initRender();
+          if (!silent) showToast('파일 앱 백업에서 복원했습니다');
+          return true;
+        } catch (err) {
+          if (!silent) showToast('파일 앱에 저장된 백업 파일이 아직 없습니다');
+          return false;
+        }
+      }
+
+      function scheduleNativeSave(immediate) {
+        if (!nativeFs) return;
+        clearTimeout(nativeSaveTimer);
+        if (immediate) writeLibraryToNativeFs(false);
+        else nativeSaveTimer = setTimeout(() => writeLibraryToNativeFs(false), 900);
+      }
+
+      function getActiveNovel() {
+        let nv = lib.novels.find(n => n.id === lib.activeNovelId);
+        if (!nv && lib.novels.length > 0) {
+          nv = lib.novels[0];
+          lib.activeNovelId = nv.id;
+        }
+        return nv;
+      }
+
+      function getActiveChapter() {
+        const nv = getActiveNovel();
+        if (!nv) return null;
+        let ch = nv.chapters.find(c => c.id === nv.activeChapterId);
+        if (!ch && nv.chapters.length > 0) {
+          ch = nv.chapters[0];
+          nv.activeChapterId = ch.id;
+        }
+        return ch;
+      }
+
+      function touchNovel() {
+        const nv = getActiveNovel();
+        if (nv) nv.updatedAt = Date.now();
       }
 
       function updateFileSyncUI(statusText) {
         const dot = document.getElementById('sidebar-sync-dot');
         const label = document.getElementById('sidebar-sync-label');
+        const nativeSec = document.getElementById('native-sync-section');
+        const pcSec = document.getElementById('pc-sync-section');
         const badge = document.getElementById('modal-sync-badge');
         const box = document.getElementById('sync-connected-box');
         const fname = document.getElementById('sync-filename');
+        const libNote = document.getElementById('library-storage-note');
+
+        nativeFs = getNativeFilesystem();
+        if (nativeFs) {
+          if (nativeSec) nativeSec.classList.remove('hidden');
+          if (pcSec) pcSec.classList.add('hidden');
+          if (dot) dot.className = 'sync-dot on';
+          if (label) label.textContent = statusText || '파일 앱 자동 저장 ON';
+          if (libNote) libNote.textContent = '나의 iPad → 서재 폴더에 실시간 자동 저장 중입니다.';
+          return;
+        }
+
+        if (nativeSec) nativeSec.classList.add('hidden');
+        if (pcSec) pcSec.classList.remove('hidden');
+
         if (fileHandle) {
           if (dot) dot.className = 'sync-dot on';
           if (label) label.textContent = statusText || `파일: ${fileHandle.name}`;
           if (badge) { badge.textContent = '연결됨'; badge.className = 'badge badge-done'; }
           if (box) box.classList.remove('hidden');
           if (fname) fname.textContent = fileHandle.name;
+          if (libNote) libNote.textContent = `연결된 파일(${fileHandle.name})에 실시간 자동 저장 중입니다.`;
         } else {
           if (dot) dot.className = 'sync-dot';
           if (label) label.textContent = '파일 자동 저장 연결';
           if (badge) { badge.textContent = '연결 안 됨'; badge.className = 'badge badge-idea'; }
           if (box) box.classList.add('hidden');
           if (fname) fname.textContent = '';
+          if (libNote) libNote.textContent = '모든 작품이 현재 기기에 자동 저장됩니다.';
         }
       }
 
@@ -2191,7 +1624,7 @@
             }
           }
           const writable = await fileHandle.createWritable();
-          await writable.write(JSON.stringify(state, null, 2));
+          await writable.write(JSON.stringify(lib, null, 2));
           await writable.close();
           if (statusEl) statusEl.textContent = '파일에 저장됨';
           updateFileSyncUI(`저장됨: ${fileHandle.name}`);
@@ -2214,21 +1647,20 @@
 
       async function linkNewAutoSaveFile() {
         if (typeof window.showSaveFilePicker !== 'function') {
-          showToast('이 환경에서는 직접 파일 저장을 지원하지 않습니다. 아래 JSON 백업을 이용해 주세요');
+          showToast('이 환경에서는 직접 파일 저장을 지원하지 않습니다. 아래 전체 JSON 백업을 이용해 주세요');
           return;
         }
         try {
-          const suggested = `${(state.projectTitle || 'novel').replace(/[\\/:*?"<>|]/g, '_')}.seojae.json`;
           const handle = await window.showSaveFilePicker({
-            suggestedName: suggested,
-            types: [{ description: '서재 소설 백업 파일 (JSON)', accept: { 'application/json': ['.json'] } }]
+            suggestedName: 'seojae_library.json',
+            types: [{ description: '서재 전체 백업 파일 (JSON)', accept: { 'application/json': ['.json'] } }]
           });
           fileHandle = handle;
           updateFileSyncUI();
           await writeStateToLinkedFile(true);
         } catch (err) {
           if (err && err.name === 'AbortError') return;
-          showToast('다운로드한 HTML을 PC Chrome·Edge에서 열어 연결해 주세요');
+          showToast('PC Chrome·Edge에서 HTML을 직접 열어 연결해 주세요');
         }
       }
 
@@ -2240,16 +1672,12 @@
         try {
           const [handle] = await window.showOpenFilePicker({
             multiple: false,
-            types: [{ description: '서재 소설 백업 파일 (JSON)', accept: { 'application/json': ['.json'] } }]
+            types: [{ description: '서재 백업 파일 (JSON)', accept: { 'application/json': ['.json'] } }]
           });
           const file = await handle.getFile();
-          const imported = JSON.parse(await file.text());
-          if (!imported || !Array.isArray(imported.chapters)) {
-            showToast('올바른 서재 백업 파일이 아닙니다');
-            return;
-          }
-          const fallback = getDefaultState();
-          state = { ...fallback, ...imported, settings: { ...fallback.settings, ...(imported.settings || {}) } };
+          const imported = normalizeImportedData(JSON.parse(await file.text()));
+          if (!imported) { showToast('올바른 서재 백업 파일이 아닙니다'); return; }
+          lib = imported;
           fileHandle = handle;
           persistState(true);
           initRender();
@@ -2257,7 +1685,7 @@
           showToast(`${handle.name} 연결 및 불러오기 완료`);
         } catch (err) {
           if (err && err.name === 'AbortError') return;
-          showToast('다운로드한 HTML을 PC Chrome·Edge에서 열어 주세요');
+          showToast('PC Chrome·Edge에서 HTML을 직접 열어 주세요');
         }
       }
 
@@ -2266,8 +1694,9 @@
         if (statusEl) statusEl.textContent = '저장 중…';
         clearTimeout(saveTimer);
         const doSave = () => {
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-          if (statusEl) statusEl.textContent = fileHandle ? '파일 동기화 대기…' : '자동 저장됨';
+          try { localStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(lib)); } catch (e) {}
+          if (statusEl) statusEl.textContent = (nativeFs || fileHandle) ? '파일 동기화 대기…' : '자동 저장됨';
+          scheduleNativeSave(immediate);
           scheduleLinkedFileSave(immediate);
         };
         if (immediate) doSave();
@@ -2302,11 +1731,11 @@
         let text = String(raw || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\u00a0/g, ' ').replace(/\u200b/g, '').replace(/\t/g, ' ');
         let lines = text.split('\n').map(line => {
           let l = line.replace(/\s+$/g, '');
-          if (state.settings.trimLeading) l = l.replace(/^[ \u3000]+/g, '');
-          if (state.settings.convertEllipsis) l = l.replace(/\.{3,}/g, '…');
+          if (lib.settings.trimLeading) l = l.replace(/^[ \u3000]+/g, '');
+          if (lib.settings.convertEllipsis) l = l.replace(/\.{3,}/g, '…');
           return l;
         });
-        if (state.settings.collapseBlank) {
+        if (lib.settings.collapseBlank) {
           const out = [];
           let prevBlank = false;
           for (const line of lines) {
@@ -2352,7 +1781,7 @@
       }
 
       function applyTypographySettings() {
-        const s = state.settings;
+        const s = lib.settings;
         document.body.setAttribute('data-theme', s.theme);
         const root = document.documentElement.style;
         root.setProperty('--editor-font', s.fontFamily);
@@ -2374,18 +1803,7 @@
         document.getElementById('toggle-ellipsis').checked = !!s.convertEllipsis;
         document.getElementById('toggle-copy-blank-line').checked = !!s.copyBlankLine;
 
-        document.querySelectorAll('.font-opt').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.font === s.fontFamily);
-        });
-      }
-
-      function getActiveChapter() {
-        let ch = state.chapters.find(c => c.id === state.activeChapterId);
-        if (!ch && state.chapters.length > 0) {
-          ch = state.chapters[0];
-          state.activeChapterId = ch.id;
-        }
-        return ch;
+        document.querySelectorAll('.font-opt').forEach(btn => btn.classList.toggle('active', btn.dataset.font === s.fontFamily));
       }
 
       function countChars(str) {
@@ -2395,10 +1813,24 @@
         };
       }
 
+      function countNovelChars(nv) {
+        return (nv.chapters || []).reduce((sum, c) => sum + countChars(c.content).all, 0);
+      }
+
+      function updateNovelHeader() {
+        const nv = getActiveNovel();
+        if (!nv) return;
+        document.getElementById('project-title-display').textContent = nv.title || '제목 없는 작품';
+        document.getElementById('sidebar-novel-name').textContent = nv.title || '제목 없는 작품';
+        document.getElementById('sidebar-novel-color').style.backgroundColor = nv.color || PALETTE[0];
+      }
+
       function updateStats() {
+        const nv = getActiveNovel();
         const ch = getActiveChapter();
+        if (!nv) return;
         const { all, noSpace } = countChars(ch ? ch.content : '');
-        const goal = Math.max(100, Number(state.chapterGoal) || 3000);
+        const goal = Math.max(100, Number(nv.chapterGoal) || 3000);
         const pct = Math.min(100, Math.round((all / goal) * 100));
 
         document.getElementById('stat-chars-all').textContent = all.toLocaleString();
@@ -2407,8 +1839,7 @@
         document.getElementById('stat-read-time').textContent = Math.max(1, Math.ceil(all / 500)) + '분';
         document.getElementById('goal-progress-bar').style.width = pct + '%';
         document.getElementById('stat-goal-text').textContent = `${all.toLocaleString()} / ${goal.toLocaleString()}자`;
-        document.getElementById('total-project-chars').textContent =
-          state.chapters.reduce((sum, c) => sum + countChars(c.content).all, 0).toLocaleString() + '자';
+        document.getElementById('total-project-chars').textContent = countNovelChars(nv).toLocaleString() + '자';
 
         if (ch) {
           const badge = document.querySelector(`[data-ch-count="${ch.id}"]`);
@@ -2417,9 +1848,11 @@
       }
 
       function renderChapterList() {
+        const nv = getActiveNovel();
         const listEl = document.getElementById('chapter-list');
-        listEl.innerHTML = state.chapters.map((ch, idx) => {
-          const active = ch.id === state.activeChapterId;
+        if (!nv) { listEl.innerHTML = ''; return; }
+        listEl.innerHTML = nv.chapters.map((ch, idx) => {
+          const active = ch.id === nv.activeChapterId;
           const cnt = countChars(ch.content).all;
           const st = STATUS_META[ch.status] || STATUS_META.draft;
           return `
@@ -2436,7 +1869,7 @@
                   <button data-action="up" data-id="${ch.id}" class="chapter-act-btn" ${idx === 0 ? 'disabled' : ''} title="위로">
                     <span class="ico ico-xs" data-icon="chevron-up"></span>
                   </button>
-                  <button data-action="down" data-id="${ch.id}" class="chapter-act-btn" ${idx === state.chapters.length - 1 ? 'disabled' : ''} title="아래로">
+                  <button data-action="down" data-id="${ch.id}" class="chapter-act-btn" ${idx === nv.chapters.length - 1 ? 'disabled' : ''} title="아래로">
                     <span class="ico ico-xs" data-icon="chevron-down"></span>
                   </button>
                   <button data-action="del" data-id="${ch.id}" class="chapter-act-btn del" title="삭제">
@@ -2452,9 +1885,10 @@
       }
 
       function loadActiveChapterIntoEditor() {
+        const nv = getActiveNovel();
         const ch = getActiveChapter();
-        if (!ch) return;
-        const idx = state.chapters.findIndex(c => c.id === ch.id);
+        if (!nv || !ch) return;
+        const idx = nv.chapters.findIndex(c => c.id === ch.id);
         document.getElementById('editor-chapter-label').textContent = `제 ${idx + 1} 화`;
         document.getElementById('editor-chapter-title').value = ch.title || '';
         document.getElementById('chapter-status-select').value = ch.status || 'draft';
@@ -2464,7 +1898,7 @@
       }
 
       function switchTab(tab) {
-        state.activeTab = tab;
+        lib.activeTab = tab;
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
         document.getElementById('view-write').classList.toggle('hidden', tab !== 'write');
         document.getElementById('view-characters').classList.toggle('hidden', tab !== 'characters');
@@ -2475,24 +1909,93 @@
         persistState();
       }
 
+      // ---- LIBRARY (MULTI-NOVEL) ----
+      let newNovelColor = PALETTE[0];
+      let projectEditColor = PALETTE[0];
+
+      function renderColorDots(containerId, current, onPick) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = PALETTE.map(hex =>
+          `<button type="button" data-pick-color="${hex}" class="color-dot-btn ${current === hex ? 'active' : ''}" style="background-color:${hex};"></button>`
+        ).join('');
+        el.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => onPick(btn.dataset.pickColor)));
+      }
+
+      function renderLibraryGrid() {
+        document.getElementById('library-count-badge').textContent = `${lib.novels.length}편`;
+        const grid = document.getElementById('novel-grid');
+        grid.innerHTML = lib.novels.map(nv => {
+          const active = nv.id === lib.activeNovelId;
+          const totalChars = countNovelChars(nv);
+          return `
+            <article data-open-novel="${nv.id}" class="novel-card ${active ? 'active' : ''}">
+              <div class="novel-spine" style="background-color:${nv.color || PALETTE[0]};"></div>
+              <div class="novel-card-body">
+                <div class="novel-card-top">
+                  <div style="min-width:0;flex:1;">
+                    <h4 class="font-serif">${escapeHtml(nv.title || '제목 없는 작품')}</h4>
+                    <div style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap;">
+                      ${nv.genre ? `<span class="badge badge-idea">${escapeHtml(nv.genre)}</span>` : ''}
+                      ${active ? `<span class="badge badge-accent">집필 중</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <div class="novel-card-stats">
+                  <span>총 <strong>${nv.chapters.length}</strong>화</span>
+                  <span><strong>${totalChars.toLocaleString()}</strong>자</span>
+                  <span>캐릭터 <strong>${nv.characters.length}</strong></span>
+                  <span>장면 <strong>${nv.plots.length}</strong></span>
+                </div>
+                <div class="novel-card-foot">
+                  <span>수정 ${formatDate(nv.updatedAt)}</span>
+                  <div style="display:flex;gap:4px;">
+                    <button type="button" data-dup-novel="${nv.id}" class="btn" style="padding:3px 7px;font-size:10px;">복제</button>
+                    <button type="button" data-del-novel="${nv.id}" class="btn btn-danger-ghost" style="padding:3px 7px;font-size:10px;">삭제</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function openLibraryModal() {
+        document.getElementById('new-novel-form').classList.add('hidden');
+        renderLibraryGrid();
+        document.getElementById('library-modal').classList.remove('hidden');
+      }
+
+      function switchNovel(novelId) {
+        if (!lib.novels.some(n => n.id === novelId)) return;
+        lib.activeNovelId = novelId;
+        lib.charFilterRole = 'all';
+        lib.charSearch = '';
+        document.getElementById('char-search-input').value = '';
+        persistState(true);
+        document.getElementById('library-modal').classList.add('hidden');
+        initRender();
+        showToast(`'${getActiveNovel().title}' 작품을 열었습니다`);
+      }
+
       // ---- CHARACTERS ----
       function renderCharacters() {
+        const nv = getActiveNovel();
         const grid = document.getElementById('character-grid');
-        const query = (state.charSearch || '').trim().toLowerCase();
-        const roleFilter = state.charFilterRole || 'all';
+        if (!nv) return;
+        const query = (lib.charSearch || '').trim().toLowerCase();
+        const roleFilter = lib.charFilterRole || 'all';
 
-        const filtered = state.characters.filter(c => {
+        const filtered = nv.characters.filter(c => {
           const matchRole = roleFilter === 'all' || c.role === roleFilter;
           const hay = [c.name, c.role, c.meta, c.tagline, (c.traits || []).join(' '), c.backstory].join(' ').toLowerCase();
           return matchRole && (!query || hay.includes(query));
         });
 
-        document.querySelectorAll('.char-filter-btn').forEach(btn => {
-          btn.classList.toggle('btn-soft', btn.dataset.role === roleFilter);
-        });
+        document.querySelectorAll('.char-filter-btn').forEach(btn => btn.classList.toggle('btn-soft', btn.dataset.role === roleFilter));
 
         if (filtered.length === 0) {
-          grid.innerHTML = `<div class="empty-state">조건에 맞는 캐릭터가 없습니다.<br/><span style="font-size:12px;color:var(--text-muted);">새 캐릭터를 추가하거나 검색어를 지워보세요.</span></div>`;
+          grid.innerHTML = `<div class="empty-state">등록된 캐릭터가 없습니다.<br/><span style="font-size:12px;color:var(--text-muted);">새 캐릭터를 추가하거나 검색어를 지워보세요.</span></div>`;
           return;
         }
 
@@ -2502,7 +2005,7 @@
           return `
             <article data-edit-char="${c.id}" class="char-card">
               <div class="char-card-top">
-                <div class="char-avatar font-serif" style="background-color:${c.color || '#8A653A'};">${escapeHtml(initial)}</div>
+                <div class="char-avatar font-serif" style="background-color:${c.color || PALETTE[0]};">${escapeHtml(initial)}</div>
                 <div style="min-width:0;flex:1;">
                   <div class="char-name-row">
                     <h3 class="font-serif">${escapeHtml(c.name)}</h3>
@@ -2519,23 +2022,11 @@
         }).join('');
       }
 
-      let selectedCharColor = CHAR_COLORS[0];
-
-      function renderCharColorPicker() {
-        const container = document.getElementById('char-color-picker');
-        container.innerHTML = CHAR_COLORS.map(hex =>
-          `<button type="button" data-char-color="${hex}" class="color-dot-btn ${selectedCharColor === hex ? 'active' : ''}" style="background-color:${hex};"></button>`
-        ).join('');
-        container.querySelectorAll('button').forEach(btn => {
-          btn.addEventListener('click', () => {
-            selectedCharColor = btn.dataset.charColor;
-            renderCharColorPicker();
-          });
-        });
-      }
+      let selectedCharColor = PALETTE[0];
 
       function openCharModal(charId) {
-        const existing = charId ? state.characters.find(c => c.id === charId) : null;
+        const nv = getActiveNovel();
+        const existing = charId ? nv.characters.find(c => c.id === charId) : null;
         document.getElementById('char-modal-heading').textContent = existing ? '캐릭터 편집' : '새 캐릭터 추가';
         document.getElementById('char-id').value = existing ? existing.id : '';
         document.getElementById('char-name').value = existing ? existing.name : '';
@@ -2548,17 +2039,19 @@
         document.getElementById('char-backstory').value = existing ? (existing.backstory || '') : '';
         document.getElementById('char-speech').value = existing ? (existing.speech || '') : '';
         document.getElementById('char-relations').value = existing ? (existing.relations || '') : '';
-        selectedCharColor = existing ? (existing.color || CHAR_COLORS[0]) : CHAR_COLORS[state.characters.length % CHAR_COLORS.length];
-        renderCharColorPicker();
+        selectedCharColor = existing ? (existing.color || PALETTE[0]) : PALETTE[nv.characters.length % PALETTE.length];
+        renderColorDots('char-color-picker', selectedCharColor, hex => {
+          selectedCharColor = hex;
+          renderColorDots('char-color-picker', selectedCharColor, arguments.callee);
+        });
         document.getElementById('btn-delete-char').classList.toggle('hidden', !existing);
         document.getElementById('char-modal').classList.remove('hidden');
       }
 
-      function closeCharModal() {
-        document.getElementById('char-modal').classList.add('hidden');
-      }
+      function closeCharModal() { document.getElementById('char-modal').classList.add('hidden'); }
 
       function saveCharFromModal() {
+        const nv = getActiveNovel();
         const name = document.getElementById('char-name').value.trim();
         if (!name) { showToast('캐릭터 이름을 입력해 주세요'); return; }
         const id = document.getElementById('char-id').value;
@@ -2577,11 +2070,12 @@
           relations: document.getElementById('char-relations').value.trim()
         };
         if (id) {
-          const idx = state.characters.findIndex(c => c.id === id);
-          if (idx >= 0) state.characters[idx] = payload;
+          const idx = nv.characters.findIndex(c => c.id === id);
+          if (idx >= 0) nv.characters[idx] = payload;
         } else {
-          state.characters.push(payload);
+          nv.characters.push(payload);
         }
+        touchNovel();
         persistState(true);
         closeCharModal();
         renderCharacters();
@@ -2590,8 +2084,10 @@
 
       // ---- PLOT ----
       function renderPlot() {
-        document.getElementById('story-logline-input').value = state.logline || '';
-        const isBoard = state.plotView !== 'list';
+        const nv = getActiveNovel();
+        if (!nv) return;
+        document.getElementById('story-logline-input').value = nv.logline || '';
+        const isBoard = lib.plotView !== 'list';
         document.getElementById('btn-plot-view-board').classList.toggle('active', isBoard);
         document.getElementById('btn-plot-view-list').classList.toggle('active', !isBoard);
         const board = document.getElementById('plot-board-container');
@@ -2603,8 +2099,8 @@
         if (isBoard) {
           board.innerHTML = acts.map(actKey => {
             const meta = ACT_META[actKey];
-            const items = state.plots.filter(p => p.act === actKey);
-            const cardsHtml = items.map(p => renderPlotCardHtml(p, true)).join('');
+            const items = nv.plots.filter(p => p.act === actKey);
+            const cardsHtml = items.map(p => renderPlotCardHtml(nv, p, true)).join('');
             return `
               <div data-act-col="${actKey}" class="plot-column">
                 <div class="plot-col-head">
@@ -2644,23 +2140,22 @@
               col.classList.remove('drag-over');
               const targetAct = col.dataset.actCol;
               if (!draggedPlotId || !targetAct) return;
-              const p = state.plots.find(x => x.id === draggedPlotId);
+              const p = nv.plots.find(x => x.id === draggedPlotId);
               if (p && p.act !== targetAct) {
                 p.act = targetAct;
-                persistState(true);
-                renderPlot();
+                touchNovel(); persistState(true); renderPlot();
                 showToast(`'${ACT_META[targetAct].label}' 단계로 이동했습니다`);
               }
             });
           });
           renderIcons(board);
         } else {
-          const ordered = acts.flatMap(actKey => state.plots.filter(p => p.act === actKey));
+          const ordered = acts.flatMap(actKey => nv.plots.filter(p => p.act === actKey));
           list.innerHTML = ordered.map((p, idx) => {
             const meta = ACT_META[p.act] || ACT_META.gi;
             const st = STATUS_META[p.status] || STATUS_META.idea;
-            const chIdx = state.chapters.findIndex(c => c.id === p.chapterId);
-            const chars = (p.characterIds || []).map(cid => state.characters.find(c => c.id === cid)).filter(Boolean);
+            const chIdx = nv.chapters.findIndex(c => c.id === p.chapterId);
+            const chars = (p.characterIds || []).map(cid => nv.characters.find(c => c.id === cid)).filter(Boolean);
             return `
               <div data-edit-plot="${p.id}" class="plot-list-row">
                 <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
@@ -2676,7 +2171,7 @@
                   <p style="margin:5px 0 0;font-size:12px;color:var(--text-secondary);line-height:1.5;">${escapeHtml(p.summary || '')}</p>
                 </div>
                 <div class="tag-row">
-                  ${chars.map(c => `<span class="char-pill" style="background-color:${c.color || '#8A653A'};">${escapeHtml(c.name)}</span>`).join('')}
+                  ${chars.map(c => `<span class="char-pill" style="background-color:${c.color || PALETTE[0]};">${escapeHtml(c.name)}</span>`).join('')}
                 </div>
               </div>
             `;
@@ -2684,10 +2179,10 @@
         }
       }
 
-      function renderPlotCardHtml(p, draggable) {
+      function renderPlotCardHtml(nv, p, draggable) {
         const st = STATUS_META[p.status] || STATUS_META.idea;
-        const chIdx = state.chapters.findIndex(c => c.id === p.chapterId);
-        const chars = (p.characterIds || []).map(cid => state.characters.find(c => c.id === cid)).filter(Boolean);
+        const chIdx = nv.chapters.findIndex(c => c.id === p.chapterId);
+        const chars = (p.characterIds || []).map(cid => nv.characters.find(c => c.id === cid)).filter(Boolean);
         return `
           <div data-edit-plot="${p.id}" data-plot-id="${p.id}" ${draggable ? 'draggable="true"' : ''} class="plot-card">
             <div class="plot-card-top">
@@ -2697,7 +2192,7 @@
             ${p.summary ? `<p>${escapeHtml(p.summary)}</p>` : ''}
             <div class="plot-card-foot">
               <div class="tag-row">
-                ${chars.map(c => `<span class="char-pill" style="background-color:${c.color || '#8A653A'};">${escapeHtml(c.name)}</span>`).join('')}
+                ${chars.map(c => `<span class="char-pill" style="background-color:${c.color || PALETTE[0]};">${escapeHtml(c.name)}</span>`).join('')}
               </div>
               ${chIdx >= 0 ? `<button type="button" data-jump-chapter="${p.chapterId}" class="jump-btn">${chIdx + 1}화 <span class="ico ico-xs" data-icon="arrow-up-right"></span></button>` : ''}
             </div>
@@ -2708,7 +2203,8 @@
       let plotSelectedChars = new Set();
 
       function openPlotModal(plotId, defaultAct) {
-        const existing = plotId ? state.plots.find(p => p.id === plotId) : null;
+        const nv = getActiveNovel();
+        const existing = plotId ? nv.plots.find(p => p.id === plotId) : null;
         document.getElementById('plot-modal-heading').textContent = existing ? '플롯 장면 편집' : '새 장면 추가';
         document.getElementById('plot-id').value = existing ? existing.id : '';
         document.getElementById('plot-title').value = existing ? existing.title : '';
@@ -2717,29 +2213,29 @@
         document.getElementById('plot-summary').value = existing ? (existing.summary || '') : '';
 
         const chSelect = document.getElementById('plot-chapter');
-        chSelect.innerHTML = `<option value="">연결 안 함</option>` + state.chapters.map((ch, idx) =>
+        chSelect.innerHTML = `<option value="">연결 안 함</option>` + nv.chapters.map((ch, idx) =>
           `<option value="${ch.id}">${idx + 1}화 · ${escapeHtml(ch.title || '제목 없음')}</option>`
         ).join('');
         chSelect.value = existing ? (existing.chapterId || '') : '';
 
         plotSelectedChars = new Set(existing ? (existing.characterIds || []) : []);
         const chips = document.getElementById('plot-char-chips');
-        if (state.characters.length === 0) {
+        if (nv.characters.length === 0) {
           chips.innerHTML = `<span style="font-size:11px;color:var(--text-muted);">캐릭터 탭에서 먼저 인물을 추가해 보세요.</span>`;
         } else {
-          chips.innerHTML = state.characters.map(c => {
+          chips.innerHTML = nv.characters.map(c => {
             const active = plotSelectedChars.has(c.id);
-            return `<button type="button" data-toggle-plot-char="${c.id}" class="chip-btn ${active ? 'active' : ''}" style="${active ? `background-color:${c.color || '#8A653A'};` : ''}">${escapeHtml(c.name)}</button>`;
+            return `<button type="button" data-toggle-plot-char="${c.id}" class="chip-btn ${active ? 'active' : ''}" style="${active ? `background-color:${c.color || PALETTE[0]};` : ''}">${escapeHtml(c.name)}</button>`;
           }).join('');
           chips.querySelectorAll('button').forEach(btn => {
             btn.addEventListener('click', () => {
               const cid = btn.dataset.togglePlotChar;
-              const c = state.characters.find(x => x.id === cid);
+              const c = nv.characters.find(x => x.id === cid);
               if (plotSelectedChars.has(cid)) plotSelectedChars.delete(cid);
               else plotSelectedChars.add(cid);
               const active = plotSelectedChars.has(cid);
               btn.classList.toggle('active', active);
-              btn.style.backgroundColor = active ? (c?.color || '#8A653A') : '';
+              btn.style.backgroundColor = active ? (c?.color || PALETTE[0]) : '';
             });
           });
         }
@@ -2747,11 +2243,10 @@
         document.getElementById('plot-modal').classList.remove('hidden');
       }
 
-      function closePlotModal() {
-        document.getElementById('plot-modal').classList.add('hidden');
-      }
+      function closePlotModal() { document.getElementById('plot-modal').classList.add('hidden'); }
 
       function savePlotFromModal() {
+        const nv = getActiveNovel();
         const title = document.getElementById('plot-title').value.trim();
         if (!title) { showToast('장면 제목을 입력해 주세요'); return; }
         const id = document.getElementById('plot-id').value;
@@ -2765,14 +2260,12 @@
           characterIds: Array.from(plotSelectedChars)
         };
         if (id) {
-          const idx = state.plots.findIndex(p => p.id === id);
-          if (idx >= 0) state.plots[idx] = payload;
+          const idx = nv.plots.findIndex(p => p.id === id);
+          if (idx >= 0) nv.plots[idx] = payload;
         } else {
-          state.plots.push(payload);
+          nv.plots.push(payload);
         }
-        persistState(true);
-        closePlotModal();
-        renderPlot();
+        touchNovel(); persistState(true); closePlotModal(); renderPlot();
         showToast(id ? '장면이 수정되었습니다' : '새 장면이 추가되었습니다');
       }
 
@@ -2780,23 +2273,17 @@
       function formatForCopy(plainText) {
         const cleaned = normalizeText(plainText);
         const lines = cleaned.split('\n');
-        return state.settings.copyBlankLine ? lines.filter(l => l.trim() !== '').join('\n\n') : lines.join('\n');
+        return lib.settings.copyBlankLine ? lines.filter(l => l.trim() !== '').join('\n\n') : lines.join('\n');
       }
 
       async function copyPlainText(text, successMsg) {
         try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(text);
-          } else { throw new Error('fallback'); }
+          if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
+          else throw new Error('fallback');
         } catch (e) {
           const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          ta.remove();
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
         }
         showToast(successMsg);
       }
@@ -2806,58 +2293,53 @@
         if (!ch) return;
         const cleaned = normalizeText(ch.content);
         const plain = formatForCopy(cleaned);
-        const s = state.settings;
+        const s = lib.settings;
         const pStyle = `font-family:${s.fontFamily};font-size:${s.fontSize}px;line-height:${s.lineHeight};margin:0 0 ${s.paraGap}px 0;text-indent:${s.indent ? '1em' : '0'};`;
         const html = cleaned.split('\n').map(line =>
           line.trim() === '' ? '<p style="margin:0 0 12px 0;">&nbsp;</p>' : `<p style="${pStyle}">${escapeHtml(line)}</p>`
         ).join('');
         try {
           if (navigator.clipboard && window.ClipboardItem) {
-            await navigator.clipboard.write([
-              new ClipboardItem({
-                'text/plain': new Blob([plain], { type: 'text/plain' }),
-                'text/html': new Blob([html], { type: 'text/html' })
-              })
-            ]);
+            await navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([plain], { type: 'text/plain' }), 'text/html': new Blob([html], { type: 'text/html' }) })]);
             showToast('현재 서식을 포함해 복사했습니다');
             return;
           }
         } catch (e) {}
         const div = document.createElement('div');
-        div.innerHTML = html;
-        div.style.position = 'fixed';
-        div.style.left = '-9999px';
+        div.innerHTML = html; div.style.position = 'fixed'; div.style.left = '-9999px';
         document.body.appendChild(div);
-        const range = document.createRange();
-        range.selectNodeContents(div);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-        document.execCommand('copy');
-        sel.removeAllRanges();
-        div.remove();
+        const range = document.createRange(); range.selectNodeContents(div);
+        const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        document.execCommand('copy'); sel.removeAllRanges(); div.remove();
         showToast('현재 서식을 포함해 복사했습니다');
       }
 
       function downloadFile(filename, content, mime) {
         const blob = new Blob([content], { type: mime });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        const a = document.createElement('a'); a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
         URL.revokeObjectURL(url);
+      }
+
+      function openProjectSettingsModal() {
+        const nv = getActiveNovel();
+        if (!nv) return;
+        document.getElementById('input-project-title').value = nv.title || '';
+        document.getElementById('input-project-genre').value = nv.genre || '';
+        document.getElementById('input-chapter-goal').value = nv.chapterGoal || 3000;
+        projectEditColor = nv.color || PALETTE[0];
+        const pick = hex => { projectEditColor = hex; renderColorDots('project-color-picker', projectEditColor, pick); };
+        renderColorDots('project-color-picker', projectEditColor, pick);
+        updateFileSyncUI();
+        document.getElementById('project-modal').classList.remove('hidden');
       }
 
       // ---- BIND EVENTS ----
       function bindEvents() {
         try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {}
 
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-        });
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
         document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
           const sidebar = document.getElementById('chapter-sidebar');
@@ -2878,82 +2360,135 @@
         document.getElementById('btn-cycle-theme').addEventListener('click', () => {
           const order = ['paper', 'white', 'dark'];
           const names = { paper: '한지 테마', white: '백지 테마', dark: '심야 테마' };
-          state.settings.theme = order[(order.indexOf(state.settings.theme) + 1) % order.length];
-          applyTypographySettings();
-          persistState();
-          showToast(names[state.settings.theme]);
+          lib.settings.theme = order[(order.indexOf(lib.settings.theme) + 1) % order.length];
+          applyTypographySettings(); persistState(); showToast(names[lib.settings.theme]);
         });
 
+        // Library Modal Events
+        document.getElementById('btn-open-library').addEventListener('click', openLibraryModal);
+        document.getElementById('btn-sidebar-library').addEventListener('click', openLibraryModal);
+        document.getElementById('btn-close-library').addEventListener('click', () => document.getElementById('library-modal').classList.add('hidden'));
+        document.getElementById('btn-library-open-backup').addEventListener('click', () => {
+          document.getElementById('library-modal').classList.add('hidden');
+          openProjectSettingsModal();
+        });
+        document.getElementById('btn-toggle-new-novel').addEventListener('click', () => {
+          const form = document.getElementById('new-novel-form');
+          const willShow = form.classList.contains('hidden');
+          form.classList.toggle('hidden');
+          if (willShow) {
+            document.getElementById('new-novel-title').value = '';
+            document.getElementById('new-novel-genre').value = '';
+            newNovelColor = PALETTE[lib.novels.length % PALETTE.length];
+            const pick = hex => { newNovelColor = hex; renderColorDots('new-novel-colors', newNovelColor, pick); };
+            renderColorDots('new-novel-colors', newNovelColor, pick);
+            document.getElementById('new-novel-title').focus();
+          }
+        });
+        document.getElementById('btn-cancel-new-novel').addEventListener('click', () => document.getElementById('new-novel-form').classList.add('hidden'));
+        document.getElementById('btn-confirm-new-novel').addEventListener('click', () => {
+          const title = document.getElementById('new-novel-title').value.trim();
+          if (!title) { showToast('소설 제목을 입력해 주세요'); return; }
+          const genre = document.getElementById('new-novel-genre').value.trim();
+          const nv = createBlankNovel(title, genre, newNovelColor);
+          lib.novels.unshift(nv);
+          switchNovel(nv.id);
+        });
+
+        document.getElementById('novel-grid').addEventListener('click', e => {
+          const dupBtn = e.target.closest('[data-dup-novel]');
+          if (dupBtn) {
+            e.stopPropagation();
+            const src = lib.novels.find(n => n.id === dupBtn.dataset.dupNovel);
+            if (!src) return;
+            const copy = JSON.parse(JSON.stringify(src));
+            copy.id = uid('nv');
+            copy.title = `${src.title} (사본)`;
+            copy.updatedAt = Date.now();
+            lib.novels.unshift(copy);
+            persistState(true); renderLibraryGrid();
+            showToast('작품을 복제했습니다');
+            return;
+          }
+          const delBtn = e.target.closest('[data-del-novel]');
+          if (delBtn) {
+            e.stopPropagation();
+            if (lib.novels.length <= 1) { showToast('최소 1개의 작품은 남아 있어야 합니다'); return; }
+            const nv = lib.novels.find(n => n.id === delBtn.dataset.delNovel);
+            if (!nv) return;
+            openConfirm('작품 삭제', `'${nv.title}' 작품의 모든 회차·캐릭터·플롯을 삭제할까요?`, () => {
+              lib.novels = lib.novels.filter(n => n.id !== nv.id);
+              if (lib.activeNovelId === nv.id) lib.activeNovelId = lib.novels[0].id;
+              persistState(true); renderLibraryGrid(); initRender();
+              showToast('작품이 삭제되었습니다');
+            });
+            return;
+          }
+          const card = e.target.closest('[data-open-novel]');
+          if (card) switchNovel(card.dataset.openNovel);
+        });
+
+        // Typography Popover
         const typePop = document.getElementById('type-popover');
-        document.getElementById('btn-toggle-type-popover').addEventListener('click', e => {
-          e.stopPropagation();
-          typePop.classList.toggle('hidden');
-        });
-        document.getElementById('btn-paste-rules-pill').addEventListener('click', e => {
-          e.stopPropagation();
-          typePop.classList.remove('hidden');
-        });
+        document.getElementById('btn-toggle-type-popover').addEventListener('click', e => { e.stopPropagation(); typePop.classList.toggle('hidden'); });
+        document.getElementById('btn-paste-rules-pill').addEventListener('click', e => { e.stopPropagation(); typePop.classList.remove('hidden'); });
         document.getElementById('btn-close-type-popover').addEventListener('click', () => typePop.classList.add('hidden'));
 
         document.addEventListener('click', e => {
-          if (!typePop.contains(e.target) && !e.target.closest('#btn-toggle-type-popover') && !e.target.closest('#btn-paste-rules-pill')) {
-            typePop.classList.add('hidden');
-          }
+          if (!typePop.contains(e.target) && !e.target.closest('#btn-toggle-type-popover') && !e.target.closest('#btn-paste-rules-pill')) typePop.classList.add('hidden');
           const copyDrop = document.getElementById('copy-dropdown');
-          if (!copyDrop.contains(e.target) && !e.target.closest('#btn-copy-menu')) {
-            copyDrop.classList.add('hidden');
-          }
+          if (!copyDrop.contains(e.target) && !e.target.closest('#btn-copy-menu')) copyDrop.classList.add('hidden');
         });
 
         document.querySelectorAll('.font-opt').forEach(btn => {
           btn.addEventListener('click', () => {
-            state.settings.fontFamily = btn.dataset.font;
-            state.settings.fontLabel = btn.dataset.label;
-            applyTypographySettings();
-            persistState();
+            lib.settings.fontFamily = btn.dataset.font;
+            lib.settings.fontLabel = btn.dataset.label;
+            applyTypographySettings(); persistState();
           });
         });
 
-        document.getElementById('range-font-size').addEventListener('input', e => { state.settings.fontSize = Number(e.target.value); applyTypographySettings(); persistState(); });
-        document.getElementById('range-line-height').addEventListener('input', e => { state.settings.lineHeight = Number(e.target.value); applyTypographySettings(); persistState(); });
-        document.getElementById('range-para-gap').addEventListener('input', e => { state.settings.paraGap = Number(e.target.value); applyTypographySettings(); persistState(); });
-        document.getElementById('toggle-indent').addEventListener('change', e => { state.settings.indent = e.target.checked; applyTypographySettings(); persistState(); });
-        document.getElementById('toggle-trim-leading').addEventListener('change', e => { state.settings.trimLeading = e.target.checked; persistState(); });
-        document.getElementById('toggle-collapse-blank').addEventListener('change', e => { state.settings.collapseBlank = e.target.checked; persistState(); });
-        document.getElementById('toggle-ellipsis').addEventListener('change', e => { state.settings.convertEllipsis = e.target.checked; persistState(); });
-        document.getElementById('toggle-copy-blank-line').addEventListener('change', e => { state.settings.copyBlankLine = e.target.checked; persistState(); });
+        document.getElementById('range-font-size').addEventListener('input', e => { lib.settings.fontSize = Number(e.target.value); applyTypographySettings(); persistState(); });
+        document.getElementById('range-line-height').addEventListener('input', e => { lib.settings.lineHeight = Number(e.target.value); applyTypographySettings(); persistState(); });
+        document.getElementById('range-para-gap').addEventListener('input', e => { lib.settings.paraGap = Number(e.target.value); applyTypographySettings(); persistState(); });
+        document.getElementById('toggle-indent').addEventListener('change', e => { lib.settings.indent = e.target.checked; applyTypographySettings(); persistState(); });
+        document.getElementById('toggle-trim-leading').addEventListener('change', e => { lib.settings.trimLeading = e.target.checked; persistState(); });
+        document.getElementById('toggle-collapse-blank').addEventListener('change', e => { lib.settings.collapseBlank = e.target.checked; persistState(); });
+        document.getElementById('toggle-ellipsis').addEventListener('change', e => { lib.settings.convertEllipsis = e.target.checked; persistState(); });
+        document.getElementById('toggle-copy-blank-line').addEventListener('change', e => { lib.settings.copyBlankLine = e.target.checked; persistState(); });
 
+        // Chapters
         document.getElementById('btn-add-chapter').addEventListener('click', () => {
-          const num = state.chapters.length + 1;
+          const nv = getActiveNovel();
+          const num = nv.chapters.length + 1;
           const newCh = { id: uid('ch'), title: `${num}화 초안`, status: 'draft', content: '' };
-          state.chapters.push(newCh);
-          state.activeChapterId = newCh.id;
-          persistState(true);
-          renderChapterList();
-          loadActiveChapterIntoEditor();
+          nv.chapters.push(newCh);
+          nv.activeChapterId = newCh.id;
+          touchNovel(); persistState(true); renderChapterList(); loadActiveChapterIntoEditor();
           showToast('새 회차가 추가되었습니다');
         });
 
         document.getElementById('chapter-list').addEventListener('click', e => {
+          const nv = getActiveNovel();
           const actionBtn = e.target.closest('button[data-action]');
           if (actionBtn) {
             e.stopPropagation();
             const { action, id } = actionBtn.dataset;
-            const idx = state.chapters.findIndex(c => c.id === id);
+            const idx = nv.chapters.findIndex(c => c.id === id);
             if (idx < 0) return;
             if (action === 'up' && idx > 0) {
-              [state.chapters[idx - 1], state.chapters[idx]] = [state.chapters[idx], state.chapters[idx - 1]];
-              persistState(true); renderChapterList(); loadActiveChapterIntoEditor();
-            } else if (action === 'down' && idx < state.chapters.length - 1) {
-              [state.chapters[idx], state.chapters[idx + 1]] = [state.chapters[idx + 1], state.chapters[idx]];
-              persistState(true); renderChapterList(); loadActiveChapterIntoEditor();
+              [nv.chapters[idx - 1], nv.chapters[idx]] = [nv.chapters[idx], nv.chapters[idx - 1]];
+              touchNovel(); persistState(true); renderChapterList(); loadActiveChapterIntoEditor();
+            } else if (action === 'down' && idx < nv.chapters.length - 1) {
+              [nv.chapters[idx], nv.chapters[idx + 1]] = [nv.chapters[idx + 1], nv.chapters[idx]];
+              touchNovel(); persistState(true); renderChapterList(); loadActiveChapterIntoEditor();
             } else if (action === 'del') {
-              if (state.chapters.length <= 1) { showToast('최소 1개의 회차는 남아 있어야 합니다'); return; }
-              const ch = state.chapters[idx];
+              if (nv.chapters.length <= 1) { showToast('최소 1개의 회차는 남아 있어야 합니다'); return; }
+              const ch = nv.chapters[idx];
               openConfirm('회차 삭제', `'${ch.title || '제목 없음'}' 회차를 삭제할까요?`, () => {
-                state.chapters.splice(idx, 1);
-                if (state.activeChapterId === id) state.activeChapterId = state.chapters[Math.max(0, idx - 1)].id;
-                persistState(true); renderChapterList(); loadActiveChapterIntoEditor();
+                nv.chapters.splice(idx, 1);
+                if (nv.activeChapterId === id) nv.activeChapterId = nv.chapters[Math.max(0, idx - 1)].id;
+                touchNovel(); persistState(true); renderChapterList(); loadActiveChapterIntoEditor();
                 showToast('회차가 삭제되었습니다');
               });
             }
@@ -2961,7 +2496,7 @@
           }
           const item = e.target.closest('.chapter-item');
           if (item) {
-            state.activeChapterId = item.dataset.chapterId;
+            nv.activeChapterId = item.dataset.chapterId;
             persistState(); renderChapterList(); loadActiveChapterIntoEditor();
             if (window.innerWidth <= 820) document.getElementById('chapter-sidebar').classList.add('mobile-hidden');
           }
@@ -2970,16 +2505,12 @@
         document.getElementById('editor-chapter-title').addEventListener('input', e => {
           const ch = getActiveChapter();
           if (!ch) return;
-          ch.title = e.target.value;
-          persistState();
-          renderChapterList();
+          ch.title = e.target.value; touchNovel(); persistState(); renderChapterList();
         });
         document.getElementById('chapter-status-select').addEventListener('change', e => {
           const ch = getActiveChapter();
           if (!ch) return;
-          ch.status = e.target.value;
-          persistState(true);
-          renderChapterList();
+          ch.status = e.target.value; touchNovel(); persistState(true); renderChapterList();
         });
 
         const editor = document.getElementById('manuscript-editor');
@@ -2987,12 +2518,12 @@
         editor.addEventListener('compositionend', () => {
           isComposing = false;
           const ch = getActiveChapter();
-          if (ch) { ch.content = getEditorPlainText(); refreshEmptyLineClasses(); updateStats(); persistState(); }
+          if (ch) { ch.content = getEditorPlainText(); touchNovel(); refreshEmptyLineClasses(); updateStats(); persistState(); }
         });
         editor.addEventListener('input', () => {
           if (isComposing) return;
           const ch = getActiveChapter();
-          if (ch) { ch.content = getEditorPlainText(); refreshEmptyLineClasses(); updateStats(); persistState(); }
+          if (ch) { ch.content = getEditorPlainText(); touchNovel(); refreshEmptyLineClasses(); updateStats(); persistState(); }
         });
 
         editor.addEventListener('paste', e => {
@@ -3001,14 +2532,10 @@
           const cleaned = normalizeText(raw);
           if (!cleaned) return;
           const lines = cleaned.split('\n');
-          if (lines.length === 1) {
-            document.execCommand('insertText', false, lines[0]);
-          } else {
-            const html = lines.map(line => line.trim() === '' ? '<p class="is-empty-line"><br></p>' : `<p>${escapeHtml(line)}</p>`).join('');
-            document.execCommand('insertHTML', false, html);
-          }
+          if (lines.length === 1) document.execCommand('insertText', false, lines[0]);
+          else document.execCommand('insertHTML', false, lines.map(line => line.trim() === '' ? '<p class="is-empty-line"><br></p>' : `<p>${escapeHtml(line)}</p>`).join(''));
           const ch = getActiveChapter();
-          if (ch) { ch.content = getEditorPlainText(); refreshEmptyLineClasses(); updateStats(); persistState(true); }
+          if (ch) { ch.content = getEditorPlainText(); touchNovel(); refreshEmptyLineClasses(); updateStats(); persistState(true); }
           showToast('서식을 정리해 붙여넣었습니다');
         });
 
@@ -3017,39 +2544,58 @@
           if (!ch) return;
           ch.content = normalizeText(getEditorPlainText()).replace(/^\n+|\n+$/g, '');
           editor.innerHTML = textToParagraphHtml(ch.content);
-          refreshEmptyLineClasses(); updateStats(); persistState(true);
+          touchNovel(); refreshEmptyLineClasses(); updateStats(); persistState(true);
           showToast('문단·공백·특수기호를 통일했습니다');
         });
 
-        document.getElementById('btn-copy-menu').addEventListener('click', e => {
-          e.stopPropagation();
-          document.getElementById('copy-dropdown').classList.toggle('hidden');
-        });
+        document.getElementById('btn-copy-menu').addEventListener('click', e => { e.stopPropagation(); document.getElementById('copy-dropdown').classList.toggle('hidden'); });
         document.getElementById('btn-copy-plain').addEventListener('click', () => {
           const ch = getActiveChapter();
           if (ch) copyPlainText(formatForCopy(ch.content), '균일한 순수 텍스트로 복사했습니다');
           document.getElementById('copy-dropdown').classList.add('hidden');
         });
-        document.getElementById('btn-copy-rich').addEventListener('click', () => {
-          copyRichHtml();
-          document.getElementById('copy-dropdown').classList.add('hidden');
-        });
+        document.getElementById('btn-copy-rich').addEventListener('click', () => { copyRichHtml(); document.getElementById('copy-dropdown').classList.add('hidden'); });
 
-        document.getElementById('btn-export-txt').addEventListener('click', () => {
-          const full = state.chapters.map((ch, idx) => `[제 ${idx + 1} 화] ${ch.title || '제목 없음'}\n\n${formatForCopy(ch.content)}`).join('\n\n\n---\n\n\n');
-          downloadFile(`${state.projectTitle || '소설'}.txt`, full, 'text/plain;charset=utf-8');
+        document.getElementById('btn-export-txt').addEventListener('click', async () => {
+          const nv = getActiveNovel();
+          const full = nv.chapters.map((ch, idx) => `[제 ${idx + 1} 화] ${ch.title || '제목 없음'}\n\n${formatForCopy(ch.content)}`).join('\n\n\n---\n\n\n');
+          const safeTitle = (nv.title || '소설').replace(/[\\/:*?"<>|]/g, '_');
+          if (nativeFs) {
+            try {
+              await nativeFs.writeFile({ path: `${safeTitle}.txt`, data: full, directory: 'DOCUMENTS', encoding: 'utf8', recursive: true });
+              showToast(`나의 iPad → 서재 → ${safeTitle}.txt 저장 완료`);
+              return;
+            } catch (e) {}
+          }
+          downloadFile(`${safeTitle}.txt`, full, 'text/plain;charset=utf-8');
           showToast('TXT 파일로 저장했습니다');
         });
 
-        const openProj = () => {
-          document.getElementById('input-project-title').value = state.projectTitle || '';
-          document.getElementById('input-chapter-goal').value = state.chapterGoal || 3000;
-          document.getElementById('project-modal').classList.remove('hidden');
-        };
-        document.getElementById('btn-open-project-modal').addEventListener('click', openProj);
-        document.getElementById('btn-open-backup').addEventListener('click', openProj);
-        document.getElementById('btn-sidebar-file-sync').addEventListener('click', openProj);
-        document.getElementById('btn-edit-goal').addEventListener('click', openProj);
+        // Project Settings & Backup
+        document.getElementById('btn-open-project-settings').addEventListener('click', openProjectSettingsModal);
+        document.getElementById('btn-open-backup').addEventListener('click', openProjectSettingsModal);
+        document.getElementById('btn-sidebar-file-sync').addEventListener('click', openProjectSettingsModal);
+        document.getElementById('btn-edit-goal').addEventListener('click', openProjectSettingsModal);
+        document.getElementById('btn-close-project-modal').addEventListener('click', () => document.getElementById('project-modal').classList.add('hidden'));
+        document.getElementById('btn-save-project-meta').addEventListener('click', () => {
+          const nv = getActiveNovel();
+          nv.title = document.getElementById('input-project-title').value.trim() || '제목 없는 작품';
+          nv.genre = document.getElementById('input-project-genre').value.trim();
+          nv.chapterGoal = Math.max(100, Number(document.getElementById('input-chapter-goal').value) || 3000);
+          nv.color = projectEditColor;
+          touchNovel(); updateNovelHeader(); updateStats(); persistState(true);
+          document.getElementById('project-modal').classList.add('hidden');
+          showToast('작품 설정을 저장했습니다');
+        });
+
+        document.getElementById('btn-native-save-now').addEventListener('click', () => writeLibraryToNativeFs(true));
+        document.getElementById('btn-native-load-now').addEventListener('click', () => {
+          openConfirm('파일 앱에서 복원', '나의 iPad → 서재 폴더의 seojae_library.json 내용으로 현재 서재를 덮어쓸까요?', () => {
+            loadLibraryFromNativeFs(false);
+            document.getElementById('project-modal').classList.add('hidden');
+          });
+        });
+
         document.getElementById('btn-link-new-file').addEventListener('click', linkNewAutoSaveFile);
         document.getElementById('btn-link-existing-file').addEventListener('click', linkExistingAutoSaveFile);
         document.getElementById('btn-sync-now').addEventListener('click', () => writeStateToLinkedFile(true));
@@ -3059,101 +2605,83 @@
           if (statusEl) statusEl.textContent = '자동 저장됨';
           showToast('파일 자동 저장 연결이 해제되었습니다');
         });
-        document.getElementById('btn-close-project-modal').addEventListener('click', () => document.getElementById('project-modal').classList.add('hidden'));
-        document.getElementById('btn-save-project-meta').addEventListener('click', () => {
-          state.projectTitle = document.getElementById('input-project-title').value.trim() || '제목 없는 작품';
-          state.chapterGoal = Math.max(100, Number(document.getElementById('input-chapter-goal').value) || 3000);
-          document.getElementById('project-title-display').textContent = state.projectTitle;
-          updateStats(); persistState(true);
-          document.getElementById('project-modal').classList.add('hidden');
-          showToast('작품 정보를 저장했습니다');
+
+        document.getElementById('btn-export-json').addEventListener('click', async () => {
+          const data = JSON.stringify(lib, null, 2);
+          if (nativeFs) {
+            await writeLibraryToNativeFs(true);
+            return;
+          }
+          downloadFile('seojae_library_backup.json', data, 'application/json');
+          showToast('전체 서재 백업 JSON 파일을 저장했습니다');
         });
-        document.getElementById('btn-export-json').addEventListener('click', () => {
-          downloadFile(`${state.projectTitle || 'seojae'}_backup.json`, JSON.stringify(state, null, 2), 'application/json');
-          showToast('백업 JSON 파일을 저장했습니다');
-        });
+
         document.getElementById('input-import-json').addEventListener('change', e => {
           const file = e.target.files[0];
           if (!file) return;
           const reader = new FileReader();
           reader.onload = () => {
             try {
-              const imported = JSON.parse(reader.result);
-              if (!imported || !Array.isArray(imported.chapters)) throw new Error('invalid');
-              const fallback = getDefaultState();
-              state = { ...fallback, ...imported, settings: { ...fallback.settings, ...(imported.settings || {}) } };
+              const imported = normalizeImportedData(JSON.parse(reader.result));
+              if (!imported) throw new Error('invalid');
+              lib = imported;
               persistState(true); initRender();
               document.getElementById('project-modal').classList.add('hidden');
               showToast('백업을 성공적으로 불러왔습니다');
-            } catch (err) { showToast('올바른 백업 파일이 아닙니다'); }
+            } catch (err) { showToast('올바른 서재 백업 파일이 아닙니다'); }
           };
           reader.readAsText(file);
           e.target.value = '';
         });
-        document.getElementById('btn-reset-demo').addEventListener('click', () => {
-          openConfirm('새 빈 작품 시작', '현재 작성한 원고, 캐릭터, 플롯이 모두 지워지고 빈 작품으로 초기화됩니다. 먼저 JSON 백업을 해두셨나요?', () => {
-            const firstId = uid('ch');
-            state = { ...getDefaultState(), projectTitle: '새 소설', logline: '', activeChapterId: firstId, chapters: [{ id: firstId, title: '프롤로그', status: 'draft', content: '' }], characters: [], plots: [] };
-            persistState(true);
-            document.getElementById('project-modal').classList.add('hidden');
-            initRender();
-            showToast('새 작품이 시작되었습니다');
-          });
-        });
 
-        // Character Events
+        // Characters
         document.getElementById('btn-new-character').addEventListener('click', () => openCharModal(null));
         document.getElementById('btn-close-char-modal').addEventListener('click', closeCharModal);
         document.getElementById('btn-cancel-char').addEventListener('click', closeCharModal);
         document.getElementById('btn-save-char').addEventListener('click', saveCharFromModal);
         document.getElementById('btn-delete-char').addEventListener('click', () => {
+          const nv = getActiveNovel();
           const id = document.getElementById('char-id').value;
-          const c = state.characters.find(x => x.id === id);
+          const c = nv.characters.find(x => x.id === id);
           if (!c) return;
           openConfirm('캐릭터 삭제', `'${c.name}' 캐릭터를 삭제할까요?`, () => {
-            state.characters = state.characters.filter(x => x.id !== id);
-            state.plots.forEach(p => { p.characterIds = (p.characterIds || []).filter(cid => cid !== id); });
-            persistState(true); closeCharModal(); renderCharacters();
+            nv.characters = nv.characters.filter(x => x.id !== id);
+            nv.plots.forEach(p => { p.characterIds = (p.characterIds || []).filter(cid => cid !== id); });
+            touchNovel(); persistState(true); closeCharModal(); renderCharacters();
             showToast('캐릭터가 삭제되었습니다');
           });
         });
-        document.getElementById('character-grid').addEventListener('click', e => {
-          const card = e.target.closest('[data-edit-char]');
-          if (card) openCharModal(card.dataset.editChar);
-        });
-        document.getElementById('char-role-filters').addEventListener('click', e => {
-          const btn = e.target.closest('.char-filter-btn');
-          if (!btn) return;
-          state.charFilterRole = btn.dataset.role;
-          renderCharacters();
-        });
-        document.getElementById('char-search-input').addEventListener('input', e => {
-          state.charSearch = e.target.value;
-          renderCharacters();
-        });
+        document.getElementById('character-grid').addEventListener('click', e => { const card = e.target.closest('[data-edit-char]'); if (card) openCharModal(card.dataset.editChar); });
+        document.getElementById('char-role-filters').addEventListener('click', e => { const btn = e.target.closest('.char-filter-btn'); if (btn) { lib.charFilterRole = btn.dataset.role; renderCharacters(); } });
+        document.getElementById('char-search-input').addEventListener('input', e => { lib.charSearch = e.target.value; renderCharacters(); });
 
-        // Plot Events
+        // Plot
         document.getElementById('btn-new-plot').addEventListener('click', () => openPlotModal(null, 'gi'));
         document.getElementById('btn-close-plot-modal').addEventListener('click', closePlotModal);
         document.getElementById('btn-cancel-plot').addEventListener('click', closePlotModal);
         document.getElementById('btn-save-plot').addEventListener('click', savePlotFromModal);
         document.getElementById('btn-delete-plot').addEventListener('click', () => {
+          const nv = getActiveNovel();
           const id = document.getElementById('plot-id').value;
-          const p = state.plots.find(x => x.id === id);
+          const p = nv.plots.find(x => x.id === id);
           if (!p) return;
           openConfirm('장면 삭제', `'${p.title}' 장면을 삭제할까요?`, () => {
-            state.plots = state.plots.filter(x => x.id !== id);
-            persistState(true); closePlotModal(); renderPlot();
+            nv.plots = nv.plots.filter(x => x.id !== id);
+            touchNovel(); persistState(true); closePlotModal(); renderPlot();
             showToast('장면이 삭제되었습니다');
           });
         });
-        document.getElementById('story-logline-input').addEventListener('input', e => { state.logline = e.target.value; persistState(); });
-        document.getElementById('btn-plot-view-board').addEventListener('click', () => { state.plotView = 'board'; persistState(); renderPlot(); });
-        document.getElementById('btn-plot-view-list').addEventListener('click', () => { state.plotView = 'list'; persistState(); renderPlot(); });
+        document.getElementById('story-logline-input').addEventListener('input', e => {
+          const nv = getActiveNovel();
+          if (nv) { nv.logline = e.target.value; touchNovel(); persistState(); }
+        });
+        document.getElementById('btn-plot-view-board').addEventListener('click', () => { lib.plotView = 'board'; persistState(); renderPlot(); });
+        document.getElementById('btn-plot-view-list').addEventListener('click', () => { lib.plotView = 'list'; persistState(); renderPlot(); });
 
         const handlePlotClick = e => {
+          const nv = getActiveNovel();
           const jumpBtn = e.target.closest('[data-jump-chapter]');
-          if (jumpBtn) { e.stopPropagation(); state.activeChapterId = jumpBtn.dataset.jumpChapter; switchTab('write'); loadActiveChapterIntoEditor(); return; }
+          if (jumpBtn) { e.stopPropagation(); nv.activeChapterId = jumpBtn.dataset.jumpChapter; switchTab('write'); loadActiveChapterIntoEditor(); return; }
           const addBtn = e.target.closest('[data-quick-add-act]');
           if (addBtn) { e.stopPropagation(); openPlotModal(null, addBtn.dataset.quickAddAct); return; }
           const card = e.target.closest('[data-edit-plot]');
@@ -3163,15 +2691,13 @@
         document.getElementById('plot-list-container').addEventListener('click', handlePlotClick);
 
         document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirm);
-        document.getElementById('btn-confirm-ok').addEventListener('click', () => {
-          const cb = confirmCallback; closeConfirm();
-          if (typeof cb === 'function') cb();
-        });
+        document.getElementById('btn-confirm-ok').addEventListener('click', () => { const cb = confirmCallback; closeConfirm(); if (typeof cb === 'function') cb(); });
 
         document.addEventListener('keydown', e => {
           if (e.key === 'Escape') {
             typePop.classList.add('hidden');
             document.getElementById('copy-dropdown').classList.add('hidden');
+            document.getElementById('library-modal').classList.add('hidden');
             closeCharModal(); closePlotModal();
             document.getElementById('project-modal').classList.add('hidden');
             closeConfirm();
@@ -3180,21 +2706,32 @@
       }
 
       function initRender() {
-        document.getElementById('project-title-display').textContent = state.projectTitle || '제목 없는 작품';
         if (window.innerWidth <= 820) document.getElementById('chapter-sidebar').classList.add('mobile-hidden');
         renderIcons(document);
+        updateNovelHeader();
         applyTypographySettings();
         updateFileSyncUI();
         renderChapterList();
         loadActiveChapterIntoEditor();
         renderCharacters();
         renderPlot();
-        switchTab(state.activeTab || 'write');
+        switchTab(lib.activeTab || 'write');
       }
 
       window.addEventListener('DOMContentLoaded', () => {
         bindEvents();
         initRender();
+        // Inside Capacitor IPA, ensure native backup file stays synced on startup
+        if (nativeFs) {
+          const hasLocal = !!localStorage.getItem(LIB_STORAGE_KEY);
+          if (!hasLocal) {
+            loadLibraryFromNativeFs(true).then(loaded => {
+              if (!loaded) writeLibraryToNativeFs(false);
+            });
+          } else {
+            writeLibraryToNativeFs(false);
+          }
+        }
       });
     })();
   </script>
