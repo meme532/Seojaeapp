@@ -26,6 +26,12 @@ jobs:
           fi
           npx cap sync ios
 
+      - name: Enable Files app folder sharing (Info.plist)
+        run: |
+          PLIST="ios/App/App/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :UIFileSharingEnabled true" "$PLIST" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :UIFileSharingEnabled bool true" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :LSSupportsOpeningDocumentsInPlace true" "$PLIST" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :LSSupportsOpeningDocumentsInPlace bool true" "$PLIST"
+
       - name: Build unsigned Release app
         run: |
           if [ -d "ios/App/App.xcworkspace" ]; then
