@@ -68,5 +68,14 @@ jobs:
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Seojae-unsigned-ipa
-          path: Seojae-unsigned.ipa
+          name: Seojae-unsigned-v3-ipa
+          path: Seojae-unsigned-v3.ipa
+
+      - name: Apply custom app icon
+        run: |
+          if [ -f "icon.png" ]; then
+            ICONSET="ios/App/App/Assets.xcassets/AppIcon.appiconset"
+            mkdir -p "$ICONSET"
+            sips -z 1024 1024 icon.png --out "$ICONSET/AppIcon-512@2x.png"
+            echo "Applied custom icon.png to AppIcon.appiconset"
+          fi
