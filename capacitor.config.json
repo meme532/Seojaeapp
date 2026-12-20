@@ -3,6 +3,10 @@
   "appName": "서재",
   "webDir": "www",
   "bundledWebRuntime": false,
+  "server": {
+    "url": "https://leafy-snickerdoodle-e4cd17.netlify.app",
+    "cleartext": false
+  },
   "ios": {
     "contentInset": "never",
     "backgroundColor": "#F6F3ED"
