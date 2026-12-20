@@ -1,13 +1,14 @@
 {
   "name": "seojae-novel-app",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "서재 - 소설 집필 스튜디오 (iOS/iPadOS)",
+  "description": "서재 - 멀티 소설 집필 스튜디오 (iOS/iPadOS)",
   "scripts": {
     "sync": "npx cap sync ios"
   },
   "dependencies": {
-    "@capacitor/core": "^6.1.2"
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/filesystem": "^6.0.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.2",
