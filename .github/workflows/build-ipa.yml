@@ -1,81 +1,46 @@
-name: Build Unsigned iOS IPA
+name: Build Unsigned IPA (Fast XcodeGen)
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main, master ]
-  workflow_dispatch:
 
 jobs:
-  build-ipa:
+  build:
     runs-on: macos-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
+      - name: Install XcodeGen
+        run: brew install xcodegen
 
-      - name: Install dependencies & Capacitor iOS
-        run: |
-          npm install
-          if [ ! -d "ios" ]; then
-            npx cap add ios
-          fi
-          npx cap sync ios
+      - name: Generate Xcode project
+        run: xcodegen generate
 
-      - name: Apply custom app icon
+      - name: Build Release (unsigned)
         run: |
-          if [ -f "icon.png" ]; then
-            ICONSET="ios/App/App/Assets.xcassets/AppIcon.appiconset"
-            mkdir -p "$ICONSET"
-            sips -z 1024 1024 icon.png --out "$ICONSET/AppIcon-512@2x.png"
-            echo "Applied custom icon.png to AppIcon.appiconset"
-          fi
+          xcodebuild \
+            -project Seojae.xcodeproj \
+            -scheme Seojae \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES
 
-      - name: Enable Files app folder sharing (Info.plist)
+      - name: Package IPA
         run: |
-          PLIST="ios/App/App/Info.plist"
-          /usr/libexec/PlistBuddy -c "Set :UIFileSharingEnabled true" "$PLIST" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :UIFileSharingEnabled bool true" "$PLIST"
-          /usr/libexec/PlistBuddy -c "Set :LSSupportsOpeningDocumentsInPlace true" "$PLIST" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :LSSupportsOpeningDocumentsInPlace bool true" "$PLIST"
-
-      - name: Build unsigned Release app
-        run: |
-          if [ -d "ios/App/App.xcworkspace" ]; then
-            xcodebuild \
-              -workspace ios/App/App.xcworkspace \
-              -scheme App \
-              -configuration Release \
-              -sdk iphoneos \
-              -derivedDataPath build \
-              CODE_SIGN_IDENTITY="" \
-              CODE_SIGNING_REQUIRED=NO \
-              CODE_SIGNING_ALLOWED=NO \
-              build
-          else
-            xcodebuild \
-              -project ios/App/App.xcodeproj \
-              -scheme App \
-              -configuration Release \
-              -sdk iphoneos \
-              -derivedDataPath build \
-              CODE_SIGN_IDENTITY="" \
-              CODE_SIGNING_REQUIRED=NO \
-              CODE_SIGNING_ALLOWED=NO \
-              build
-          fi
-
-      - name: Package unsigned IPA
-        run: |
-          rm -rf Payload Seojae-unsigned.ipa
           mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/App.app Payload/App.app
+          cp -r build/Build/Products/Release-iphoneos/Seojae.app Payload/
           zip -r Seojae-unsigned.ipa Payload
+          rm -rf Payload
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
           name: Seojae-unsigned-ipa
           path: Seojae-unsigned.ipa
+          retention-days: 30

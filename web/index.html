@@ -1,0 +1,3323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="서재" />
+  <title>서재 — 소설 집필 스튜디오</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #F6F3ED;
+      --bg-panel: #EFEAE0;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #FAF8F4;
+      --text-primary: #26221E;
+      --text-secondary: #685F56;
+      --text-muted: #938A80;
+      --border: #E2DBD0;
+      --border-strong: #CEC4B5;
+      --accent: #8A653A;
+      --accent-hover: #70502C;
+      --accent-soft: #F0E6D8;
+      --accent-fg: #FFFFFF;
+      --danger: #B34A3C;
+      --danger-soft: #FBECE9;
+      --hover-bg: rgba(38, 34, 30, 0.05);
+      --shadow-sheet: 0 12px 36px rgba(38, 34, 30, 0.06), 0 1px 3px rgba(38, 34, 30, 0.04);
+      --shadow-pop: 0 18px 44px rgba(38, 34, 30, 0.16), 0 2px 8px rgba(38, 34, 30, 0.08);
+      --backdrop: rgba(20, 18, 16, 0.48);
+
+      --badge-idea-bg: #E7E5E4;
+      --badge-idea-fg: #44403C;
+      --badge-draft-bg: #FEF3C7;
+      --badge-draft-fg: #92400E;
+      --badge-revise-bg: #E0F2FE;
+      --badge-revise-fg: #075985;
+      --badge-done-bg: #D1FAE5;
+      --badge-done-fg: #065F46;
+
+      --editor-font: 'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', Georgia, serif;
+      --editor-size: 17px;
+      --editor-line-height: 1.95;
+      --editor-para-gap: 10px;
+      --editor-indent: 1em;
+    }
+
+    [data-theme="white"] {
+      --bg-app: #F4F5F7;
+      --bg-panel: #ECEEF2;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F9FAFB;
+      --text-primary: #1B1E23;
+      --text-secondary: #565E6B;
+      --text-muted: #8891A0;
+      --border: #DEE2E8;
+      --border-strong: #C5CCD6;
+      --accent: #365A80;
+      --accent-hover: #284565;
+      --accent-soft: #E6EDF5;
+      --accent-fg: #FFFFFF;
+      --hover-bg: rgba(27, 30, 35, 0.05);
+      --shadow-sheet: 0 10px 30px rgba(27, 30, 35, 0.05), 0 1px 3px rgba(27, 30, 35, 0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #171614;
+      --bg-panel: #1E1C19;
+      --bg-surface: #23211E;
+      --bg-elevated: #2A2723;
+      --text-primary: #EAE5DC;
+      --text-secondary: #A9A094;
+      --text-muted: #7C7469;
+      --border: #332F2A;
+      --border-strong: #464038;
+      --accent: #C9A672;
+      --accent-hover: #D9BA89;
+      --accent-soft: #332B20;
+      --accent-fg: #1A1714;
+      --danger: #E07A6B;
+      --danger-soft: rgba(224, 122, 107, 0.14);
+      --hover-bg: rgba(255, 255, 255, 0.06);
+      --shadow-sheet: 0 14px 40px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-pop: 0 20px 50px rgba(0, 0, 0, 0.5);
+      --backdrop: rgba(0, 0, 0, 0.6);
+
+      --badge-idea-bg: rgba(120, 113, 108, 0.35);
+      --badge-idea-fg: #E7E5E4;
+      --badge-draft-bg: rgba(180, 130, 30, 0.28);
+      --badge-draft-fg: #FDE68A;
+      --badge-revise-bg: rgba(14, 116, 144, 0.32);
+      --badge-revise-fg: #BAE6FD;
+      --badge-done-bg: rgba(16, 120, 80, 0.32);
+      --badge-done-fg: #A7F3D0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; padding: 0; }
+    .hidden { display: none !important; }
+    .font-serif { font-family: 'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', Georgia, serif; }
+
+    .app-shell {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-app);
+    }
+
+    .ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .ico svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ico-sm { width: 13px; height: 13px; }
+    .ico-xs { width: 11px; height: 11px; }
+    .ico-lg { width: 17px; height: 17px; }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    /* Header */
+    .topbar {
+      min-height: calc(56px + env(safe-area-inset-top, 0px));
+      flex-shrink: 0;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-left: calc(14px + env(safe-area-inset-left, 0px));
+      padding-right: calc(14px + env(safe-area-inset-right, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 30;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      text-align: left;
+      padding: 4px 6px;
+      border-radius: 10px;
+      transition: background-color 0.15s;
+    }
+    .brand-btn:hover { background-color: var(--hover-bg); }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background-color: var(--accent);
+      color: var(--accent-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 175px;
+    }
+    .brand-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px;
+      border-radius: 12px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active { background-color: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--border-strong); background-color: var(--bg-elevated); }
+    .btn-elevated { background-color: var(--bg-elevated); }
+    .btn-icon { padding: 7px; color: var(--text-secondary); }
+    .btn-accent { background-color: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+    .btn-accent:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-soft { background-color: var(--accent-soft); border-color: transparent; color: var(--accent); }
+    .btn-soft:hover { opacity: 0.9; }
+    .btn-danger-ghost { border-color: transparent; background: transparent; color: var(--danger); padding: 6px 10px; }
+    .btn-danger-ghost:hover { background-color: var(--danger-soft); }
+    .btn-danger-solid { background-color: var(--danger); border-color: var(--danger); color: #FFFFFF; }
+
+    /* Workspace */
+    .workspace { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidden; }
+    .view-section { flex: 1; display: flex; min-width: 0; min-height: 0; }
+    .view-scroll { flex: 1; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 24px 20px 40px; }
+    .container-lg { width: 100%; max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .container-xl { width: 100%; max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 262px;
+      flex-shrink: 0;
+      background-color: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      z-index: 35;
+    }
+    .sidebar-novel-bar {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--bg-elevated);
+    }
+    .novel-switch-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+      text-align: left;
+      padding: 4px 6px;
+      border-radius: 8px;
+      transition: background-color 0.15s;
+    }
+    .novel-switch-btn:hover { background-color: var(--hover-bg); }
+    .novel-color-bar { width: 4px; height: 26px; border-radius: 99px; flex-shrink: 0; }
+    .sidebar-head {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .chapter-list {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .chapter-item {
+      border-radius: 12px;
+      padding: 10px 11px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+    .chapter-item:hover { background-color: var(--hover-bg); }
+    .chapter-item.active {
+      background-color: var(--bg-surface);
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    .chapter-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .chapter-item-info { min-width: 0; flex: 1; }
+    .chapter-item-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .chapter-num { font-size: 10px; font-weight: 600; color: var(--text-muted); }
+    .chapter-name { font-size: 13px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chapter-item.active .chapter-name { color: var(--text-primary); }
+    .chapter-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; opacity: 0.35; transition: opacity 0.15s; }
+    .chapter-item:hover .chapter-actions, .chapter-item.active .chapter-actions { opacity: 1; }
+    .chapter-act-btn { padding: 3px; border-radius: 5px; color: var(--text-secondary); }
+    .chapter-act-btn:hover { background-color: var(--hover-bg); color: var(--text-primary); }
+    .chapter-act-btn.del:hover { background-color: var(--danger-soft); color: var(--danger); }
+    .chapter-act-btn:disabled { opacity: 0.25; pointer-events: none; }
+    .chapter-count { margin-top: 6px; font-size: 10px; color: var(--text-muted); }
+
+    .sidebar-foot {
+      padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .sidebar-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .sidebar-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background-color: #A8A29E; flex-shrink: 0; }
+    .sync-dot.on { background-color: #059669; }
+
+    /* Badges */
+    .badge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 99px; font-size: 10px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+    .badge-idea { background-color: var(--badge-idea-bg); color: var(--badge-idea-fg); }
+    .badge-draft { background-color: var(--badge-draft-bg); color: var(--badge-draft-fg); }
+    .badge-revise { background-color: var(--badge-revise-bg); color: var(--badge-revise-fg); }
+    .badge-done { background-color: var(--badge-done-bg); color: var(--badge-done-fg); }
+    .badge-accent { background-color: var(--accent-soft); color: var(--accent); }
+
+    /* Editor */
+    .editor-main { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+    .editor-toolbar {
+      padding: 8px 18px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .dropdown-wrap { position: relative; }
+    .dropdown-menu {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 6px);
+      width: 215px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-pop);
+      padding: 6px;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .dropdown-item { width: 100%; text-align: left; padding: 9px 10px; border-radius: 8px; display: flex; flex-direction: column; gap: 2px; }
+    .dropdown-item:hover { background-color: var(--hover-bg); }
+    .dropdown-item strong { font-size: 12px; color: var(--text-primary); }
+    .dropdown-item span { font-size: 11px; color: var(--text-muted); }
+    .select-input { font-size: 12px; padding: 6px 9px; border-radius: 9px; border: 1px solid var(--border); background-color: var(--bg-surface); color: var(--text-secondary); outline: none; }
+
+    .manuscript-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 28px 20px 44px; }
+    .manuscript-sheet {
+      max-width: 740px;
+      width: 100%;
+      margin: 0 auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sheet);
+      padding: 44px 48px 56px;
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .sheet-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .sheet-ep { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: var(--text-muted); }
+    .sheet-font-badge { font-size: 11px; color: var(--text-muted); }
+    .chapter-title-input {
+      font-family: var(--editor-font);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      outline: none;
+      width: 100%;
+      padding: 0 0 14px;
+      margin-bottom: 24px;
+    }
+    #manuscript-editor {
+      font-family: var(--editor-font);
+      font-size: var(--editor-size);
+      line-height: var(--editor-line-height);
+      color: var(--text-primary);
+      outline: none;
+      min-height: 50vh;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      caret-color: var(--accent);
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    #manuscript-editor p {
+      margin: 0 0 var(--editor-para-gap) 0;
+      text-indent: var(--editor-indent);
+      font-family: inherit !important;
+      font-size: inherit !important;
+      line-height: inherit !important;
+      color: inherit !important;
+      background: transparent !important;
+    }
+    #manuscript-editor p.is-empty-line { text-indent: 0; min-height: calc(var(--editor-size) * 1.1); }
+    #manuscript-editor * {
+      font-family: inherit !important;
+      font-size: inherit !important;
+      line-height: inherit !important;
+      color: inherit !important;
+      background: transparent !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+    }
+    #manuscript-editor {
+      position: relative;
+    }
+    #manuscript-editor:empty::before, #manuscript-editor.is-blank::before {
+      content: attr(data-placeholder);
+      color: var(--text-muted);
+      pointer-events: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+    }
+    #manuscript-editor:focus::before {
+      display: none !important;
+      content: none !important;
+    }
+
+    .statusbar {
+      min-height: calc(42px + env(safe-area-inset-bottom, 0px));
+      flex-shrink: 0;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding-top: 4px;
+      padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+      padding-left: calc(16px + env(safe-area-inset-left, 0px));
+      padding-right: calc(16px + env(safe-area-inset-right, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .stats-left { display: flex; align-items: center; gap: 16px; overflow-x: auto; white-space: nowrap; }
+    .stats-left strong { color: var(--text-primary); font-weight: 600; }
+    .goal-btn { display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 11px; color: var(--text-muted); }
+    .goal-track { width: 78px; height: 6px; border-radius: 99px; background-color: var(--bg-panel); border: 1px solid var(--border); overflow: hidden; }
+    .goal-fill { height: 100%; border-radius: 99px; background-color: var(--accent); transition: width 0.25s ease; }
+
+    /* Headers / Filters */
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .page-header h1 { margin: 0; font-size: 22px; font-weight: 700; }
+    .page-header p { margin: 4px 0 0; font-size: 13px; color: var(--text-secondary); }
+    .filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .filter-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .search-box { position: relative; width: 240px; max-width: 100%; }
+    .search-box .ico { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+    .search-input { width: 100%; padding: 7px 11px 7px 32px; border-radius: 9px; border: 1px solid var(--border); background-color: var(--bg-surface); font-size: 12px; outline: none; }
+    .search-input:focus { border-color: var(--accent); }
+
+    /* Bookshelf Grid */
+    .novel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .novel-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .novel-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .novel-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .novel-spine { width: 10px; flex-shrink: 0; }
+    .novel-card-body { flex: 1; min-width: 0; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .novel-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .novel-card h4 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .novel-card-stats { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--text-secondary); flex-wrap: wrap; }
+    .novel-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 10px; color: var(--text-muted); }
+
+    /* Character Cards */
+    .char-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .char-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .char-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .char-card-top { display: flex; align-items: flex-start; gap: 12px; }
+    .char-avatar { width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 19px; font-weight: 700; }
+    .char-name-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .char-name-row h3 { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .char-meta { margin: 3px 0 0; font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .char-tagline { margin: 0; font-size: 12px; line-height: 1.55; color: var(--text-secondary); min-height: 36px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .trait-pill { padding: 2px 8px; border-radius: 99px; font-size: 10px; background-color: var(--bg-panel); border: 1px solid var(--border); color: var(--text-secondary); }
+    .char-speech { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .empty-state { grid-column: 1 / -1; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 44px 20px; text-align: center; color: var(--text-secondary); font-size: 13px; }
+
+    /* Plot */
+    .segmented { display: inline-flex; padding: 3px; border-radius: 9px; background-color: var(--bg-panel); border: 1px solid var(--border); }
+    .seg-btn { padding: 5px 11px; border-radius: 7px; font-size: 12px; color: var(--text-secondary); }
+    .seg-btn.active { background-color: var(--bg-surface); color: var(--text-primary); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+    .logline-bar { background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .logline-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent); flex-shrink: 0; }
+    .logline-input { flex: 1; min-width: 200px; background: transparent; border: none; border-bottom: 1px solid transparent; outline: none; font-size: 14px; padding: 2px 0; }
+    .logline-input:focus { border-bottom-color: var(--accent); }
+    .plot-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .plot-column { background-color: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 240px; transition: background-color 0.15s, border-color 0.15s; }
+    .plot-column.drag-over { background-color: var(--accent-soft); border-color: var(--accent); }
+    .plot-col-head { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 8px; border-bottom: 1px solid var(--border); }
+    .plot-col-title { display: flex; align-items: center; gap: 7px; }
+    .act-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .plot-col-title strong { font-size: 14px; }
+    .plot-col-title span { font-size: 11px; color: var(--text-muted); }
+    .plot-cards { display: flex; flex-direction: column; gap: 9px; }
+    .plot-card { background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03); transition: transform 0.15s, border-color 0.15s; }
+    .plot-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .plot-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .plot-card h4 { margin: 0; font-size: 13px; line-height: 1.4; font-weight: 700; }
+    .plot-card p { margin: 0; font-size: 11px; line-height: 1.55; color: var(--text-secondary); }
+    .plot-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .char-pill { padding: 2px 7px; border-radius: 99px; font-size: 10px; font-weight: 500; color: #FFFFFF; }
+    .jump-btn { display: inline-flex; align-items: center; gap: 2px; font-size: 10px; font-weight: 600; color: var(--accent); }
+    .jump-btn:hover { text-decoration: underline; }
+    .plot-drop-empty { text-align: center; padding: 28px 10px; font-size: 11px; color: var(--text-muted); border: 1px dashed var(--border-strong); border-radius: 12px; }
+    .plot-list { display: flex; flex-direction: column; gap: 10px; }
+    .plot-list-row { background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; cursor: pointer; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .plot-list-row:hover { border-color: var(--border-strong); }
+    .act-circle { width: 28px; height: 28px; border-radius: 50%; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    /* Popover */
+    .popover {
+      position: fixed;
+      top: calc(64px + env(safe-area-inset-top, 0px));
+      right: calc(14px + env(safe-area-inset-right, 0px));
+      width: 310px;
+      max-width: calc(100vw - 28px);
+      max-height: calc(100dvh - 80px);
+      overflow-y: auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-pop);
+      padding: 16px;
+      z-index: 55;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .popover-head { display: flex; align-items: center; justify-content: space-between; }
+    .popover-head h3 { margin: 0; font-size: 14px; font-weight: 700; }
+    .font-list { display: flex; flex-direction: column; gap: 5px; }
+    .font-opt { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border); background-color: var(--bg-surface); font-size: 14px; }
+    .font-opt.active { background-color: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .font-opt small { font-size: 10px; color: var(--text-muted); }
+    .pop-divider { border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .slider-label { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px; color: var(--text-secondary); }
+    .slider-label strong { color: var(--text-primary); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; cursor: pointer; }
+    .toggle-row input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; background-color: var(--backdrop); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-card { width: 100%; max-width: 640px; max-height: 90dvh; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-pop); display: flex; flex-direction: column; overflow: hidden; }
+    .modal-card.lg { max-width: 780px; }
+    .modal-card.sm { max-width: 460px; }
+    .modal-card.md { max-width: 520px; }
+    .modal-card.xs { max-width: 360px; padding: 20px; gap: 16px; }
+    .modal-head { padding: 15px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
+    .modal-body { padding: 18px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 14px; }
+    .modal-foot { padding: 12px 18px; border-top: 1px solid var(--border); background-color: var(--bg-elevated); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+    .field input[type="text"], .field input[type="number"], .field select, .field textarea {
+      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border); background-color: var(--bg-elevated); font-size: 13px; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .field textarea { resize: vertical; line-height: 1.5; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid-3 { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+    .color-dots { display: flex; align-items: center; gap: 8px; padding-top: 6px; }
+    .color-dot-btn { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; transition: transform 0.12s; }
+    .color-dot-btn.active { transform: scale(1.15); border-color: var(--text-primary); }
+    .sync-box { border-radius: 12px; border: 1px solid var(--border); background-color: var(--bg-elevated); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn { padding: 5px 11px; border-radius: 99px; font-size: 12px; border: 1px solid var(--border); background-color: var(--bg-elevated); color: var(--text-secondary); }
+    .chip-btn.active { color: #FFFFFF; border-color: transparent; }
+
+    .new-novel-form {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #292524;
+      color: #F5F5F4;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .focus-mode .sidebar { display: none !important; }
+
+    /* Sequential Plot Flow (1 -> 2 -> 3 -> 4...) */
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .seq-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .seq-arrow {
+      display: flex;
+      align-items: center;
+      padding: 4px 0 4px 20px;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1;
+      user-select: none;
+    }
+    .seq-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+    }
+    .seq-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .seq-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .seq-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .seq-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .seq-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .seq-act-select {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      outline: none;
+    }
+    .seq-controls {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    /* PDF Export Modal Checklist */
+    .pdf-chapter-list {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background-color: var(--bg-elevated);
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .pdf-chapter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .pdf-chapter-row:hover {
+      background-color: var(--hover-bg);
+    }
+    .pdf-chapter-row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .pdf-chapter-row input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Dedicated Print / PDF Area */
+    #print-area {
+      display: none;
+    }
+    @media print {
+      @page {
+        size: A4;
+        margin: 20mm 18mm 20mm 18mm;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .app-shell, .modal-backdrop, .popover, .toast {
+        display: none !important;
+      }
+      #print-area {
+        display: block !important;
+        width: 100% !important;
+        background: #FFFFFF !important;
+        color: #1A1816 !important;
+        font-family: var(--editor-font);
+      }
+      .print-cover {
+        page-break-after: always;
+        break-after: page;
+        padding: 40mm 0 20mm;
+        text-align: center;
+      }
+      .print-cover h1 {
+        font-size: 28pt;
+        margin: 0 0 10pt;
+        color: #1A1816;
+      }
+      .print-cover .print-meta {
+        font-size: 10.5pt;
+        color: #666666;
+        margin-top: 8pt;
+      }
+      .print-cover .print-logline {
+        max-width: 130mm;
+        margin: 24pt auto 0;
+        font-size: 11.5pt;
+        line-height: 1.7;
+        color: #444444;
+      }
+      .print-plot-section {
+        page-break-before: always;
+        break-before: page;
+      }
+      .print-plot-section.is-first {
+        page-break-before: auto;
+        break-before: auto;
+      }
+      .print-section-title {
+        font-size: 17pt;
+        font-weight: 700;
+        margin: 0 0 14pt;
+        padding-bottom: 6pt;
+        border-bottom: 1.5px solid #222222;
+      }
+      .print-plot-item {
+        margin-bottom: 12pt;
+        padding-bottom: 10pt;
+        border-bottom: 0.6pt solid #DDDDDD;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-plot-head {
+        display: flex;
+        align-items: center;
+        gap: 6pt;
+        font-size: 11pt;
+        font-weight: 700;
+        margin-bottom: 4pt;
+      }
+      .print-plot-badge {
+        display: inline-block;
+        font-size: 9pt;
+        font-weight: 600;
+        padding: 1pt 6pt;
+        border-radius: 99px;
+        border: 0.6pt solid #999999;
+        color: #333333;
+      }
+      .print-plot-body {
+        font-size: 10pt;
+        line-height: 1.6;
+        color: #333333;
+        margin: 0;
+      }
+      .print-plot-meta {
+        font-size: 8.5pt;
+        color: #777777;
+        margin-top: 3pt;
+      }
+      .print-chapter {
+        page-break-before: always;
+        break-before: page;
+      }
+      .print-chapter.is-first {
+        page-break-before: auto;
+        break-before: auto;
+      }
+      .print-chapter-ep {
+        font-size: 9.5pt;
+        letter-spacing: 0.12em;
+        color: #777777;
+        margin-bottom: 4pt;
+      }
+      .print-chapter-title {
+        font-size: 18pt;
+        font-weight: 700;
+        margin: 0 0 18pt;
+        padding-bottom: 8pt;
+        border-bottom: 1pt solid #CCCCCC;
+      }
+      .print-chapter-body p {
+        margin: 0 0 var(--editor-para-gap) 0;
+        font-size: 11pt;
+        line-height: var(--editor-line-height);
+        text-indent: var(--editor-indent);
+        word-break: keep-all;
+      }
+      .print-chapter-body p.is-empty-line {
+        text-indent: 0;
+        min-height: 10pt;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .plot-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .sidebar { position: fixed; top: calc(56px + env(safe-area-inset-top, 0px)); bottom: 0; left: 0; width: 270px; box-shadow: var(--shadow-pop); }
+      .sidebar.mobile-hidden { display: none; }
+      .manuscript-sheet { padding: 32px 24px 44px; }
+    }
+    @media (max-width: 600px) {
+      .hide-xs { display: none !important; }
+      .brand-title { max-width: 96px; font-size: 13px; }
+      .tab-btn { padding: 6px 9px; font-size: 12px; }
+      .char-grid, .plot-board, .novel-grid, .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+      .chapter-title-input { font-size: 22px; }
+      .manuscript-scroll { padding: 14px 10px 30px; }
+      .manuscript-sheet { padding: 24px 18px 36px; border-radius: 14px; }
+      .stats-left { gap: 10px; }
+    }
+  </style>
+</head>
+<body data-theme="paper">
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-toggle-sidebar" class="btn btn-icon" style="border:none;background:transparent;" title="챕터 목록 열기/닫기" aria-label="챕터 목록">
+          <span class="ico ico-lg" data-icon="panel-left"></span>
+        </button>
+        <button id="btn-open-library" class="brand-btn" title="내 서재 (여러 작품 관리 및 전환)">
+          <span class="brand-mark"><span class="ico" data-icon="library"></span></span>
+          <span style="min-width:0;display:flex;flex-direction:column;">
+            <span id="project-title-display" class="brand-title font-serif">안개 낀 항구의 시계공</span>
+            <span id="save-status" class="brand-sub hide-xs">자동 저장됨</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="nav-tabs" aria-label="주요 메뉴">
+        <button data-tab="write" class="tab-btn active">
+          <span class="ico ico-sm" data-icon="pen-line"></span>
+          <span>원고</span>
+        </button>
+        <button data-tab="characters" class="tab-btn">
+          <span class="ico ico-sm" data-icon="users"></span>
+          <span>캐릭터</span>
+        </button>
+        <button data-tab="plot" class="tab-btn">
+          <span class="ico ico-sm" data-icon="layers"></span>
+          <span>플롯</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="btn-toggle-type-popover" class="btn btn-elevated" title="글꼴 및 서식 설정">
+          <span class="font-serif" style="font-weight:700;font-size:14px;line-height:1;">가</span>
+          <span class="hide-xs">글꼴·서식</span>
+        </button>
+        <button id="btn-cycle-theme" class="btn btn-elevated btn-icon" title="테마 변경 (한지/백지/심야)" aria-label="테마 변경">
+          <span class="ico ico-lg" data-icon="sun-moon"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- WORKSPACE -->
+    <div class="workspace">
+      <!-- ==================== TAB 1: WRITE ==================== -->
+      <section id="view-write" class="view-section">
+        <aside id="chapter-sidebar" class="sidebar">
+          <div class="sidebar-novel-bar">
+            <button id="btn-sidebar-library" class="novel-switch-btn" title="작품 전환 및 새 소설 추가">
+              <span id="sidebar-novel-color" class="novel-color-bar" style="background-color:#8A653A;"></span>
+              <span style="min-width:0;display:flex;flex-direction:column;">
+                <span style="font-size:10px;color:var(--text-muted);">내 서재 · 작품 전환</span>
+                <span id="sidebar-novel-name" class="font-serif" style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">안개 낀 항구의 시계공</span>
+              </span>
+            </button>
+            <button id="btn-open-project-settings" class="btn btn-icon" style="padding:5px;border:none;background:transparent;" title="현재 작품 설정">
+              <span class="ico ico-sm" data-icon="settings"></span>
+            </button>
+          </div>
+          <div class="sidebar-head">
+            <span>회차 / 챕터 목록</span>
+            <button id="btn-add-chapter" class="btn btn-soft" style="padding:4px 8px;font-size:11px;">
+              <span class="ico ico-xs" data-icon="plus"></span> 추가
+            </button>
+          </div>
+          <div id="chapter-list" class="chapter-list"></div>
+          <div class="sidebar-foot">
+            <div class="sidebar-row">
+              <span>현재 작품 분량</span>
+              <strong id="total-project-chars" style="color:var(--text-secondary);">0자</strong>
+            </div>
+            <button id="btn-sidebar-file-sync" class="btn" style="width:100%;justify-content:space-between;padding:6px 9px;font-size:11px;">
+              <span style="display:flex;align-items:center;gap:6px;min-width:0;">
+                <span id="sidebar-sync-dot" class="sync-dot"></span>
+                <span id="sidebar-sync-label" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-secondary);">자동 저장 상태</span>
+              </span>
+              <span class="ico ico-xs" data-icon="hard-drive" style="color:var(--text-muted);"></span>
+            </button>
+            <div class="sidebar-btn-row" style="grid-template-columns:1fr 1fr 1fr;">
+              <button id="btn-open-pdf" class="btn btn-soft" style="font-size:11px;padding:6px 4px;">
+                <span class="ico ico-xs" data-icon="printer"></span> PDF
+              </button>
+              <button id="btn-export-txt" class="btn" style="font-size:11px;padding:6px 4px;">
+                <span class="ico ico-xs" data-icon="download"></span> TXT
+              </button>
+              <button id="btn-open-backup" class="btn" style="font-size:11px;padding:6px 4px;">
+                <span class="ico ico-xs" data-icon="archive"></span> 백업
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <main class="editor-main">
+          <div class="editor-toolbar">
+            <div class="toolbar-group">
+              <button id="btn-clean-format" class="btn" title="줄바꿈·공백·특수기호를 현재 서식으로 깔끔하게 정리">
+                <span class="ico ico-sm" data-icon="sparkles" style="color:var(--accent);"></span>
+                <span>서식 정리</span>
+              </button>
+              <div class="dropdown-wrap">
+                <button id="btn-copy-menu" class="btn">
+                  <span class="ico ico-sm" data-icon="copy"></span>
+                  <span>복사</span>
+                  <span class="ico ico-xs" data-icon="chevron-down"></span>
+                </button>
+                <div id="copy-dropdown" class="dropdown-menu hidden">
+                  <button id="btn-copy-plain" class="dropdown-item">
+                    <strong>순수 텍스트로 복사</strong>
+                    <span>연재 플랫폼·메모장용 균일 줄바꿈</span>
+                  </button>
+                  <button id="btn-copy-rich" class="dropdown-item">
+                    <strong>서식 포함 복사 (문서용)</strong>
+                    <span>현재 글꼴·크기·줄간격 유지</span>
+                  </button>
+                </div>
+              </div>
+              <button id="btn-paste-rules-pill" class="btn btn-soft hide-xs" style="font-size:11px;">
+                <span class="ico ico-xs" data-icon="shield-check"></span>
+                <span>붙여넣기 서식 고정 ON</span>
+              </button>
+            </div>
+            <div class="toolbar-group">
+              <select id="chapter-status-select" class="select-input" title="회차 상태">
+                <option value="idea">아이디어</option>
+                <option value="draft">집필중</option>
+                <option value="revise">퇴고중</option>
+                <option value="done">완료</option>
+              </select>
+              <button id="btn-focus-mode" class="btn btn-icon" title="집중 모드">
+                <span class="ico ico-sm" data-icon="maximize-2"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="manuscript-scroll">
+            <article class="manuscript-sheet">
+              <div class="sheet-meta">
+                <span id="editor-chapter-label" class="sheet-ep">제 1 화</span>
+                <span id="active-font-badge" class="sheet-font-badge">고운바탕 · 17px</span>
+              </div>
+              <input id="editor-chapter-title" type="text" placeholder="회차 제목을 입력하세요" class="chapter-title-input" />
+              <div
+                id="manuscript-editor"
+                contenteditable="true"
+                role="textbox"
+                aria-multiline="true"
+                aria-label="소설 원고 편집기"
+                data-placeholder="여기에 이야기를 시작하세요. 웹이나 다른 문서에서 복사해 붙여넣어도 현재 글꼴과 문단 형식으로 자동 통일됩니다."
+                spellcheck="false"
+              ></div>
+            </article>
+          </div>
+
+          <footer class="statusbar">
+            <div class="stats-left">
+              <span>공백 포함 <strong id="stat-chars-all">0</strong>자</span>
+              <span class="hide-xs">공백 제외 <strong id="stat-chars-no-space">0</strong>자</span>
+              <span>200자 원고지 <strong id="stat-manuscript-pages">0.0</strong>매</span>
+              <span class="hide-xs">예상 읽기 <strong id="stat-read-time">1분</strong></span>
+            </div>
+            <button id="btn-edit-goal" class="goal-btn" title="회차 목표 글자 수 변경">
+              <div class="goal-track"><div id="goal-progress-bar" class="goal-fill" style="width:0%;"></div></div>
+              <span id="stat-goal-text">0 / 3,000자</span>
+            </button>
+          </footer>
+        </main>
+      </section>
+
+      <!-- ==================== TAB 2: CHARACTERS ==================== -->
+      <section id="view-characters" class="view-section view-scroll hidden">
+        <div class="container-lg">
+          <div class="page-header">
+            <div>
+              <h1 class="font-serif">캐릭터 설정집</h1>
+              <p>현재 선택한 작품의 등장인물 성격, 배경, 말투와 관계를 관리하세요.</p>
+            </div>
+            <button id="btn-new-character" class="btn btn-accent" style="padding:9px 14px;font-size:13px;">
+              <span class="ico" data-icon="user-plus"></span> 새 캐릭터 추가
+            </button>
+          </div>
+          <div class="filter-bar">
+            <div id="char-role-filters" class="filter-pills">
+              <button data-role="all" class="btn btn-soft char-filter-btn">전체</button>
+              <button data-role="주인공" class="btn char-filter-btn">주인공</button>
+              <button data-role="조연" class="btn char-filter-btn">조연</button>
+              <button data-role="적대자" class="btn char-filter-btn">적대자</button>
+              <button data-role="기타" class="btn char-filter-btn">기타</button>
+            </div>
+            <div class="search-box">
+              <span class="ico ico-sm" data-icon="search"></span>
+              <input id="char-search-input" type="text" placeholder="이름, 키워드 검색..." class="search-input" />
+            </div>
+          </div>
+          <div id="character-grid" class="char-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: PLOT ==================== -->
+      <section id="view-plot" class="view-section view-scroll hidden">
+        <div class="container-xl">
+          <div class="page-header">
+            <div>
+              <h1 class="font-serif">플롯 구성</h1>
+              <p>사건을 1 → 2 → 3 → 4 순서대로 나열하고, 각 사건마다 기·승·전·결을 지정하세요.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button id="btn-plot-pdf" class="btn btn-elevated" style="padding:8px 11px;font-size:12px;">
+                <span class="ico ico-sm" data-icon="printer"></span> 플롯 PDF
+              </button>
+              <div class="segmented">
+                <button id="btn-plot-view-list" class="seg-btn active">순서대로</button>
+                <button id="btn-plot-view-board" class="seg-btn">기승전결 보기</button>
+              </div>
+              <button id="btn-new-plot" class="btn btn-accent" style="padding:8px 13px;font-size:13px;">
+                <span class="ico" data-icon="plus"></span> 사건 추가
+              </button>
+            </div>
+          </div>
+          <div class="logline-bar">
+            <div class="logline-label"><span class="ico" data-icon="compass"></span> 핵심 로그라인</div>
+            <input id="story-logline-input" type="text" placeholder="이 이야기가 무엇에 관한 이야기인지 한 문장으로 적어보세요." class="logline-input font-serif" />
+          </div>
+          <div id="plot-act-filters" class="filter-pills">
+            <button data-plot-filter="all" class="btn btn-soft plot-filter-btn">전체</button>
+            <button data-plot-filter="gi" class="btn plot-filter-btn">기 (발단)</button>
+            <button data-plot-filter="seung" class="btn plot-filter-btn">승 (전개)</button>
+            <button data-plot-filter="jeon" class="btn plot-filter-btn">전 (위기)</button>
+            <button data-plot-filter="gyeol" class="btn plot-filter-btn">결 (결말)</button>
+          </div>
+          <div id="plot-list-container" class="seq-list"></div>
+          <div id="plot-board-container" class="plot-board hidden"></div>
+        </div>
+      </section>
+
+      <!-- TYPOGRAPHY & PASTE SETTINGS POPOVER -->
+      <div id="type-popover" class="popover hidden">
+        <div class="popover-head">
+          <h3>글꼴 및 서식 설정</h3>
+          <button id="btn-close-type-popover" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
+        </div>
+        <div class="field">
+          <label>본문 글꼴</label>
+          <div class="font-list">
+            <button data-font="'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', Georgia, serif" data-label="고운바탕" class="font-opt">
+              <span style="font-family:'Gowun Batang','AppleMyungjo',serif;">고운바탕</span><small>감성 명조</small>
+            </button>
+            <button data-font="'Noto Serif KR', 'AppleMyungjo', Georgia, serif" data-label="노토 명조" class="font-opt">
+              <span style="font-family:'Noto Serif KR','AppleMyungjo',serif;">노토 명조</span><small>단정한 출판체</small>
+            </button>
+            <button data-font="'Nanum Myeongjo', 'AppleMyungjo', Georgia, serif" data-label="나눔명조" class="font-opt">
+              <span style="font-family:'Nanum Myeongjo','AppleMyungjo',serif;">나눔명조</span><small>고전 문학체</small>
+            </button>
+            <button data-font="'Gowun Dodum', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" data-label="고운돋움" class="font-opt">
+              <span style="font-family:'Gowun Dodum','Apple SD Gothic Neo',sans-serif;">고운돋움</span><small>부드러운 고딕</small>
+            </button>
+            <button data-font="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" data-label="노토 고딕" class="font-opt">
+              <span style="font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;">노토 고딕</span><small>웹소설용 산세리프</small>
+            </button>
+          </div>
+        </div>
+        <div class="pop-divider">
+          <div>
+            <div class="slider-label"><span>글자 크기</span><strong id="val-font-size">17px</strong></div>
+            <input id="range-font-size" type="range" min="14" max="24" step="1" value="17" />
+          </div>
+          <div>
+            <div class="slider-label"><span>줄 간격</span><strong id="val-line-height">1.95</strong></div>
+            <input id="range-line-height" type="range" min="1.5" max="2.4" step="0.05" value="1.95" />
+          </div>
+          <div>
+            <div class="slider-label"><span>문단 간격</span><strong id="val-para-gap">10px</strong></div>
+            <input id="range-para-gap" type="range" min="0" max="28" step="2" value="10" />
+          </div>
+        </div>
+        <div class="pop-divider">
+          <div style="font-size:11px;font-weight:600;color:var(--text-secondary);">복사·붙여넣기 서식 통일 규칙</div>
+          <label class="toggle-row"><span>문단 첫 줄 들여쓰기 (1칸)</span><input id="toggle-indent" type="checkbox" checked /></label>
+          <label class="toggle-row"><span>앞부분 공백·탭 자동 제거</span><input id="toggle-trim-leading" type="checkbox" checked /></label>
+          <label class="toggle-row"><span>연속 빈 줄 하나로 통합</span><input id="toggle-collapse-blank" type="checkbox" checked /></label>
+          <label class="toggle-row"><span>말줄임표 자동 변환 (... → …)</span><input id="toggle-ellipsis" type="checkbox" checked /></label>
+          <label class="toggle-row"><span>복사 시 문단 사이 빈 줄 포함</span><input id="toggle-copy-blank-line" type="checkbox" checked /></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIBRARY (MULTI-NOVEL BOOKSHELF) MODAL -->
+  <div id="library-modal" class="modal-backdrop hidden">
+    <div class="modal-card lg">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <h3 class="font-serif">내 서재 (작품 목록)</h3>
+          <span id="library-count-badge" class="badge badge-accent">1편</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="btn-toggle-new-novel" type="button" class="btn btn-accent">
+            <span class="ico ico-sm" data-icon="plus"></span> 새 소설 만들기
+          </button>
+          <button id="btn-close-library" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <!-- Quick Create New Novel Form -->
+        <div id="new-novel-form" class="new-novel-form hidden">
+          <div class="form-grid-3">
+            <div class="field">
+              <label>새 소설 제목 *</label>
+              <input id="new-novel-title" type="text" placeholder="예: 겨울 기차의 승객들" />
+            </div>
+            <div class="field">
+              <label>장르 / 태그</label>
+              <input id="new-novel-genre" type="text" placeholder="예: 미스터리" />
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:11px;color:var(--text-secondary);">표지 색</span>
+              <div id="new-novel-colors" class="color-dots" style="padding-top:0;"></div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button id="btn-cancel-new-novel" type="button" class="btn">취소</button>
+              <button id="btn-confirm-new-novel" type="button" class="btn btn-accent">만들고 열기</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="novel-grid" class="novel-grid"></div>
+      </div>
+      <div class="modal-foot">
+        <span id="library-storage-note" style="font-size:11px;color:var(--text-muted);">모든 작품이 자동으로 저장됩니다.</span>
+        <button id="btn-library-open-backup" type="button" class="btn">
+          <span class="ico ico-sm" data-icon="archive"></span> 백업·저장 설정
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHARACTER MODAL -->
+  <div id="char-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="char-modal-heading" class="font-serif">캐릭터 편집</h3>
+        <button id="btn-close-char-modal" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="char-id" />
+        <div class="form-grid-3">
+          <div class="field"><label>이름 *</label><input id="char-name" type="text" placeholder="예: 이서준" /></div>
+          <div class="field">
+            <label>역할</label>
+            <select id="char-role">
+              <option value="주인공">주인공</option>
+              <option value="조연">조연</option>
+              <option value="적대자">적대자</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field"><label>나이 / 직업 / 소속</label><input id="char-meta" type="text" placeholder="예: 29세 · 회중시계 수리공" /></div>
+          <div class="field"><label>대표 색상</label><div id="char-color-picker" class="color-dots"></div></div>
+        </div>
+        <div class="field"><label>한 줄 소개</label><input id="char-tagline" type="text" placeholder="이 인물을 가장 잘 보여주는 한 문장" /></div>
+        <div class="field"><label>성격 키워드 (쉼표로 구분)</label><input id="char-traits" type="text" placeholder="예: 신중함, 관찰력, 고집스러움" /></div>
+        <div class="form-grid-2">
+          <div class="field"><label>외모 및 인상</label><textarea id="char-appearance" rows="2" placeholder="체격, 눈빛, 복장, 습관 등"></textarea></div>
+          <div class="field"><label>목표 / 결핍 / 약점</label><textarea id="char-goal" rows="2" placeholder="무엇을 원하고 무엇을 두려워하나요?"></textarea></div>
+        </div>
+        <div class="field"><label>배경 서사</label><textarea id="char-backstory" rows="3" placeholder="과거 사건, 현재에 이르게 된 경위"></textarea></div>
+        <div class="form-grid-2">
+          <div class="field"><label>대표 대사 / 말투 특징</label><textarea id="char-speech" rows="2" placeholder='예: "시간은 거짓말을 하지 않아요."'></textarea></div>
+          <div class="field"><label>주요 관계 메모</label><textarea id="char-relations" rows="2" placeholder="다른 캐릭터와의 관계나 감정선"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-delete-char" class="btn btn-danger-ghost hidden">캐릭터 삭제</button>
+        <div style="display:flex;gap:8px;margin-left:auto;">
+          <button id="btn-cancel-char" class="btn">취소</button>
+          <button id="btn-save-char" class="btn btn-accent">저장하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLOT MODAL -->
+  <div id="plot-modal" class="modal-backdrop hidden">
+    <div class="modal-card md">
+      <div class="modal-head">
+        <h3 id="plot-modal-heading" class="font-serif">플롯 장면 편집</h3>
+        <button id="btn-close-plot-modal" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="plot-id" />
+        <div class="field"><label>장면 제목 *</label><input id="plot-title" type="text" placeholder="예: 12시 정각에 멈춘 회중시계 발견" /></div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label>단계 (기승전결)</label>
+            <select id="plot-act">
+              <option value="gi">기 (발단)</option>
+              <option value="seung">승 (전개)</option>
+              <option value="jeon">전 (위기/전환)</option>
+              <option value="gyeol">결 (절정/결말)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>진행 상태</label>
+            <select id="plot-status">
+              <option value="idea">아이디어</option>
+              <option value="draft">초안</option>
+              <option value="done">집필 완료</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>연결할 회차</label><select id="plot-chapter"><option value="">연결 안 함</option></select></div>
+        <div class="field"><label>장면 요약 / 핵심 사건</label><textarea id="plot-summary" rows="4" placeholder="이 장면에서 일어나는 핵심 갈등, 복선, 감정 변화를 적어두세요."></textarea></div>
+        <div class="field"><label>등장 캐릭터</label><div id="plot-char-chips" class="chip-group"></div></div>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-delete-plot" class="btn btn-danger-ghost hidden">장면 삭제</button>
+        <div style="display:flex;gap:8px;margin-left:auto;">
+          <button id="btn-cancel-plot" class="btn">취소</button>
+          <button id="btn-save-plot" class="btn btn-accent">저장하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT SETTINGS & BACKUP MODAL -->
+  <div id="project-modal" class="modal-backdrop hidden">
+    <div class="modal-card sm">
+      <div class="modal-head">
+        <h3 class="font-serif">작품 설정 및 자동 저장</h3>
+        <button id="btn-close-project-modal" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid-3">
+          <div class="field"><label>현재 작품 제목</label><input id="input-project-title" type="text" class="font-serif" /></div>
+          <div class="field"><label>장르 / 태그</label><input id="input-project-genre" type="text" placeholder="예: 판타지" /></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field"><label>회차당 목표 글자 수</label><input id="input-chapter-goal" type="number" min="100" step="100" /></div>
+          <div class="field"><label>작품 표지 색</label><div id="project-color-picker" class="color-dots"></div></div>
+        </div>
+
+        <!-- iPad Native App Filesystem Auto-save -->
+        <div id="native-sync-section" class="pop-divider hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <strong style="font-size:12px;">아이패드 ‘파일’ 앱 자동 저장</strong>
+            <span class="badge badge-done">자동 ON</span>
+          </div>
+          <p style="margin:0;font-size:11px;line-height:1.5;color:var(--text-muted);">모든 작품과 원고가 <strong>파일 앱 → 나의 iPad → 서재 → seojae_library.json</strong>에 실시간으로 자동 저장됩니다.</p>
+          <div class="form-grid-2" style="gap:8px;">
+            <button id="btn-native-save-now" type="button" class="btn btn-accent" style="padding:8px;">
+              <span class="ico ico-sm" data-icon="check"></span> 지금 파일 저장
+            </button>
+            <button id="btn-native-load-now" type="button" class="btn btn-elevated" style="padding:8px;">
+              <span class="ico ico-sm" data-icon="folder-open"></span> 파일에서 복원
+            </button>
+          </div>
+        </div>
+
+        <!-- Desktop PC File System Access API -->
+        <div id="pc-sync-section" class="pop-divider">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <strong style="font-size:12px;">내 PC 파일에 자동 저장</strong>
+            <span id="modal-sync-badge" class="badge badge-idea">연결 안 됨</span>
+          </div>
+          <p style="margin:0;font-size:11px;line-height:1.5;color:var(--text-muted);">PC Chrome·Edge에서 HTML을 직접 열면, 지정한 `.json` 파일에 전체 서재를 실시간 자동 저장합니다. (IPA 앱 안에서는 ‘파일’ 앱 자동 저장이 자동 활성화됩니다.)</p>
+          <div id="sync-connected-box" class="sync-box hidden">
+            <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+              <span class="sync-dot on"></span>
+              <span id="sync-filename" style="font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+            </div>
+            <div style="display:flex;gap:4px;flex-shrink:0;">
+              <button id="btn-sync-now" type="button" class="btn btn-soft" style="padding:4px 8px;font-size:11px;">지금 저장</button>
+              <button id="btn-sync-disconnect" type="button" class="btn btn-danger-ghost" style="padding:4px 7px;font-size:11px;">해제</button>
+            </div>
+          </div>
+          <div class="form-grid-2" style="gap:8px;">
+            <button id="btn-link-new-file" type="button" class="btn btn-accent" style="padding:8px;">
+              <span class="ico ico-sm" data-icon="file-plus"></span> 새 자동저장 파일
+            </button>
+            <button id="btn-link-existing-file" type="button" class="btn btn-elevated" style="padding:8px;">
+              <span class="ico ico-sm" data-icon="folder-open"></span> 기존 파일 열기
+            </button>
+          </div>
+        </div>
+
+        <div class="pop-divider">
+          <strong style="font-size:12px;color:var(--text-secondary);">전체 서재 수동 백업 및 복원</strong>
+          <div class="form-grid-2" style="gap:8px;">
+            <button id="btn-export-json" type="button" class="btn btn-elevated" style="padding:8px;">
+              <span class="ico ico-sm" data-icon="download"></span> 전체 JSON 백업
+            </button>
+            <label class="btn btn-elevated" style="padding:8px;cursor:pointer;">
+              <span class="ico ico-sm" data-icon="upload"></span> 백업 불러오기
+              <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content:flex-end;">
+        <button id="btn-save-project-meta" class="btn btn-accent">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-card xs">
+      <div>
+        <h4 id="confirm-title" style="margin:0 0 6px;font-size:14px;">확인</h4>
+        <p id="confirm-message" style="margin:0;font-size:12px;line-height:1.55;color:var(--text-secondary);"></p>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="btn-confirm-cancel" class="btn btn-elevated">취소</button>
+        <button id="btn-confirm-ok" class="btn btn-danger-solid">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF EXPORT MODAL -->
+  <div id="pdf-modal" class="modal-backdrop hidden">
+    <div class="modal-card sm">
+      <div class="modal-head">
+        <h3 class="font-serif">PDF로 내보내기</h3>
+        <button id="btn-close-pdf-modal" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>내보내기 범위</label>
+          <div class="segmented" style="width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;">
+            <button type="button" id="pdf-mode-all" class="seg-btn active">전체 화수</button>
+            <button type="button" id="pdf-mode-select" class="seg-btn">화수 선택</button>
+            <button type="button" id="pdf-mode-plot" class="seg-btn">플롯만</button>
+          </div>
+        </div>
+
+        <div id="pdf-chapter-select-wrap" class="field hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <label>포함할 회차 선택</label>
+            <div style="display:flex;gap:6px;">
+              <button type="button" id="btn-pdf-check-all" style="font-size:11px;color:var(--accent);font-weight:600;">전체 선택</button>
+              <button type="button" id="btn-pdf-uncheck-all" style="font-size:11px;color:var(--text-muted);">해제</button>
+            </div>
+          </div>
+          <div id="pdf-chapter-list" class="pdf-chapter-list"></div>
+        </div>
+
+        <div class="pop-divider" style="gap:9px;">
+          <label class="toggle-row" id="pdf-include-plot-row">
+            <span>원고 앞에 플롯 구성표 포함</span>
+            <input id="pdf-include-plot" type="checkbox" checked />
+          </label>
+          <label class="toggle-row">
+            <span>표지 페이지(제목·로그라인) 포함</span>
+            <input id="pdf-include-cover" type="checkbox" checked />
+          </label>
+          <div style="font-size:11px;line-height:1.5;color:var(--text-muted);">
+            • 새 화는 항상 <strong>다음 페이지 첫머리</strong>에서 시작됩니다.<br/>
+            • 아이패드 인쇄 화면이 뜨면 미리보기를 <strong>두 손가락으로 펼치거나 공유 → PDF로 저장</strong>을 선택하세요.
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content:flex-end;">
+        <button id="btn-cancel-pdf" class="btn">취소</button>
+        <button id="btn-run-pdf-export" class="btn btn-accent">
+          <span class="ico ico-sm" data-icon="printer"></span> PDF 만들기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINT ONLY CONTAINER -->
+  <div id="print-area"></div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden">
+    <span class="ico ico-sm" data-icon="check" style="color:#FBBF24;"></span>
+    <span id="toast-text">완료되었습니다</span>
+  </div>
+
+  <script>
+    (function () {
+      const ICONS = {
+        'panel-left': '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>',
+        'library': '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
+        'settings': '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+        'pen-line': '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>',
+        'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+        'layers': '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+        'sun-moon': '<path d="M12 8a2.83 2.83 0 0 0 4 4 4 4 0 1 1-4-4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.3 17.7-1.4 1.4"/><path d="m19.1 4.9-1.4 1.4"/>',
+        'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
+        'hard-drive': '<path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01"/><path d="M10 16h.01"/>',
+        'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+        'upload': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+        'archive': '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+        'sparkles': '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+        'copy': '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+        'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+        'chevron-up': '<path d="m18 15-6-6-6 6"/>',
+        'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+        'maximize-2': '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>',
+        'minimize-2': '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>',
+        'user-plus': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>',
+        'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+        'compass': '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+        'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+        'trash-2': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+        'arrow-up-right': '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+        'file-plus': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/>',
+        'folder-open': '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
+        'check': '<path d="M20 6 9 17l-5-5"/>',
+        'printer': '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>'
+      };
+
+      function svgIcon(name) { return `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`; }
+      function renderIcons(root) {
+        (root || document).querySelectorAll('[data-icon]').forEach(el => {
+          const name = el.getAttribute('data-icon');
+          if (ICONS[name] && !el.firstChild) el.innerHTML = svgIcon(name);
+        });
+      }
+
+      const LIB_STORAGE_KEY = 'seojae_library_v2';
+      const LEGACY_STORAGE_KEY = 'seojae_novel_studio_v1';
+      const NATIVE_BACKUP_FILE = 'seojae_library.json';
+
+      const PALETTE = ['#8A653A', '#3B6682', '#6C567B', '#4F7759', '#B3534A', '#A87D32'];
+      const ACT_META = {
+        gi: { label: '기', subtitle: '발단 · 일상과 사건', dot: '#8A653A' },
+        seung: { label: '승', subtitle: '전개 · 갈등 심화', dot: '#3B6682' },
+        jeon: { label: '전', subtitle: '위기 · 전환과 반전', dot: '#B3534A' },
+        gyeol: { label: '결', subtitle: '절정 · 해소와 여운', dot: '#4F7759' }
+      };
+      const STATUS_META = {
+        idea: { label: '아이디어', cls: 'badge-idea' },
+        draft: { label: '집필중', cls: 'badge-draft' },
+        revise: { label: '퇴고중', cls: 'badge-revise' },
+        done: { label: '완료', cls: 'badge-done' }
+      };
+
+      function uid(prefix) {
+        return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function formatDate(ts) {
+        const d = new Date(ts || Date.now());
+        const m = d.getMonth() + 1;
+        const day = d.getDate();
+        return `${d.getFullYear()}.${m < 10 ? '0' + m : m}.${day < 10 ? '0' + day : day}`;
+      }
+
+      function getDefaultSettings() {
+        return {
+          theme: 'paper',
+          fontFamily: "'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', Georgia, serif",
+          fontLabel: '고운바탕',
+          fontSize: 17,
+          lineHeight: 1.95,
+          paraGap: 10,
+          indent: true,
+          trimLeading: true,
+          collapseBlank: true,
+          convertEllipsis: true,
+          copyBlankLine: true
+        };
+      }
+
+      function createSampleNovel() {
+        const ch1Id = uid('ch'), ch2Id = uid('ch');
+        const c1Id = uid('c'), c2Id = uid('c'), c3Id = uid('c');
+        return {
+          id: uid('nv'),
+          title: '안개 낀 항구의 시계공',
+          genre: '미스터리',
+          color: '#8A653A',
+          logline: '멈춘 회중시계에 얽힌 실종 사건을 쫓던 시계 수리공이 항구의 잊힌 하룻밤과 마주한다.',
+          chapterGoal: 3000,
+          activeChapterId: ch1Id,
+          updatedAt: Date.now(),
+          chapters: [
+            {
+              id: ch1Id,
+              title: '멈춘 회중시계',
+              status: 'draft',
+              content: [
+                '안개가 낮게 깔린 오후였다. 바닷바람에 실려 온 소금기가 골목 안쪽 낡은 시계방 유리창마다 뿌옇게 내려앉았다.',
+                '이서준은 확대경을 왼쪽 눈에 끼운 채, 나무 작업대 위에 놓인 은빛 회중시계를 들여다보았다. 뚜껑 안쪽에는 닳아 버린 이니셜 세 글자가 새겨져 있었고, 초침은 정확히 열두 시 사분 전에 멈춰 있었다.',
+                '“어제저녁에 찾아간다고 하셨는데요.”',
+                '문 쪽에서 들려온 목소리에 서준이 고개를 들었다. 젖은 우산을 접어 든 한지유가 문턱에 서 있었다. 그녀의 손에는 낡은 마포로 싼 두꺼운 수첩 한 권이 들려 있었다.',
+                '“안 왔어요. 대신 오늘 새벽에 이 시계만 우체통에 놓여 있었습니다.”',
+                '서준은 조심스럽게 뚜껑을 닫았다. 찰칵, 하는 작은 금속음이 비좁은 가게 안의 정적을 갈랐다. 바깥의 뱃고동 소리가 마치 먼 기억처럼 낮게 울렸다.'
+              ].join('\n')
+            },
+            {
+              id: ch2Id,
+              title: '부두의 낯선 손님',
+              status: 'idea',
+              content: [
+                '지유가 건넨 수첩의 마지막 장에는 붉은 연필로 동그라미 쳐진 날짜가 하나 남아 있었다.',
+                '구 부두 창고의 녹슨 철문 앞에서 서준은 발걸음을 멈추었다. 안개 너머로 검은 외투를 걸친 그림자가 천천히 다가오고 있었다.'
+              ].join('\n')
+            }
+          ],
+          characters: [
+            {
+              id: c1Id, name: '이서준', role: '주인공', color: '#8A653A',
+              meta: '29세 · 시계 수리공',
+              tagline: '멈춘 시간 속에서 사람의 사연을 읽어내는 조용한 장인',
+              traits: ['신중함', '관찰력', '고집'],
+              appearance: '마른 체격, 오른손 검지에 미세한 쇳가루 흉터, 낡은 갈색 앞치마.',
+              goal: '실종된 형이 남긴 회중시계의 마지막 행적을 찾는 것.',
+              backstory: '어린 시절 부모의 시계방을 물려받아 항구 골목을 지켜왔다. 3년 전 형이 항해 도중 사라진 뒤로 멈춘 시계만 골라 수리한다.',
+              speech: '“태엽은 힘으로 감는 게 아니라, 숨 고르듯 맞춰야 합니다.”',
+              relations: '한지유와는 오래된 단골이자 유일하게 속내를 터놓는 사이.'
+            },
+            {
+              id: c2Id, name: '한지유', role: '조연', color: '#3B6682',
+              meta: '31세 · 고서점 주인',
+              tagline: '항구의 오래된 기록과 소문을 모두 기억하는 조력자',
+              traits: ['영리함', '현실적', '따뜻함'],
+              appearance: '단정한 단발머리, 동그란 안경, 비 오는 날이면 늘 짙은 남색 우산을 든다.',
+              goal: '고서점에 맡겨진 주인 없는 항해 일지의 진실을 밝히는 것.',
+              backstory: '수도에서 신문 기자로 일하다 지쳐 할머니가 남긴 항구의 고서점으로 내려왔다.',
+              speech: '“서준 씨, 시계보다 먼저 봐야 할 건 그날의 날씨예요.”',
+              relations: '서준이 위험한 일에 휘말리지 않게 늘 한 발 앞에서 정보를 챙긴다.'
+            },
+            {
+              id: c3Id, name: '강태오', role: '적대자', color: '#B3534A',
+              meta: '44세 · 골동품 수집가',
+              tagline: '친절한 미소 뒤에 계산된 침묵을 숨긴 낯선 의뢰인',
+              traits: ['냉정함', '치밀함', '집착'],
+              appearance: '잘 다려진 검은 외투, 왼손 약지에 낀 낡은 금반지.',
+              goal: '회중시계 안에 숨겨진 항구 매립 당시의 좌표 메모를 회수하는 것.',
+              backstory: '10년 전 항구 재개발 사업과 관련된 인물로, 공식 기록에서는 이름이 지워져 있다.',
+              speech: '“값은 얼마든지 드리죠. 다만, 열어 보지는 마십시오.”',
+              relations: '서준이 가진 시계와 지유의 항해 일지를 동시에 노린다.'
+            }
+          ],
+          plots: [
+            { id: uid('p'), act: 'gi', title: '주인 없는 회중시계 배달', status: 'done', chapterId: ch1Id, characterIds: [c1Id, c2Id], summary: '비 안개가 낀 새벽, 시계방 우체통에 11시 56분에 멈춘 은빛 회중시계가 놓여 있다. 지유가 낡은 수첩을 들고 찾아온다.' },
+            { id: uid('p'), act: 'seung', title: '구 부두에서의 첫 조우', status: 'draft', chapterId: ch2Id, characterIds: [c1Id, c3Id], summary: '수첩에 적힌 날짜와 부두 창고 좌표를 따라간 서준이 시계를 되찾으려는 강태오와 처음 마주친다.' },
+            { id: uid('p'), act: 'jeon', title: '시계 뒷판에 숨겨진 각인', status: 'idea', chapterId: '', characterIds: [c1Id, c2Id, c3Id], summary: '시계를 분해하던 서준이 형의 글씨체로 새겨진 미세한 숫자를 발견하고, 실종 사건이 단순 사고가 아님을 알게 된다.' },
+            { id: uid('p'), act: 'gyeol', title: '새벽 첫 뱃고동과 다시 흐르는 초침', status: 'idea', chapterId: '', characterIds: [c1Id, c2Id], summary: '모든 진실이 드러난 뒤, 서준이 멈춰 있던 시계의 태엽을 다시 감으며 항구에 첫 아침 해가 떠오른다.' }
+          ]
+        };
+      }
+
+      function createBlankNovel(title, genre, color) {
+        const chId = uid('ch');
+        return {
+          id: uid('nv'),
+          title: title || '새 소설',
+          genre: genre || '',
+          color: color || PALETTE[0],
+          logline: '',
+          chapterGoal: 3000,
+          activeChapterId: chId,
+          updatedAt: Date.now(),
+          chapters: [{ id: chId, title: '1화 초안', status: 'draft', content: '' }],
+          characters: [],
+          plots: []
+        };
+      }
+
+      function getDefaultLibrary() {
+        const sample = createSampleNovel();
+        return {
+          version: 2,
+          activeTab: 'write',
+          plotView: 'list',
+          plotFilterAct: 'all',
+          charFilterRole: 'all',
+          charSearch: '',
+          activeNovelId: sample.id,
+          settings: getDefaultSettings(),
+          novels: [sample]
+        };
+      }
+
+      function convertLegacySingleNovel(oldData) {
+        const fallback = getDefaultLibrary();
+        const chId = oldData.activeChapterId || (oldData.chapters && oldData.chapters[0]?.id) || uid('ch');
+        const migrated = {
+          id: uid('nv'),
+          title: oldData.projectTitle || '내 소설',
+          genre: '',
+          color: '#8A653A',
+          logline: oldData.logline || '',
+          chapterGoal: oldData.chapterGoal || 3000,
+          activeChapterId: chId,
+          updatedAt: Date.now(),
+          chapters: Array.isArray(oldData.chapters) && oldData.chapters.length ? oldData.chapters : [{ id: chId, title: '1화', status: 'draft', content: '' }],
+          characters: Array.isArray(oldData.characters) ? oldData.characters : [],
+          plots: Array.isArray(oldData.plots) ? oldData.plots : []
+        };
+        return {
+          ...fallback,
+          activeTab: oldData.activeTab || 'write',
+          plotView: oldData.plotView || 'board',
+          activeNovelId: migrated.id,
+          settings: { ...getDefaultSettings(), ...(oldData.settings || {}) },
+          novels: [migrated]
+        };
+      }
+
+      function normalizeImportedData(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        if (Array.isArray(raw.novels) && raw.novels.length > 0) {
+          const fallback = getDefaultLibrary();
+          return {
+            ...fallback,
+            ...raw,
+            settings: { ...getDefaultSettings(), ...(raw.settings || {}) },
+            activeNovelId: raw.novels.some(n => n.id === raw.activeNovelId) ? raw.activeNovelId : raw.novels[0].id
+          };
+        }
+        if (Array.isArray(raw.chapters)) {
+          return convertLegacySingleNovel(raw);
+        }
+        return null;
+      }
+
+      function loadLibrary() {
+        try {
+          const v2 = localStorage.getItem(LIB_STORAGE_KEY);
+          if (v2) {
+            const norm = normalizeImportedData(JSON.parse(v2));
+            if (norm) return norm;
+          }
+          const v1 = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (v1) {
+            const norm = normalizeImportedData(JSON.parse(v1));
+            if (norm) {
+              try { localStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(norm)); } catch (e) {}
+              return norm;
+            }
+          }
+        } catch (e) {}
+        return getDefaultLibrary();
+      }
+
+      let lib = loadLibrary();
+      let isComposing = false;
+      let saveTimer = null;
+      let confirmCallback = null;
+      let draggedPlotId = null;
+
+      // PC File System Access API
+      let fileHandle = null;
+      let fileSaveTimer = null;
+      let isWritingFile = false;
+
+      // Native Filesystem Bridge (supports BOTH fast SwiftUI WKWebView bridge & Capacitor)
+      function getNativeFilesystem() {
+        try {
+          const handler = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.seojaeNative;
+          if (handler && typeof handler.postMessage === 'function') {
+            return {
+              kind: 'swiftui',
+              writeFile: ({ path, data }) => new Promise((resolve, reject) => {
+                try {
+                  handler.postMessage({ action: 'saveFile', path, data });
+                  resolve({ ok: true });
+                } catch (err) { reject(err); }
+              }),
+              readFile: ({ path }) => new Promise((resolve, reject) => {
+                const cbName = '__seojaeRead_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+                window[cbName] = (result) => {
+                  try { delete window[cbName]; } catch (e) {}
+                  if (result && result.ok && typeof result.data === 'string') {
+                    resolve({ data: result.data });
+                  } else {
+                    reject(new Error('not found'));
+                  }
+                };
+                try {
+                  handler.postMessage({ action: 'loadFile', path, callback: cbName });
+                } catch (err) {
+                  try { delete window[cbName]; } catch (e) {}
+                  reject(err);
+                }
+              }),
+              print: () => {
+                try { handler.postMessage({ action: 'print' }); return true; } catch (e) { return false; }
+              }
+            };
+          }
+          const cap = window.Capacitor;
+          if (cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() && cap.Plugins && cap.Plugins.Filesystem) {
+            return cap.Plugins.Filesystem;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      let nativeFs = getNativeFilesystem();
+      let nativeSaveTimer = null;
+      let isWritingNative = false;
+
+      async function writeLibraryToNativeFs(showFeedback) {
+        if (!nativeFs || isWritingNative) return;
+        isWritingNative = true;
+        const statusEl = document.getElementById('save-status');
+        try {
+          await nativeFs.writeFile({
+            path: NATIVE_BACKUP_FILE,
+            data: JSON.stringify(lib, null, 2),
+            directory: 'DOCUMENTS',
+            encoding: 'utf8',
+            recursive: true
+          });
+          if (statusEl) statusEl.textContent = '파일 앱 저장됨';
+          updateFileSyncUI('파일 앱 자동 저장 ON');
+          if (showFeedback) showToast(`나의 iPad → 서재 → ${NATIVE_BACKUP_FILE} 저장 완료`);
+        } catch (err) {
+          if (statusEl) statusEl.textContent = '내부 저장됨';
+          if (showFeedback) showToast('파일 앱 저장에 실패했습니다');
+        } finally {
+          isWritingNative = false;
+        }
+      }
+
+      async function loadLibraryFromNativeFs(silent) {
+        if (!nativeFs) return false;
+        try {
+          const res = await nativeFs.readFile({
+            path: NATIVE_BACKUP_FILE,
+            directory: 'DOCUMENTS',
+            encoding: 'utf8'
+          });
+          if (!res || !res.data) return false;
+          const parsed = normalizeImportedData(JSON.parse(res.data));
+          if (!parsed) return false;
+          lib = parsed;
+          try { localStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(lib)); } catch (e) {}
+          initRender();
+          if (!silent) showToast('파일 앱 백업에서 복원했습니다');
+          return true;
+        } catch (err) {
+          if (!silent) showToast('파일 앱에 저장된 백업 파일이 아직 없습니다');
+          return false;
+        }
+      }
+
+      function scheduleNativeSave(immediate) {
+        if (!nativeFs) return;
+        clearTimeout(nativeSaveTimer);
+        if (immediate) writeLibraryToNativeFs(false);
+        else nativeSaveTimer = setTimeout(() => writeLibraryToNativeFs(false), 900);
+      }
+
+      function getActiveNovel() {
+        let nv = lib.novels.find(n => n.id === lib.activeNovelId);
+        if (!nv && lib.novels.length > 0) {
+          nv = lib.novels[0];
+          lib.activeNovelId = nv.id;
+        }
+        return nv;
+      }
+
+      function getActiveChapter() {
+        const nv = getActiveNovel();
+        if (!nv) return null;
+        let ch = nv.chapters.find(c => c.id === nv.activeChapterId);
+        if (!ch && nv.chapters.length > 0) {
+          ch = nv.chapters[0];
+          nv.activeChapterId = ch.id;
+        }
+        return ch;
+      }
+
+      function touchNovel() {
+        const nv = getActiveNovel();
+        if (nv) nv.updatedAt = Date.now();
+      }
+
+      function updateFileSyncUI(statusText) {
+        const dot = document.getElementById('sidebar-sync-dot');
+        const label = document.getElementById('sidebar-sync-label');
+        const nativeSec = document.getElementById('native-sync-section');
+        const pcSec = document.getElementById('pc-sync-section');
+        const badge = document.getElementById('modal-sync-badge');
+        const box = document.getElementById('sync-connected-box');
+        const fname = document.getElementById('sync-filename');
+        const libNote = document.getElementById('library-storage-note');
+
+        nativeFs = getNativeFilesystem();
+        if (nativeFs) {
+          if (nativeSec) nativeSec.classList.remove('hidden');
+          if (pcSec) pcSec.classList.add('hidden');
+          if (dot) dot.className = 'sync-dot on';
+          if (label) label.textContent = statusText || '파일 앱 자동 저장 ON';
+          if (libNote) libNote.textContent = '나의 iPad → 서재 폴더에 실시간 자동 저장 중입니다.';
+          return;
+        }
+
+        if (nativeSec) nativeSec.classList.add('hidden');
+        if (pcSec) pcSec.classList.remove('hidden');
+
+        if (fileHandle) {
+          if (dot) dot.className = 'sync-dot on';
+          if (label) label.textContent = statusText || `파일: ${fileHandle.name}`;
+          if (badge) { badge.textContent = '연결됨'; badge.className = 'badge badge-done'; }
+          if (box) box.classList.remove('hidden');
+          if (fname) fname.textContent = fileHandle.name;
+          if (libNote) libNote.textContent = `연결된 파일(${fileHandle.name})에 실시간 자동 저장 중입니다.`;
+        } else {
+          if (dot) dot.className = 'sync-dot';
+          if (label) label.textContent = '파일 자동 저장 연결';
+          if (badge) { badge.textContent = '연결 안 됨'; badge.className = 'badge badge-idea'; }
+          if (box) box.classList.add('hidden');
+          if (fname) fname.textContent = '';
+          if (libNote) libNote.textContent = '모든 작품이 현재 기기에 자동 저장됩니다.';
+        }
+      }
+
+      async function writeStateToLinkedFile(showFeedback) {
+        if (!fileHandle || isWritingFile) return;
+        const statusEl = document.getElementById('save-status');
+        isWritingFile = true;
+        try {
+          if (fileHandle.queryPermission) {
+            const perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+            if (perm !== 'granted') {
+              const req = await fileHandle.requestPermission({ mode: 'readwrite' });
+              if (req !== 'granted') {
+                isWritingFile = false;
+                if (showFeedback) showToast('파일 쓰기 권한이 필요합니다');
+                return;
+              }
+            }
+          }
+          const writable = await fileHandle.createWritable();
+          await writable.write(JSON.stringify(lib, null, 2));
+          await writable.close();
+          if (statusEl) statusEl.textContent = '파일에 저장됨';
+          updateFileSyncUI(`저장됨: ${fileHandle.name}`);
+          if (showFeedback) showToast(`${fileHandle.name}에 저장했습니다`);
+        } catch (err) {
+          if (statusEl) statusEl.textContent = '파일 저장 오류';
+          updateFileSyncUI('저장 권한 확인 필요');
+          if (showFeedback) showToast('파일에 저장하지 못했습니다. 다시 연결해 주세요');
+        } finally {
+          isWritingFile = false;
+        }
+      }
+
+      function scheduleLinkedFileSave(immediate) {
+        if (!fileHandle) return;
+        clearTimeout(fileSaveTimer);
+        if (immediate) writeStateToLinkedFile(false);
+        else fileSaveTimer = setTimeout(() => writeStateToLinkedFile(false), 800);
+      }
+
+      async function linkNewAutoSaveFile() {
+        if (typeof window.showSaveFilePicker !== 'function') {
+          showToast('이 환경에서는 직접 파일 저장을 지원하지 않습니다. 아래 전체 JSON 백업을 이용해 주세요');
+          return;
+        }
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: 'seojae_library.json',
+            types: [{ description: '서재 전체 백업 파일 (JSON)', accept: { 'application/json': ['.json'] } }]
+          });
+          fileHandle = handle;
+          updateFileSyncUI();
+          await writeStateToLinkedFile(true);
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          showToast('PC Chrome·Edge에서 HTML을 직접 열어 연결해 주세요');
+        }
+      }
+
+      async function linkExistingAutoSaveFile() {
+        if (typeof window.showOpenFilePicker !== 'function') {
+          showToast('이 환경에서는 직접 열기를 지원하지 않습니다. 아래 백업 불러오기를 이용해 주세요');
+          return;
+        }
+        try {
+          const [handle] = await window.showOpenFilePicker({
+            multiple: false,
+            types: [{ description: '서재 백업 파일 (JSON)', accept: { 'application/json': ['.json'] } }]
+          });
+          const file = await handle.getFile();
+          const imported = normalizeImportedData(JSON.parse(await file.text()));
+          if (!imported) { showToast('올바른 서재 백업 파일이 아닙니다'); return; }
+          lib = imported;
+          fileHandle = handle;
+          persistState(true);
+          initRender();
+          document.getElementById('project-modal').classList.add('hidden');
+          showToast(`${handle.name} 연결 및 불러오기 완료`);
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          showToast('PC Chrome·Edge에서 HTML을 직접 열어 주세요');
+        }
+      }
+
+      function persistState(immediate) {
+        const statusEl = document.getElementById('save-status');
+        if (statusEl) statusEl.textContent = '저장 중…';
+        clearTimeout(saveTimer);
+        const doSave = () => {
+          try { localStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(lib)); } catch (e) {}
+          if (statusEl) statusEl.textContent = (nativeFs || fileHandle) ? '파일 동기화 대기…' : '자동 저장됨';
+          scheduleNativeSave(immediate);
+          scheduleLinkedFileSave(immediate);
+        };
+        if (immediate) doSave();
+        else saveTimer = setTimeout(doSave, 250);
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-text').textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.add('hidden'), 2400);
+      }
+
+      function openConfirm(title, message, onOk) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        confirmCallback = onOk;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        confirmCallback = null;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function normalizeText(raw) {
+        let text = String(raw || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\u00a0/g, ' ').replace(/\u200b/g, '').replace(/\t/g, ' ');
+        let lines = text.split('\n').map(line => {
+          let l = line.replace(/\s+$/g, '');
+          if (lib.settings.trimLeading) l = l.replace(/^[ \u3000]+/g, '');
+          if (lib.settings.convertEllipsis) l = l.replace(/\.{3,}/g, '…');
+          return l;
+        });
+        if (lib.settings.collapseBlank) {
+          const out = [];
+          let prevBlank = false;
+          for (const line of lines) {
+            const isBlank = line.trim() === '';
+            if (isBlank && prevBlank) continue;
+            out.push(line);
+            prevBlank = isBlank;
+          }
+          lines = out;
+        }
+        return lines.join('\n');
+      }
+
+      function textToParagraphHtml(text) {
+        const lines = String(text || '').split('\n');
+        if (lines.length === 0 || (lines.length === 1 && lines[0] === '')) return '<p><br></p>';
+        return lines.map(line => line.trim() === '' ? '<p class="is-empty-line"><br></p>' : `<p>${escapeHtml(line)}</p>`).join('');
+      }
+
+      function getEditorPlainText() {
+        const editor = document.getElementById('manuscript-editor');
+        const pNodes = editor.querySelectorAll('p, div');
+        if (pNodes.length === 0) return (editor.innerText || '').replace(/\r\n/g, '\n').replace(/\u00a0/g, ' ');
+        const blocks = [];
+        for (const child of editor.childNodes) {
+          if (child.nodeType === Node.TEXT_NODE) {
+            const val = child.textContent.replace(/\u00a0/g, ' ');
+            if (val.trim() !== '') blocks.push(val);
+          } else if (child.nodeType === Node.ELEMENT_NODE) {
+            if (child.tagName === 'BR') blocks.push('');
+            else blocks.push((child.innerText || child.textContent || '').replace(/\n$/, '').replace(/\u00a0/g, ' '));
+          }
+        }
+        return blocks.join('\n');
+      }
+
+      function refreshEmptyLineClasses() {
+        const editor = document.getElementById('manuscript-editor');
+        editor.classList.toggle('is-blank', getEditorPlainText().trim() === '');
+        editor.querySelectorAll('p').forEach(p => {
+          p.classList.toggle('is-empty-line', p.textContent.replace(/\u200b/g, '').trim() === '');
+        });
+      }
+
+      function applyTypographySettings() {
+        const s = lib.settings;
+        document.body.setAttribute('data-theme', s.theme);
+        const root = document.documentElement.style;
+        root.setProperty('--editor-font', s.fontFamily);
+        root.setProperty('--editor-size', s.fontSize + 'px');
+        root.setProperty('--editor-line-height', String(s.lineHeight));
+        root.setProperty('--editor-para-gap', s.paraGap + 'px');
+        root.setProperty('--editor-indent', s.indent ? '1em' : '0');
+
+        document.getElementById('active-font-badge').textContent = `${s.fontLabel} · ${s.fontSize}px`;
+        document.getElementById('val-font-size').textContent = s.fontSize + 'px';
+        document.getElementById('val-line-height').textContent = Number(s.lineHeight).toFixed(2);
+        document.getElementById('val-para-gap').textContent = s.paraGap + 'px';
+        document.getElementById('range-font-size').value = s.fontSize;
+        document.getElementById('range-line-height').value = s.lineHeight;
+        document.getElementById('range-para-gap').value = s.paraGap;
+        document.getElementById('toggle-indent').checked = !!s.indent;
+        document.getElementById('toggle-trim-leading').checked = !!s.trimLeading;
+        document.getElementById('toggle-collapse-blank').checked = !!s.collapseBlank;
+        document.getElementById('toggle-ellipsis').checked = !!s.convertEllipsis;
+        document.getElementById('toggle-copy-blank-line').checked = !!s.copyBlankLine;
+
+        document.querySelectorAll('.font-opt').forEach(btn => btn.classList.toggle('active', btn.dataset.font === s.fontFamily));
+      }
+
+      function countChars(str) {
+        return {
+          all: String(str || '').replace(/\n/g, '').length,
+          noSpace: String(str || '').replace(/\s/g, '').length
+        };
+      }
+
+      function countNovelChars(nv) {
+        return (nv.chapters || []).reduce((sum, c) => sum + countChars(c.content).all, 0);
+      }
+
+      function updateNovelHeader() {
+        const nv = getActiveNovel();
+        if (!nv) return;
+        document.getElementById('project-title-display').textContent = nv.title || '제목 없는 작품';
+        document.getElementById('sidebar-novel-name').textContent = nv.title || '제목 없는 작품';
+        document.getElementById('sidebar-novel-color').style.backgroundColor = nv.color || PALETTE[0];
+      }
+
+      function updateStats() {
+        const nv = getActiveNovel();
+        const ch = getActiveChapter();
+        if (!nv) return;
+        const { all, noSpace } = countChars(ch ? ch.content : '');
+        const goal = Math.max(100, Number(nv.chapterGoal) || 3000);
+        const pct = Math.min(100, Math.round((all / goal) * 100));
+
+        document.getElementById('stat-chars-all').textContent = all.toLocaleString();
+        document.getElementById('stat-chars-no-space').textContent = noSpace.toLocaleString();
+        document.getElementById('stat-manuscript-pages').textContent = (all / 200).toFixed(1);
+        document.getElementById('stat-read-time').textContent = Math.max(1, Math.ceil(all / 500)) + '분';
+        document.getElementById('goal-progress-bar').style.width = pct + '%';
+        document.getElementById('stat-goal-text').textContent = `${all.toLocaleString()} / ${goal.toLocaleString()}자`;
+        document.getElementById('total-project-chars').textContent = countNovelChars(nv).toLocaleString() + '자';
+
+        if (ch) {
+          const badge = document.querySelector(`[data-ch-count="${ch.id}"]`);
+          if (badge) badge.textContent = all.toLocaleString() + '자';
+        }
+      }
+
+      function renderChapterList() {
+        const nv = getActiveNovel();
+        const listEl = document.getElementById('chapter-list');
+        if (!nv) { listEl.innerHTML = ''; return; }
+        listEl.innerHTML = nv.chapters.map((ch, idx) => {
+          const active = ch.id === nv.activeChapterId;
+          const cnt = countChars(ch.content).all;
+          const st = STATUS_META[ch.status] || STATUS_META.draft;
+          return `
+            <div data-chapter-id="${ch.id}" class="chapter-item ${active ? 'active' : ''}">
+              <div class="chapter-item-top">
+                <div class="chapter-item-info">
+                  <div class="chapter-item-meta">
+                    <span class="chapter-num">${idx + 1}화</span>
+                    <span class="badge ${st.cls}">${st.label}</span>
+                  </div>
+                  <div class="chapter-name">${escapeHtml(ch.title || '제목 없음')}</div>
+                </div>
+                <div class="chapter-actions">
+                  <button data-action="up" data-id="${ch.id}" class="chapter-act-btn" ${idx === 0 ? 'disabled' : ''} title="위로">
+                    <span class="ico ico-xs" data-icon="chevron-up"></span>
+                  </button>
+                  <button data-action="down" data-id="${ch.id}" class="chapter-act-btn" ${idx === nv.chapters.length - 1 ? 'disabled' : ''} title="아래로">
+                    <span class="ico ico-xs" data-icon="chevron-down"></span>
+                  </button>
+                  <button data-action="del" data-id="${ch.id}" class="chapter-act-btn del" title="삭제">
+                    <span class="ico ico-xs" data-icon="trash-2"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="chapter-count" data-ch-count="${ch.id}">${cnt.toLocaleString()}자</div>
+            </div>
+          `;
+        }).join('');
+        renderIcons(listEl);
+      }
+
+      function loadActiveChapterIntoEditor() {
+        const nv = getActiveNovel();
+        const ch = getActiveChapter();
+        if (!nv || !ch) return;
+        const idx = nv.chapters.findIndex(c => c.id === ch.id);
+        document.getElementById('editor-chapter-label').textContent = `제 ${idx + 1} 화`;
+        document.getElementById('editor-chapter-title').value = ch.title || '';
+        document.getElementById('chapter-status-select').value = ch.status || 'draft';
+        document.getElementById('manuscript-editor').innerHTML = textToParagraphHtml(ch.content || '');
+        refreshEmptyLineClasses();
+        updateStats();
+      }
+
+      function switchTab(tab) {
+        lib.activeTab = tab;
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+        document.getElementById('view-write').classList.toggle('hidden', tab !== 'write');
+        document.getElementById('view-characters').classList.toggle('hidden', tab !== 'characters');
+        document.getElementById('view-plot').classList.toggle('hidden', tab !== 'plot');
+        if (tab === 'characters') renderCharacters();
+        if (tab === 'plot') renderPlot();
+        if (tab === 'write') { renderChapterList(); updateStats(); }
+        persistState();
+      }
+
+      // ---- LIBRARY (MULTI-NOVEL) ----
+      let newNovelColor = PALETTE[0];
+      let projectEditColor = PALETTE[0];
+
+      function renderColorDots(containerId, current, onPick) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = PALETTE.map(hex =>
+          `<button type="button" data-pick-color="${hex}" class="color-dot-btn ${current === hex ? 'active' : ''}" style="background-color:${hex};"></button>`
+        ).join('');
+        el.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => onPick(btn.dataset.pickColor)));
+      }
+
+      function renderLibraryGrid() {
+        document.getElementById('library-count-badge').textContent = `${lib.novels.length}편`;
+        const grid = document.getElementById('novel-grid');
+        grid.innerHTML = lib.novels.map(nv => {
+          const active = nv.id === lib.activeNovelId;
+          const totalChars = countNovelChars(nv);
+          return `
+            <article data-open-novel="${nv.id}" class="novel-card ${active ? 'active' : ''}">
+              <div class="novel-spine" style="background-color:${nv.color || PALETTE[0]};"></div>
+              <div class="novel-card-body">
+                <div class="novel-card-top">
+                  <div style="min-width:0;flex:1;">
+                    <h4 class="font-serif">${escapeHtml(nv.title || '제목 없는 작품')}</h4>
+                    <div style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap;">
+                      ${nv.genre ? `<span class="badge badge-idea">${escapeHtml(nv.genre)}</span>` : ''}
+                      ${active ? `<span class="badge badge-accent">집필 중</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <div class="novel-card-stats">
+                  <span>총 <strong>${nv.chapters.length}</strong>화</span>
+                  <span><strong>${totalChars.toLocaleString()}</strong>자</span>
+                  <span>캐릭터 <strong>${nv.characters.length}</strong></span>
+                  <span>장면 <strong>${nv.plots.length}</strong></span>
+                </div>
+                <div class="novel-card-foot">
+                  <span>수정 ${formatDate(nv.updatedAt)}</span>
+                  <div style="display:flex;gap:4px;">
+                    <button type="button" data-dup-novel="${nv.id}" class="btn" style="padding:3px 7px;font-size:10px;">복제</button>
+                    <button type="button" data-del-novel="${nv.id}" class="btn btn-danger-ghost" style="padding:3px 7px;font-size:10px;">삭제</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function openLibraryModal() {
+        document.getElementById('new-novel-form').classList.add('hidden');
+        renderLibraryGrid();
+        document.getElementById('library-modal').classList.remove('hidden');
+      }
+
+      function switchNovel(novelId) {
+        if (!lib.novels.some(n => n.id === novelId)) return;
+        lib.activeNovelId = novelId;
+        lib.charFilterRole = 'all';
+        lib.charSearch = '';
+        document.getElementById('char-search-input').value = '';
+        persistState(true);
+        document.getElementById('library-modal').classList.add('hidden');
+            document.getElementById('pdf-modal').classList.add('hidden');
+        initRender();
+        showToast(`'${getActiveNovel().title}' 작품을 열었습니다`);
+      }
+
+      // ---- CHARACTERS ----
+      function renderCharacters() {
+        const nv = getActiveNovel();
+        const grid = document.getElementById('character-grid');
+        if (!nv) return;
+        const query = (lib.charSearch || '').trim().toLowerCase();
+        const roleFilter = lib.charFilterRole || 'all';
+
+        const filtered = nv.characters.filter(c => {
+          const matchRole = roleFilter === 'all' || c.role === roleFilter;
+          const hay = [c.name, c.role, c.meta, c.tagline, (c.traits || []).join(' '), c.backstory].join(' ').toLowerCase();
+          return matchRole && (!query || hay.includes(query));
+        });
+
+        document.querySelectorAll('.char-filter-btn').forEach(btn => btn.classList.toggle('btn-soft', btn.dataset.role === roleFilter));
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="empty-state">등록된 캐릭터가 없습니다.<br/><span style="font-size:12px;color:var(--text-muted);">새 캐릭터를 추가하거나 검색어를 지워보세요.</span></div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(c => {
+          const initial = (c.name || '?').trim().slice(0, 1);
+          const traitsHtml = (c.traits || []).slice(0, 4).map(t => `<span class="trait-pill">${escapeHtml(t)}</span>`).join('');
+          return `
+            <article data-edit-char="${c.id}" class="char-card">
+              <div class="char-card-top">
+                <div class="char-avatar font-serif" style="background-color:${c.color || PALETTE[0]};">${escapeHtml(initial)}</div>
+                <div style="min-width:0;flex:1;">
+                  <div class="char-name-row">
+                    <h3 class="font-serif">${escapeHtml(c.name)}</h3>
+                    <span class="badge badge-accent">${escapeHtml(c.role)}</span>
+                  </div>
+                  <p class="char-meta">${escapeHtml(c.meta || '세부 정보 미입력')}</p>
+                </div>
+              </div>
+              <p class="char-tagline">${escapeHtml(c.tagline || c.backstory || '카드를 눌러 상세 설정을 입력하세요.')}</p>
+              ${traitsHtml ? `<div class="tag-row">${traitsHtml}</div>` : ''}
+              ${c.speech ? `<div class="char-speech font-serif">${escapeHtml(c.speech)}</div>` : ''}
+            </article>
+          `;
+        }).join('');
+      }
+
+      let selectedCharColor = PALETTE[0];
+
+      function openCharModal(charId) {
+        const nv = getActiveNovel();
+        const existing = charId ? nv.characters.find(c => c.id === charId) : null;
+        document.getElementById('char-modal-heading').textContent = existing ? '캐릭터 편집' : '새 캐릭터 추가';
+        document.getElementById('char-id').value = existing ? existing.id : '';
+        document.getElementById('char-name').value = existing ? existing.name : '';
+        document.getElementById('char-role').value = existing ? existing.role : '주인공';
+        document.getElementById('char-meta').value = existing ? (existing.meta || '') : '';
+        document.getElementById('char-tagline').value = existing ? (existing.tagline || '') : '';
+        document.getElementById('char-traits').value = existing ? (existing.traits || []).join(', ') : '';
+        document.getElementById('char-appearance').value = existing ? (existing.appearance || '') : '';
+        document.getElementById('char-goal').value = existing ? (existing.goal || '') : '';
+        document.getElementById('char-backstory').value = existing ? (existing.backstory || '') : '';
+        document.getElementById('char-speech').value = existing ? (existing.speech || '') : '';
+        document.getElementById('char-relations').value = existing ? (existing.relations || '') : '';
+        selectedCharColor = existing ? (existing.color || PALETTE[0]) : PALETTE[nv.characters.length % PALETTE.length];
+        renderColorDots('char-color-picker', selectedCharColor, hex => {
+          selectedCharColor = hex;
+          renderColorDots('char-color-picker', selectedCharColor, arguments.callee);
+        });
+        document.getElementById('btn-delete-char').classList.toggle('hidden', !existing);
+        document.getElementById('char-modal').classList.remove('hidden');
+      }
+
+      function closeCharModal() { document.getElementById('char-modal').classList.add('hidden'); }
+
+      function saveCharFromModal() {
+        const nv = getActiveNovel();
+        const name = document.getElementById('char-name').value.trim();
+        if (!name) { showToast('캐릭터 이름을 입력해 주세요'); return; }
+        const id = document.getElementById('char-id').value;
+        const payload = {
+          id: id || uid('c'),
+          name,
+          role: document.getElementById('char-role').value,
+          color: selectedCharColor,
+          meta: document.getElementById('char-meta').value.trim(),
+          tagline: document.getElementById('char-tagline').value.trim(),
+          traits: document.getElementById('char-traits').value.split(',').map(t => t.trim()).filter(Boolean),
+          appearance: document.getElementById('char-appearance').value.trim(),
+          goal: document.getElementById('char-goal').value.trim(),
+          backstory: document.getElementById('char-backstory').value.trim(),
+          speech: document.getElementById('char-speech').value.trim(),
+          relations: document.getElementById('char-relations').value.trim()
+        };
+        if (id) {
+          const idx = nv.characters.findIndex(c => c.id === id);
+          if (idx >= 0) nv.characters[idx] = payload;
+        } else {
+          nv.characters.push(payload);
+        }
+        touchNovel();
+        persistState(true);
+        closeCharModal();
+        renderCharacters();
+        showToast(id ? '캐릭터가 수정되었습니다' : '새 캐릭터가 추가되었습니다');
+      }
+
+      // ---- PLOT ----
+      function renderPlot() {
+        const nv = getActiveNovel();
+        if (!nv) return;
+        document.getElementById('story-logline-input').value = nv.logline || '';
+        const isBoard = lib.plotView === 'board';
+        const actFilter = lib.plotFilterAct || 'all';
+        document.getElementById('btn-plot-view-board').classList.toggle('active', isBoard);
+        document.getElementById('btn-plot-view-list').classList.toggle('active', !isBoard);
+        document.getElementById('plot-act-filters').classList.toggle('hidden', isBoard);
+        document.querySelectorAll('.plot-filter-btn').forEach(btn => {
+          btn.classList.toggle('btn-soft', btn.dataset.plotFilter === actFilter);
+        });
+
+        const board = document.getElementById('plot-board-container');
+        const list = document.getElementById('plot-list-container');
+        board.classList.toggle('hidden', !isBoard);
+        list.classList.toggle('hidden', isBoard);
+
+        const acts = ['gi', 'seung', 'jeon', 'gyeol'];
+        if (isBoard) {
+          board.innerHTML = acts.map(actKey => {
+            const meta = ACT_META[actKey];
+            const items = nv.plots.filter(p => p.act === actKey);
+            const cardsHtml = items.map(p => renderPlotCardHtml(nv, p, true)).join('');
+            return `
+              <div data-act-col="${actKey}" class="plot-column">
+                <div class="plot-col-head">
+                  <div class="plot-col-title">
+                    <span class="act-dot" style="background-color:${meta.dot};"></span>
+                    <strong class="font-serif">${meta.label}</strong>
+                    <span>${meta.subtitle}</span>
+                  </div>
+                  <button data-quick-add-act="${actKey}" class="chapter-act-btn" title="이 단계에 사건 추가">
+                    <span class="ico ico-sm" data-icon="plus"></span>
+                  </button>
+                </div>
+                <div class="plot-cards">
+                  ${cardsHtml || `<div class="plot-drop-empty">사건을 추가하거나 끌어오세요</div>`}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          board.querySelectorAll('[draggable="true"]').forEach(card => {
+            card.addEventListener('dragstart', e => {
+              draggedPlotId = card.dataset.plotId;
+              card.style.opacity = '0.45';
+              if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+            });
+            card.addEventListener('dragend', () => {
+              card.style.opacity = '';
+              draggedPlotId = null;
+              board.querySelectorAll('.plot-column').forEach(col => col.classList.remove('drag-over'));
+            });
+          });
+          board.querySelectorAll('.plot-column').forEach(col => {
+            col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('drag-over'); });
+            col.addEventListener('dragleave', () => col.classList.remove('drag-over'));
+            col.addEventListener('drop', e => {
+              e.preventDefault();
+              col.classList.remove('drag-over');
+              const targetAct = col.dataset.actCol;
+              if (!draggedPlotId || !targetAct) return;
+              const p = nv.plots.find(x => x.id === draggedPlotId);
+              if (p && p.act !== targetAct) {
+                p.act = targetAct;
+                touchNovel(); persistState(true); renderPlot();
+                showToast(`'${ACT_META[targetAct].label}' 단계로 변경했습니다`);
+              }
+            });
+          });
+          renderIcons(board);
+        } else {
+          // Sequential 1 -> 2 -> 3 -> 4... list with inline 기승전결 selector and ↑/↓ reordering
+          const filtered = nv.plots.map((p, realIdx) => ({ p, realIdx })).filter(({ p }) => actFilter === 'all' || p.act === actFilter);
+          if (filtered.length === 0) {
+            list.innerHTML = `<div class="empty-state">등록된 사건이 없습니다. 오른쪽 위 <strong>사건 추가</strong> 버튼을 눌러 시작해 보세요.</div>`;
+            return;
+          }
+          list.innerHTML = filtered.map(({ p, realIdx }, displayIdx) => {
+            const meta = ACT_META[p.act] || ACT_META.gi;
+            const st = STATUS_META[p.status] || STATUS_META.idea;
+            const chIdx = nv.chapters.findIndex(c => c.id === p.chapterId);
+            const chars = (p.characterIds || []).map(cid => nv.characters.find(c => c.id === cid)).filter(Boolean);
+            const arrowHtml = displayIdx > 0 ? `<div class="seq-arrow">↓</div>` : '';
+            return `
+              <div class="seq-item">
+                ${arrowHtml}
+                <div data-edit-plot="${p.id}" class="seq-card">
+                  <div class="seq-num">${realIdx + 1}</div>
+                  <div class="seq-body">
+                    <div class="seq-top">
+                      <div class="seq-title-group">
+                        <strong style="font-size:14px;">${escapeHtml(p.title)}</strong>
+                        <select data-inline-act="${p.id}" class="seq-act-select" style="border-color:${meta.dot};color:${meta.dot};" title="기승전결 단계 선택">
+                          <option value="gi" ${p.act === 'gi' ? 'selected' : ''}>기 · 발단</option>
+                          <option value="seung" ${p.act === 'seung' ? 'selected' : ''}>승 · 전개</option>
+                          <option value="jeon" ${p.act === 'jeon' ? 'selected' : ''}>전 · 위기</option>
+                          <option value="gyeol" ${p.act === 'gyeol' ? 'selected' : ''}>결 · 결말</option>
+                        </select>
+                        <span class="badge ${st.cls}">${st.label}</span>
+                        ${chIdx >= 0 ? `<button type="button" data-jump-chapter="${p.chapterId}" class="badge badge-accent">${chIdx + 1}화 바로가기</button>` : ''}
+                      </div>
+                      <div class="seq-controls">
+                        <button type="button" data-move-plot="up" data-plot-id="${p.id}" class="chapter-act-btn" ${realIdx === 0 ? 'disabled' : ''} title="순서 위로">
+                          <span class="ico ico-sm" data-icon="chevron-up"></span>
+                        </button>
+                        <button type="button" data-move-plot="down" data-plot-id="${p.id}" class="chapter-act-btn" ${realIdx === nv.plots.length - 1 ? 'disabled' : ''} title="순서 아래로">
+                          <span class="ico ico-sm" data-icon="chevron-down"></span>
+                        </button>
+                      </div>
+                    </div>
+                    ${p.summary ? `<p style="margin:0;font-size:12px;color:var(--text-secondary);line-height:1.55;">${escapeHtml(p.summary)}</p>` : ''}
+                    ${chars.length ? `<div class="tag-row">${chars.map(c => `<span class="char-pill" style="background-color:${c.color || PALETTE[0]};">${escapeHtml(c.name)}</span>`).join('')}</div>` : ''}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          renderIcons(list);
+        }
+      }
+
+      function renderPlotCardHtml(nv, p, draggable) {
+        const st = STATUS_META[p.status] || STATUS_META.idea;
+        const chIdx = nv.chapters.findIndex(c => c.id === p.chapterId);
+        const chars = (p.characterIds || []).map(cid => nv.characters.find(c => c.id === cid)).filter(Boolean);
+        return `
+          <div data-edit-plot="${p.id}" data-plot-id="${p.id}" ${draggable ? 'draggable="true"' : ''} class="plot-card">
+            <div class="plot-card-top">
+              <h4>${escapeHtml(p.title)}</h4>
+              <span class="badge ${st.cls}">${st.label}</span>
+            </div>
+            ${p.summary ? `<p>${escapeHtml(p.summary)}</p>` : ''}
+            <div class="plot-card-foot">
+              <div class="tag-row">
+                ${chars.map(c => `<span class="char-pill" style="background-color:${c.color || PALETTE[0]};">${escapeHtml(c.name)}</span>`).join('')}
+              </div>
+              ${chIdx >= 0 ? `<button type="button" data-jump-chapter="${p.chapterId}" class="jump-btn">${chIdx + 1}화 <span class="ico ico-xs" data-icon="arrow-up-right"></span></button>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      let plotSelectedChars = new Set();
+
+      function openPlotModal(plotId, defaultAct) {
+        const nv = getActiveNovel();
+        const existing = plotId ? nv.plots.find(p => p.id === plotId) : null;
+        document.getElementById('plot-modal-heading').textContent = existing ? '플롯 장면 편집' : '새 장면 추가';
+        document.getElementById('plot-id').value = existing ? existing.id : '';
+        document.getElementById('plot-title').value = existing ? existing.title : '';
+        document.getElementById('plot-act').value = existing ? existing.act : (defaultAct || 'gi');
+        document.getElementById('plot-status').value = existing ? existing.status : 'idea';
+        document.getElementById('plot-summary').value = existing ? (existing.summary || '') : '';
+
+        const chSelect = document.getElementById('plot-chapter');
+        chSelect.innerHTML = `<option value="">연결 안 함</option>` + nv.chapters.map((ch, idx) =>
+          `<option value="${ch.id}">${idx + 1}화 · ${escapeHtml(ch.title || '제목 없음')}</option>`
+        ).join('');
+        chSelect.value = existing ? (existing.chapterId || '') : '';
+
+        plotSelectedChars = new Set(existing ? (existing.characterIds || []) : []);
+        const chips = document.getElementById('plot-char-chips');
+        if (nv.characters.length === 0) {
+          chips.innerHTML = `<span style="font-size:11px;color:var(--text-muted);">캐릭터 탭에서 먼저 인물을 추가해 보세요.</span>`;
+        } else {
+          chips.innerHTML = nv.characters.map(c => {
+            const active = plotSelectedChars.has(c.id);
+            return `<button type="button" data-toggle-plot-char="${c.id}" class="chip-btn ${active ? 'active' : ''}" style="${active ? `background-color:${c.color || PALETTE[0]};` : ''}">${escapeHtml(c.name)}</button>`;
+          }).join('');
+          chips.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const cid = btn.dataset.togglePlotChar;
+              const c = nv.characters.find(x => x.id === cid);
+              if (plotSelectedChars.has(cid)) plotSelectedChars.delete(cid);
+              else plotSelectedChars.add(cid);
+              const active = plotSelectedChars.has(cid);
+              btn.classList.toggle('active', active);
+              btn.style.backgroundColor = active ? (c?.color || PALETTE[0]) : '';
+            });
+          });
+        }
+        document.getElementById('btn-delete-plot').classList.toggle('hidden', !existing);
+        document.getElementById('plot-modal').classList.remove('hidden');
+      }
+
+      function closePlotModal() { document.getElementById('plot-modal').classList.add('hidden'); }
+
+      function savePlotFromModal() {
+        const nv = getActiveNovel();
+        const title = document.getElementById('plot-title').value.trim();
+        if (!title) { showToast('장면 제목을 입력해 주세요'); return; }
+        const id = document.getElementById('plot-id').value;
+        const payload = {
+          id: id || uid('p'),
+          title,
+          act: document.getElementById('plot-act').value,
+          status: document.getElementById('plot-status').value,
+          chapterId: document.getElementById('plot-chapter').value,
+          summary: document.getElementById('plot-summary').value.trim(),
+          characterIds: Array.from(plotSelectedChars)
+        };
+        if (id) {
+          const idx = nv.plots.findIndex(p => p.id === id);
+          if (idx >= 0) nv.plots[idx] = payload;
+        } else {
+          nv.plots.push(payload);
+        }
+        touchNovel(); persistState(true); closePlotModal(); renderPlot();
+        showToast(id ? '장면이 수정되었습니다' : '새 장면이 추가되었습니다');
+      }
+
+      // ---- COPY & EXPORT ----
+      function formatForCopy(plainText) {
+        const cleaned = normalizeText(plainText);
+        const lines = cleaned.split('\n');
+        return lib.settings.copyBlankLine ? lines.filter(l => l.trim() !== '').join('\n\n') : lines.join('\n');
+      }
+
+      async function copyPlainText(text, successMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
+          else throw new Error('fallback');
+        } catch (e) {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        }
+        showToast(successMsg);
+      }
+
+      async function copyRichHtml() {
+        const ch = getActiveChapter();
+        if (!ch) return;
+        const cleaned = normalizeText(ch.content);
+        const plain = formatForCopy(cleaned);
+        const s = lib.settings;
+        const pStyle = `font-family:${s.fontFamily};font-size:${s.fontSize}px;line-height:${s.lineHeight};margin:0 0 ${s.paraGap}px 0;text-indent:${s.indent ? '1em' : '0'};`;
+        const html = cleaned.split('\n').map(line =>
+          line.trim() === '' ? '<p style="margin:0 0 12px 0;">&nbsp;</p>' : `<p style="${pStyle}">${escapeHtml(line)}</p>`
+        ).join('');
+        try {
+          if (navigator.clipboard && window.ClipboardItem) {
+            await navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([plain], { type: 'text/plain' }), 'text/html': new Blob([html], { type: 'text/html' }) })]);
+            showToast('현재 서식을 포함해 복사했습니다');
+            return;
+          }
+        } catch (e) {}
+        const div = document.createElement('div');
+        div.innerHTML = html; div.style.position = 'fixed'; div.style.left = '-9999px';
+        document.body.appendChild(div);
+        const range = document.createRange(); range.selectNodeContents(div);
+        const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        document.execCommand('copy'); sel.removeAllRanges(); div.remove();
+        showToast('현재 서식을 포함해 복사했습니다');
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      // ---- PDF EXPORT (Native Vector Print with strict per-chapter page breaks) ----
+      let pdfExportMode = 'all';
+
+      function openPdfModal(defaultMode) {
+        const nv = getActiveNovel();
+        if (!nv) return;
+        pdfExportMode = defaultMode || 'all';
+        updatePdfModeUI();
+        const listEl = document.getElementById('pdf-chapter-list');
+        listEl.innerHTML = nv.chapters.map((ch, idx) => {
+          const cnt = countChars(ch.content).all;
+          return `
+            <div class="pdf-chapter-row">
+              <label>
+                <input type="checkbox" class="pdf-ch-check" value="${ch.id}" checked />
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>${idx + 1}화</strong> · ${escapeHtml(ch.title || '제목 없음')}</span>
+              </label>
+              <span style="font-size:10px;color:var(--text-muted);flex-shrink:0;">${cnt.toLocaleString()}자</span>
+            </div>
+          `;
+        }).join('');
+        document.getElementById('pdf-modal').classList.remove('hidden');
+      }
+
+      function updatePdfModeUI() {
+        document.getElementById('pdf-mode-all').classList.toggle('active', pdfExportMode === 'all');
+        document.getElementById('pdf-mode-select').classList.toggle('active', pdfExportMode === 'select');
+        document.getElementById('pdf-mode-plot').classList.toggle('active', pdfExportMode === 'plot');
+        document.getElementById('pdf-chapter-select-wrap').classList.toggle('hidden', pdfExportMode !== 'select');
+        document.getElementById('pdf-include-plot-row').classList.toggle('hidden', pdfExportMode === 'plot');
+      }
+
+      function runPdfExport() {
+        const nv = getActiveNovel();
+        if (!nv) return;
+        const includeCover = document.getElementById('pdf-include-cover').checked;
+        const includePlot = pdfExportMode === 'plot' || document.getElementById('pdf-include-plot').checked;
+
+        let targetChapters = [];
+        if (pdfExportMode === 'all') {
+          targetChapters = nv.chapters;
+        } else if (pdfExportMode === 'select') {
+          const checked = new Set(Array.from(document.querySelectorAll('.pdf-ch-check:checked')).map(el => el.value));
+          targetChapters = nv.chapters.filter(c => checked.has(c.id));
+          if (targetChapters.length === 0) {
+            showToast('내보낼 회차를 하나 이상 선택해 주세요');
+            return;
+          }
+        }
+
+        const today = formatDate(Date.now());
+        const parts = [];
+        let hasPreviousSection = false;
+
+        if (includeCover) {
+          const totalChars = targetChapters.reduce((s, c) => s + countChars(c.content).all, 0);
+          const subtitle = pdfExportMode === 'plot'
+            ? `플롯 구성표 · 총 ${nv.plots.length}개 사건`
+            : `총 ${targetChapters.length}화 · ${totalChars.toLocaleString()}자`;
+          parts.push(`
+            <div class="print-cover">
+              <h1>${escapeHtml(nv.title || '제목 없는 작품')}</h1>
+              ${nv.genre ? `<div class="print-meta">${escapeHtml(nv.genre)}</div>` : ''}
+              <div class="print-meta">${subtitle} · ${today}</div>
+              ${nv.logline ? `<p class="print-logline">${escapeHtml(nv.logline)}</p>` : ''}
+            </div>
+          `);
+          hasPreviousSection = true;
+        }
+
+        if (includePlot) {
+          const plotRows = nv.plots.length
+            ? nv.plots.map((p, idx) => {
+                const act = ACT_META[p.act] || ACT_META.gi;
+                const chIdx = nv.chapters.findIndex(c => c.id === p.chapterId);
+                const charNames = (p.characterIds || [])
+                  .map(cid => nv.characters.find(c => c.id === cid)?.name)
+                  .filter(Boolean)
+                  .join(', ');
+                const metaParts = [];
+                if (chIdx >= 0) metaParts.push(`연결 회차: ${chIdx + 1}화`);
+                if (charNames) metaParts.push(`등장인물: ${charNames}`);
+                return `
+                  <div class="print-plot-item">
+                    <div class="print-plot-head">
+                      <span>${idx + 1}. ${escapeHtml(p.title)}</span>
+                      <span class="print-plot-badge">${act.label}</span>
+                    </div>
+                    ${p.summary ? `<p class="print-plot-body">${escapeHtml(p.summary)}</p>` : ''}
+                    ${metaParts.length ? `<div class="print-plot-meta">${escapeHtml(metaParts.join(' · '))}</div>` : ''}
+                  </div>
+                `;
+              }).join('')
+            : `<p class="print-plot-body">등록된 플롯 사건이 없습니다.</p>`;
+          parts.push(`
+            <section class="print-plot-section ${hasPreviousSection ? '' : 'is-first'}">
+              <h2 class="print-section-title">플롯 구성표 (사건 순서)</h2>
+              ${plotRows}
+            </section>
+          `);
+          hasPreviousSection = true;
+        }
+
+        targetChapters.forEach(ch => {
+          const realIdx = nv.chapters.findIndex(c => c.id === ch.id);
+          const bodyHtml = textToParagraphHtml(ch.content || '');
+          parts.push(`
+            <section class="print-chapter ${hasPreviousSection ? '' : 'is-first'}">
+              <div class="print-chapter-ep">제 ${realIdx + 1} 화</div>
+              <h2 class="print-chapter-title">${escapeHtml(ch.title || '제목 없음')}</h2>
+              <div class="print-chapter-body">${bodyHtml}</div>
+            </section>
+          `);
+          hasPreviousSection = true;
+        });
+
+        const printArea = document.getElementById('print-area');
+        printArea.innerHTML = parts.join('');
+        document.getElementById('pdf-modal').classList.add('hidden');
+        setTimeout(() => {
+          try {
+            if (nativeFs && typeof nativeFs.print === 'function' && nativeFs.print()) {
+              return;
+            }
+            window.print();
+          } catch (e) {
+            showToast('이 환경에서는 인쇄/PDF 저장을 열 수 없습니다');
+          }
+        }, 120);
+      }
+
+      function openProjectSettingsModal() {
+        const nv = getActiveNovel();
+        if (!nv) return;
+        document.getElementById('input-project-title').value = nv.title || '';
+        document.getElementById('input-project-genre').value = nv.genre || '';
+        document.getElementById('input-chapter-goal').value = nv.chapterGoal || 3000;
+        projectEditColor = nv.color || PALETTE[0];
+        const pick = hex => { projectEditColor = hex; renderColorDots('project-color-picker', projectEditColor, pick); };
+        renderColorDots('project-color-picker', projectEditColor, pick);
+        updateFileSyncUI();
+        document.getElementById('project-modal').classList.remove('hidden');
+      }
+
+      // ---- BIND EVENTS ----
+      function bindEvents() {
+        try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {}
+
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+        document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
+          const sidebar = document.getElementById('chapter-sidebar');
+          if (window.innerWidth <= 820) sidebar.classList.toggle('mobile-hidden');
+          else document.body.classList.toggle('focus-mode');
+        });
+
+        document.getElementById('btn-focus-mode').addEventListener('click', () => {
+          document.body.classList.toggle('focus-mode');
+          const iconEl = document.querySelector('#btn-focus-mode [data-icon]');
+          if (iconEl) {
+            const name = document.body.classList.contains('focus-mode') ? 'minimize-2' : 'maximize-2';
+            iconEl.setAttribute('data-icon', name);
+            iconEl.innerHTML = svgIcon(name);
+          }
+        });
+
+        document.getElementById('btn-cycle-theme').addEventListener('click', () => {
+          const order = ['paper', 'white', 'dark'];
+          const names = { paper: '한지 테마', white: '백지 테마', dark: '심야 테마' };
+          lib.settings.theme = order[(order.indexOf(lib.settings.theme) + 1) % order.length];
+          applyTypographySettings(); persistState(); showToast(names[lib.settings.theme]);
+        });
+
+        // Library Modal Events
+        document.getElementById('btn-open-library').addEventListener('click', openLibraryModal);
+        document.getElementById('btn-sidebar-library').addEventListener('click', openLibraryModal);
+        document.getElementById('btn-close-library').addEventListener('click', () => document.getElementById('library-modal').classList.add('hidden'));
+        document.getElementById('btn-library-open-backup').addEventListener('click', () => {
+          document.getElementById('library-modal').classList.add('hidden');
+          openProjectSettingsModal();
+        });
+        document.getElementById('btn-toggle-new-novel').addEventListener('click', () => {
+          const form = document.getElementById('new-novel-form');
+          const willShow = form.classList.contains('hidden');
+          form.classList.toggle('hidden');
+          if (willShow) {
+            document.getElementById('new-novel-title').value = '';
+            document.getElementById('new-novel-genre').value = '';
+            newNovelColor = PALETTE[lib.novels.length % PALETTE.length];
+            const pick = hex => { newNovelColor = hex; renderColorDots('new-novel-colors', newNovelColor, pick); };
+            renderColorDots('new-novel-colors', newNovelColor, pick);
+            document.getElementById('new-novel-title').focus();
+          }
+        });
+        document.getElementById('btn-cancel-new-novel').addEventListener('click', () => document.getElementById('new-novel-form').classList.add('hidden'));
+        document.getElementById('btn-confirm-new-novel').addEventListener('click', () => {
+          const title = document.getElementById('new-novel-title').value.trim();
+          if (!title) { showToast('소설 제목을 입력해 주세요'); return; }
+          const genre = document.getElementById('new-novel-genre').value.trim();
+          const nv = createBlankNovel(title, genre, newNovelColor);
+          lib.novels.unshift(nv);
+          switchNovel(nv.id);
+        });
+
+        document.getElementById('novel-grid').addEventListener('click', e => {
+          const dupBtn = e.target.closest('[data-dup-novel]');
+          if (dupBtn) {
+            e.stopPropagation();
+            const src = lib.novels.find(n => n.id === dupBtn.dataset.dupNovel);
+            if (!src) return;
+            const copy = JSON.parse(JSON.stringify(src));
+            copy.id = uid('nv');
+            copy.title = `${src.title} (사본)`;
+            copy.updatedAt = Date.now();
+            lib.novels.unshift(copy);
+            persistState(true); renderLibraryGrid();
+            showToast('작품을 복제했습니다');
+            return;
+          }
+          const delBtn = e.target.closest('[data-del-novel]');
+          if (delBtn) {
+            e.stopPropagation();
+            if (lib.novels.length <= 1) { showToast('최소 1개의 작품은 남아 있어야 합니다'); return; }
+            const nv = lib.novels.find(n => n.id === delBtn.dataset.delNovel);
+            if (!nv) return;
+            openConfirm('작품 삭제', `'${nv.title}' 작품의 모든 회차·캐릭터·플롯을 삭제할까요?`, () => {
+              lib.novels = lib.novels.filter(n => n.id !== nv.id);
+              if (lib.activeNovelId === nv.id) lib.activeNovelId = lib.novels[0].id;
+              persistState(true); renderLibraryGrid(); initRender();
+              showToast('작품이 삭제되었습니다');
+            });
+            return;
+          }
+          const card = e.target.closest('[data-open-novel]');
+          if (card) switchNovel(card.dataset.openNovel);
+        });
+
+        // Typography Popover
+        const typePop = document.getElementById('type-popover');
+        document.getElementById('btn-toggle-type-popover').addEventListener('click', e => { e.stopPropagation(); typePop.classList.toggle('hidden'); });
+        document.getElementById('btn-paste-rules-pill').addEventListener('click', e => { e.stopPropagation(); typePop.classList.remove('hidden'); });
+        document.getElementById('btn-close-type-popover').addEventListener('click', () => typePop.classList.add('hidden'));
+
+        document.addEventListener('click', e => {
+          if (!typePop.contains(e.target) && !e.target.closest('#btn-toggle-type-popover') && !e.target.closest('#btn-paste-rules-pill')) typePop.classList.add('hidden');
+          const copyDrop = document.getElementById('copy-dropdown');
+          if (!copyDrop.contains(e.target) && !e.target.closest('#btn-copy-menu')) copyDrop.classList.add('hidden');
+        });
+
+        document.querySelectorAll('.font-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            lib.settings.fontFamily = btn.dataset.font;
+            lib.settings.fontLabel = btn.dataset.label;
+            applyTypographySettings(); persistState();
+          });
+        });
+
+        document.getElementById('range-font-size').addEventListener('input', e => { lib.settings.fontSize = Number(e.target.value); applyTypographySettings(); persistState(); });
+        document.getElementById('range-line-height').addEventListener('input', e => { lib.settings.lineHeight = Number(e.target.value); applyTypographySettings(); persistState(); });
+        document.getElementById('range-para-gap').addEventListener('input', e => { lib.settings.paraGap = Number(e.target.value); applyTypographySettings(); persistState(); });
+        document.getElementById('toggle-indent').addEventListener('change', e => { lib.settings.indent = e.target.checked; applyTypographySettings(); persistState(); });
+        document.getElementById('toggle-trim-leading').addEventListener('change', e => { lib.settings.trimLeading = e.target.checked; persistState(); });
+        document.getElementById('toggle-collapse-blank').addEventListener('change', e => { lib.settings.collapseBlank = e.target.checked; persistState(); });
+        document.getElementById('toggle-ellipsis').addEventListener('change', e => { lib.settings.convertEllipsis = e.target.checked; persistState(); });
+        document.getElementById('toggle-copy-blank-line').addEventListener('change', e => { lib.settings.copyBlankLine = e.target.checked; persistState(); });
+
+        // Chapters
+        document.getElementById('btn-add-chapter').addEventListener('click', () => {
+          const nv = getActiveNovel();
+          const num = nv.chapters.length + 1;
+          const newCh = { id: uid('ch'), title: `${num}화 초안`, status: 'draft', content: '' };
+          nv.chapters.push(newCh);
+          nv.activeChapterId = newCh.id;
+          touchNovel(); persistState(true); renderChapterList(); loadActiveChapterIntoEditor();
+          showToast('새 회차가 추가되었습니다');
+        });
+
+        document.getElementById('chapter-list').addEventListener('click', e => {
+          const nv = getActiveNovel();
+          const actionBtn = e.target.closest('button[data-action]');
+          if (actionBtn) {
+            e.stopPropagation();
+            const { action, id } = actionBtn.dataset;
+            const idx = nv.chapters.findIndex(c => c.id === id);
+            if (idx < 0) return;
+            if (action === 'up' && idx > 0) {
+              [nv.chapters[idx - 1], nv.chapters[idx]] = [nv.chapters[idx], nv.chapters[idx - 1]];
+              touchNovel(); persistState(true); renderChapterList(); loadActiveChapterIntoEditor();
+            } else if (action === 'down' && idx < nv.chapters.length - 1) {
+              [nv.chapters[idx], nv.chapters[idx + 1]] = [nv.chapters[idx + 1], nv.chapters[idx]];
+              touchNovel(); persistState(true); renderChapterList(); loadActiveChapterIntoEditor();
+            } else if (action === 'del') {
+              if (nv.chapters.length <= 1) { showToast('최소 1개의 회차는 남아 있어야 합니다'); return; }
+              const ch = nv.chapters[idx];
+              openConfirm('회차 삭제', `'${ch.title || '제목 없음'}' 회차를 삭제할까요?`, () => {
+                nv.chapters.splice(idx, 1);
+                if (nv.activeChapterId === id) nv.activeChapterId = nv.chapters[Math.max(0, idx - 1)].id;
+                touchNovel(); persistState(true); renderChapterList(); loadActiveChapterIntoEditor();
+                showToast('회차가 삭제되었습니다');
+              });
+            }
+            return;
+          }
+          const item = e.target.closest('.chapter-item');
+          if (item) {
+            nv.activeChapterId = item.dataset.chapterId;
+            persistState(); renderChapterList(); loadActiveChapterIntoEditor();
+            if (window.innerWidth <= 820) document.getElementById('chapter-sidebar').classList.add('mobile-hidden');
+          }
+        });
+
+        document.getElementById('editor-chapter-title').addEventListener('input', e => {
+          const ch = getActiveChapter();
+          if (!ch) return;
+          ch.title = e.target.value; touchNovel(); persistState(); renderChapterList();
+        });
+        document.getElementById('chapter-status-select').addEventListener('change', e => {
+          const ch = getActiveChapter();
+          if (!ch) return;
+          ch.status = e.target.value; touchNovel(); persistState(true); renderChapterList();
+        });
+
+        const editor = document.getElementById('manuscript-editor');
+        editor.addEventListener('compositionstart', () => { isComposing = true; });
+        editor.addEventListener('compositionend', () => {
+          isComposing = false;
+          const ch = getActiveChapter();
+          if (ch) { ch.content = getEditorPlainText(); touchNovel(); refreshEmptyLineClasses(); updateStats(); persistState(); }
+        });
+        editor.addEventListener('input', () => {
+          if (isComposing) return;
+          const ch = getActiveChapter();
+          if (ch) { ch.content = getEditorPlainText(); touchNovel(); refreshEmptyLineClasses(); updateStats(); persistState(); }
+        });
+
+        editor.addEventListener('paste', e => {
+          e.preventDefault();
+          const raw = (e.clipboardData || window.clipboardData).getData('text/plain') || '';
+          const cleaned = normalizeText(raw);
+          if (!cleaned) return;
+          const lines = cleaned.split('\n');
+          if (lines.length === 1) document.execCommand('insertText', false, lines[0]);
+          else document.execCommand('insertHTML', false, lines.map(line => line.trim() === '' ? '<p class="is-empty-line"><br></p>' : `<p>${escapeHtml(line)}</p>`).join(''));
+          const ch = getActiveChapter();
+          if (ch) { ch.content = getEditorPlainText(); touchNovel(); refreshEmptyLineClasses(); updateStats(); persistState(true); }
+          showToast('서식을 정리해 붙여넣었습니다');
+        });
+
+        document.getElementById('btn-clean-format').addEventListener('click', () => {
+          const ch = getActiveChapter();
+          if (!ch) return;
+          ch.content = normalizeText(getEditorPlainText()).replace(/^\n+|\n+$/g, '');
+          editor.innerHTML = textToParagraphHtml(ch.content);
+          touchNovel(); refreshEmptyLineClasses(); updateStats(); persistState(true);
+          showToast('문단·공백·특수기호를 통일했습니다');
+        });
+
+        document.getElementById('btn-copy-menu').addEventListener('click', e => { e.stopPropagation(); document.getElementById('copy-dropdown').classList.toggle('hidden'); });
+        document.getElementById('btn-copy-plain').addEventListener('click', () => {
+          const ch = getActiveChapter();
+          if (ch) copyPlainText(formatForCopy(ch.content), '균일한 순수 텍스트로 복사했습니다');
+          document.getElementById('copy-dropdown').classList.add('hidden');
+        });
+        document.getElementById('btn-copy-rich').addEventListener('click', () => { copyRichHtml(); document.getElementById('copy-dropdown').classList.add('hidden'); });
+
+        document.getElementById('btn-export-txt').addEventListener('click', async () => {
+          const nv = getActiveNovel();
+          const full = nv.chapters.map((ch, idx) => `[제 ${idx + 1} 화] ${ch.title || '제목 없음'}\n\n${formatForCopy(ch.content)}`).join('\n\n\n---\n\n\n');
+          const safeTitle = (nv.title || '소설').replace(/[\\/:*?"<>|]/g, '_');
+          if (nativeFs) {
+            try {
+              await nativeFs.writeFile({ path: `${safeTitle}.txt`, data: full, directory: 'DOCUMENTS', encoding: 'utf8', recursive: true });
+              showToast(`나의 iPad → 서재 → ${safeTitle}.txt 저장 완료`);
+              return;
+            } catch (e) {}
+          }
+          downloadFile(`${safeTitle}.txt`, full, 'text/plain;charset=utf-8');
+          showToast('TXT 파일로 저장했습니다');
+        });
+
+        // Project Settings & Backup
+        document.getElementById('btn-open-project-settings').addEventListener('click', openProjectSettingsModal);
+        document.getElementById('btn-open-backup').addEventListener('click', openProjectSettingsModal);
+        document.getElementById('btn-sidebar-file-sync').addEventListener('click', openProjectSettingsModal);
+        document.getElementById('btn-edit-goal').addEventListener('click', openProjectSettingsModal);
+        document.getElementById('btn-close-project-modal').addEventListener('click', () => document.getElementById('project-modal').classList.add('hidden'));
+        document.getElementById('btn-save-project-meta').addEventListener('click', () => {
+          const nv = getActiveNovel();
+          nv.title = document.getElementById('input-project-title').value.trim() || '제목 없는 작품';
+          nv.genre = document.getElementById('input-project-genre').value.trim();
+          nv.chapterGoal = Math.max(100, Number(document.getElementById('input-chapter-goal').value) || 3000);
+          nv.color = projectEditColor;
+          touchNovel(); updateNovelHeader(); updateStats(); persistState(true);
+          document.getElementById('project-modal').classList.add('hidden');
+          showToast('작품 설정을 저장했습니다');
+        });
+
+        document.getElementById('btn-native-save-now').addEventListener('click', () => writeLibraryToNativeFs(true));
+        document.getElementById('btn-native-load-now').addEventListener('click', () => {
+          openConfirm('파일 앱에서 복원', '나의 iPad → 서재 폴더의 seojae_library.json 내용으로 현재 서재를 덮어쓸까요?', () => {
+            loadLibraryFromNativeFs(false);
+            document.getElementById('project-modal').classList.add('hidden');
+          });
+        });
+
+        document.getElementById('btn-link-new-file').addEventListener('click', linkNewAutoSaveFile);
+        document.getElementById('btn-link-existing-file').addEventListener('click', linkExistingAutoSaveFile);
+        document.getElementById('btn-sync-now').addEventListener('click', () => writeStateToLinkedFile(true));
+        document.getElementById('btn-sync-disconnect').addEventListener('click', () => {
+          fileHandle = null; clearTimeout(fileSaveTimer); updateFileSyncUI();
+          const statusEl = document.getElementById('save-status');
+          if (statusEl) statusEl.textContent = '자동 저장됨';
+          showToast('파일 자동 저장 연결이 해제되었습니다');
+        });
+
+        document.getElementById('btn-export-json').addEventListener('click', async () => {
+          const data = JSON.stringify(lib, null, 2);
+          if (nativeFs) {
+            await writeLibraryToNativeFs(true);
+            return;
+          }
+          downloadFile('seojae_library_backup.json', data, 'application/json');
+          showToast('전체 서재 백업 JSON 파일을 저장했습니다');
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const imported = normalizeImportedData(JSON.parse(reader.result));
+              if (!imported) throw new Error('invalid');
+              lib = imported;
+              persistState(true); initRender();
+              document.getElementById('project-modal').classList.add('hidden');
+              showToast('백업을 성공적으로 불러왔습니다');
+            } catch (err) { showToast('올바른 서재 백업 파일이 아닙니다'); }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        // Characters
+        document.getElementById('btn-new-character').addEventListener('click', () => openCharModal(null));
+        document.getElementById('btn-close-char-modal').addEventListener('click', closeCharModal);
+        document.getElementById('btn-cancel-char').addEventListener('click', closeCharModal);
+        document.getElementById('btn-save-char').addEventListener('click', saveCharFromModal);
+        document.getElementById('btn-delete-char').addEventListener('click', () => {
+          const nv = getActiveNovel();
+          const id = document.getElementById('char-id').value;
+          const c = nv.characters.find(x => x.id === id);
+          if (!c) return;
+          openConfirm('캐릭터 삭제', `'${c.name}' 캐릭터를 삭제할까요?`, () => {
+            nv.characters = nv.characters.filter(x => x.id !== id);
+            nv.plots.forEach(p => { p.characterIds = (p.characterIds || []).filter(cid => cid !== id); });
+            touchNovel(); persistState(true); closeCharModal(); renderCharacters();
+            showToast('캐릭터가 삭제되었습니다');
+          });
+        });
+        document.getElementById('character-grid').addEventListener('click', e => { const card = e.target.closest('[data-edit-char]'); if (card) openCharModal(card.dataset.editChar); });
+        document.getElementById('char-role-filters').addEventListener('click', e => { const btn = e.target.closest('.char-filter-btn'); if (btn) { lib.charFilterRole = btn.dataset.role; renderCharacters(); } });
+        document.getElementById('char-search-input').addEventListener('input', e => { lib.charSearch = e.target.value; renderCharacters(); });
+
+        // Plot
+        document.getElementById('btn-new-plot').addEventListener('click', () => openPlotModal(null, 'gi'));
+        document.getElementById('btn-close-plot-modal').addEventListener('click', closePlotModal);
+        document.getElementById('btn-cancel-plot').addEventListener('click', closePlotModal);
+        document.getElementById('btn-save-plot').addEventListener('click', savePlotFromModal);
+        document.getElementById('btn-delete-plot').addEventListener('click', () => {
+          const nv = getActiveNovel();
+          const id = document.getElementById('plot-id').value;
+          const p = nv.plots.find(x => x.id === id);
+          if (!p) return;
+          openConfirm('장면 삭제', `'${p.title}' 장면을 삭제할까요?`, () => {
+            nv.plots = nv.plots.filter(x => x.id !== id);
+            touchNovel(); persistState(true); closePlotModal(); renderPlot();
+            showToast('장면이 삭제되었습니다');
+          });
+        });
+        document.getElementById('story-logline-input').addEventListener('input', e => {
+          const nv = getActiveNovel();
+          if (nv) { nv.logline = e.target.value; touchNovel(); persistState(); }
+        });
+        document.getElementById('btn-plot-view-board').addEventListener('click', () => { lib.plotView = 'board'; persistState(); renderPlot(); });
+        document.getElementById('btn-plot-view-list').addEventListener('click', () => { lib.plotView = 'list'; persistState(); renderPlot(); });
+
+        const handlePlotClick = e => {
+          const nv = getActiveNovel();
+          if (e.target.closest('[data-inline-act]')) { e.stopPropagation(); return; }
+          const moveBtn = e.target.closest('[data-move-plot]');
+          if (moveBtn) {
+            e.stopPropagation();
+            const pid = moveBtn.dataset.plotId;
+            const dir = moveBtn.dataset.movePlot;
+            const idx = nv.plots.findIndex(x => x.id === pid);
+            if (dir === 'up' && idx > 0) {
+              [nv.plots[idx - 1], nv.plots[idx]] = [nv.plots[idx], nv.plots[idx - 1]];
+              touchNovel(); persistState(true); renderPlot();
+            } else if (dir === 'down' && idx >= 0 && idx < nv.plots.length - 1) {
+              [nv.plots[idx], nv.plots[idx + 1]] = [nv.plots[idx + 1], nv.plots[idx]];
+              touchNovel(); persistState(true); renderPlot();
+            }
+            return;
+          }
+          const jumpBtn = e.target.closest('[data-jump-chapter]');
+          if (jumpBtn) { e.stopPropagation(); nv.activeChapterId = jumpBtn.dataset.jumpChapter; switchTab('write'); loadActiveChapterIntoEditor(); return; }
+          const addBtn = e.target.closest('[data-quick-add-act]');
+          if (addBtn) { e.stopPropagation(); openPlotModal(null, addBtn.dataset.quickAddAct); return; }
+          const card = e.target.closest('[data-edit-plot]');
+          if (card) openPlotModal(card.dataset.editPlot);
+        };
+        document.getElementById('plot-board-container').addEventListener('click', handlePlotClick);
+        document.getElementById('plot-list-container').addEventListener('click', handlePlotClick);
+        document.getElementById('plot-list-container').addEventListener('change', e => {
+          const sel = e.target.closest('[data-inline-act]');
+          if (!sel) return;
+          e.stopPropagation();
+          const nv = getActiveNovel();
+          const p = nv.plots.find(x => x.id === sel.dataset.inlineAct);
+          if (p) {
+            p.act = sel.value;
+            touchNovel(); persistState(true); renderPlot();
+            showToast(`'${ACT_META[sel.value].label}' 단계로 변경했습니다`);
+          }
+        });
+        document.getElementById('plot-act-filters').addEventListener('click', e => {
+          const btn = e.target.closest('.plot-filter-btn');
+          if (!btn) return;
+          lib.plotFilterAct = btn.dataset.plotFilter;
+          renderPlot();
+        });
+
+        // PDF Modal Events
+        document.getElementById('btn-open-pdf').addEventListener('click', () => openPdfModal('all'));
+        document.getElementById('btn-plot-pdf').addEventListener('click', () => openPdfModal('plot'));
+        document.getElementById('btn-close-pdf-modal').addEventListener('click', () => document.getElementById('pdf-modal').classList.add('hidden'));
+        document.getElementById('btn-cancel-pdf').addEventListener('click', () => document.getElementById('pdf-modal').classList.add('hidden'));
+        document.getElementById('pdf-mode-all').addEventListener('click', () => { pdfExportMode = 'all'; updatePdfModeUI(); });
+        document.getElementById('pdf-mode-select').addEventListener('click', () => { pdfExportMode = 'select'; updatePdfModeUI(); });
+        document.getElementById('pdf-mode-plot').addEventListener('click', () => { pdfExportMode = 'plot'; updatePdfModeUI(); });
+        document.getElementById('btn-pdf-check-all').addEventListener('click', () => document.querySelectorAll('.pdf-ch-check').forEach(cb => cb.checked = true));
+        document.getElementById('btn-pdf-uncheck-all').addEventListener('click', () => document.querySelectorAll('.pdf-ch-check').forEach(cb => cb.checked = false));
+        document.getElementById('btn-run-pdf-export').addEventListener('click', runPdfExport);
+
+        document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirm);
+        document.getElementById('btn-confirm-ok').addEventListener('click', () => { const cb = confirmCallback; closeConfirm(); if (typeof cb === 'function') cb(); });
+
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            typePop.classList.add('hidden');
+            document.getElementById('copy-dropdown').classList.add('hidden');
+            document.getElementById('library-modal').classList.add('hidden');
+            closeCharModal(); closePlotModal();
+            document.getElementById('project-modal').classList.add('hidden');
+            closeConfirm();
+          }
+        });
+      }
+
+      function initRender() {
+        if (window.innerWidth <= 820) document.getElementById('chapter-sidebar').classList.add('mobile-hidden');
+        renderIcons(document);
+        updateNovelHeader();
+        applyTypographySettings();
+        updateFileSyncUI();
+        renderChapterList();
+        loadActiveChapterIntoEditor();
+        renderCharacters();
+        renderPlot();
+        switchTab(lib.activeTab || 'write');
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        initRender();
+        // Inside Capacitor IPA, ensure native backup file stays synced on startup
+        if (nativeFs) {
+          const hasLocal = !!localStorage.getItem(LIB_STORAGE_KEY);
+          if (!hasLocal) {
+            loadLibraryFromNativeFs(true).then(loaded => {
+              if (!loaded) writeLibraryToNativeFs(false);
+            });
+          } else {
+            writeLibraryToNativeFs(false);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+name: Seojae
+options:
+  bundleIdPrefix: com.seojae
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: "NO"
+
+targets:
+  Seojae:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: web
+        buildPhase: resources
+        type: folder
+    info:
+      path: Sources/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.seojae.novelwriter
+        PRODUCT_NAME: Seojae
+        INFOPLIST_FILE: Sources/Info.plist
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+        ENABLE_BITCODE: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: "NO"
