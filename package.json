@@ -1,6 +1,6 @@
 {
   "name": "seojae-novel-app",
-  "version": "3.0.0",
+  "version": "5.0.0",
   "private": true,
   "description": "서재 - 멀티 소설 집필 스튜디오 (iOS/iPadOS)",
   "scripts": {

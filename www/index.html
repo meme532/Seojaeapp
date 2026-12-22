@@ -460,11 +460,21 @@
       font-weight: 400 !important;
       font-style: normal !important;
     }
+    #manuscript-editor {
+      position: relative;
+    }
     #manuscript-editor:empty::before, #manuscript-editor.is-blank::before {
       content: attr(data-placeholder);
       color: var(--text-muted);
       pointer-events: none;
-      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+    }
+    #manuscript-editor:focus::before {
+      display: none !important;
+      content: none !important;
     }
 
     .statusbar {
@@ -676,6 +686,266 @@
 
     .focus-mode .sidebar { display: none !important; }
 
+    /* Sequential Plot Flow (1 -> 2 -> 3 -> 4...) */
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .seq-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .seq-arrow {
+      display: flex;
+      align-items: center;
+      padding: 4px 0 4px 20px;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1;
+      user-select: none;
+    }
+    .seq-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+    }
+    .seq-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .seq-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .seq-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .seq-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .seq-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .seq-act-select {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      outline: none;
+    }
+    .seq-controls {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    /* PDF Export Modal Checklist */
+    .pdf-chapter-list {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background-color: var(--bg-elevated);
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .pdf-chapter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .pdf-chapter-row:hover {
+      background-color: var(--hover-bg);
+    }
+    .pdf-chapter-row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .pdf-chapter-row input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Dedicated Print / PDF Area */
+    #print-area {
+      display: none;
+    }
+    @media print {
+      @page {
+        size: A4;
+        margin: 20mm 18mm 20mm 18mm;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .app-shell, .modal-backdrop, .popover, .toast {
+        display: none !important;
+      }
+      #print-area {
+        display: block !important;
+        width: 100% !important;
+        background: #FFFFFF !important;
+        color: #1A1816 !important;
+        font-family: var(--editor-font);
+      }
+      .print-cover {
+        page-break-after: always;
+        break-after: page;
+        padding: 40mm 0 20mm;
+        text-align: center;
+      }
+      .print-cover h1 {
+        font-size: 28pt;
+        margin: 0 0 10pt;
+        color: #1A1816;
+      }
+      .print-cover .print-meta {
+        font-size: 10.5pt;
+        color: #666666;
+        margin-top: 8pt;
+      }
+      .print-cover .print-logline {
+        max-width: 130mm;
+        margin: 24pt auto 0;
+        font-size: 11.5pt;
+        line-height: 1.7;
+        color: #444444;
+      }
+      .print-plot-section {
+        page-break-before: always;
+        break-before: page;
+      }
+      .print-plot-section.is-first {
+        page-break-before: auto;
+        break-before: auto;
+      }
+      .print-section-title {
+        font-size: 17pt;
+        font-weight: 700;
+        margin: 0 0 14pt;
+        padding-bottom: 6pt;
+        border-bottom: 1.5px solid #222222;
+      }
+      .print-plot-item {
+        margin-bottom: 12pt;
+        padding-bottom: 10pt;
+        border-bottom: 0.6pt solid #DDDDDD;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-plot-head {
+        display: flex;
+        align-items: center;
+        gap: 6pt;
+        font-size: 11pt;
+        font-weight: 700;
+        margin-bottom: 4pt;
+      }
+      .print-plot-badge {
+        display: inline-block;
+        font-size: 9pt;
+        font-weight: 600;
+        padding: 1pt 6pt;
+        border-radius: 99px;
+        border: 0.6pt solid #999999;
+        color: #333333;
+      }
+      .print-plot-body {
+        font-size: 10pt;
+        line-height: 1.6;
+        color: #333333;
+        margin: 0;
+      }
+      .print-plot-meta {
+        font-size: 8.5pt;
+        color: #777777;
+        margin-top: 3pt;
+      }
+      .print-chapter {
+        page-break-before: always;
+        break-before: page;
+      }
+      .print-chapter.is-first {
+        page-break-before: auto;
+        break-before: auto;
+      }
+      .print-chapter-ep {
+        font-size: 9.5pt;
+        letter-spacing: 0.12em;
+        color: #777777;
+        margin-bottom: 4pt;
+      }
+      .print-chapter-title {
+        font-size: 18pt;
+        font-weight: 700;
+        margin: 0 0 18pt;
+        padding-bottom: 8pt;
+        border-bottom: 1pt solid #CCCCCC;
+      }
+      .print-chapter-body p {
+        margin: 0 0 var(--editor-para-gap) 0;
+        font-size: 11pt;
+        line-height: var(--editor-line-height);
+        text-indent: var(--editor-indent);
+        word-break: keep-all;
+      }
+      .print-chapter-body p.is-empty-line {
+        text-indent: 0;
+        min-height: 10pt;
+      }
+    }
+
     @media (max-width: 1100px) {
       .plot-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -776,11 +1046,14 @@
               </span>
               <span class="ico ico-xs" data-icon="hard-drive" style="color:var(--text-muted);"></span>
             </button>
-            <div class="sidebar-btn-row">
-              <button id="btn-export-txt" class="btn" style="font-size:11px;padding:6px;">
-                <span class="ico ico-xs" data-icon="download"></span> TXT 저장
+            <div class="sidebar-btn-row" style="grid-template-columns:1fr 1fr 1fr;">
+              <button id="btn-open-pdf" class="btn btn-soft" style="font-size:11px;padding:6px 4px;">
+                <span class="ico ico-xs" data-icon="printer"></span> PDF
               </button>
-              <button id="btn-open-backup" class="btn" style="font-size:11px;padding:6px;">
+              <button id="btn-export-txt" class="btn" style="font-size:11px;padding:6px 4px;">
+                <span class="ico ico-xs" data-icon="download"></span> TXT
+              </button>
+              <button id="btn-open-backup" class="btn" style="font-size:11px;padding:6px 4px;">
                 <span class="ico ico-xs" data-icon="archive"></span> 백업
               </button>
             </div>
@@ -897,16 +1170,19 @@
         <div class="container-xl">
           <div class="page-header">
             <div>
-              <h1 class="font-serif">플롯 보드</h1>
-              <p>기·승·전·결 흐름에 따라 장면을 배치하고 회차·캐릭터와 연결하세요.</p>
+              <h1 class="font-serif">플롯 구성</h1>
+              <p>사건을 1 → 2 → 3 → 4 순서대로 나열하고, 각 사건마다 기·승·전·결을 지정하세요.</p>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button id="btn-plot-pdf" class="btn btn-elevated" style="padding:8px 11px;font-size:12px;">
+                <span class="ico ico-sm" data-icon="printer"></span> 플롯 PDF
+              </button>
               <div class="segmented">
-                <button id="btn-plot-view-board" class="seg-btn active">보드</button>
-                <button id="btn-plot-view-list" class="seg-btn">타임라인</button>
+                <button id="btn-plot-view-list" class="seg-btn active">순서대로</button>
+                <button id="btn-plot-view-board" class="seg-btn">기승전결 보기</button>
               </div>
               <button id="btn-new-plot" class="btn btn-accent" style="padding:8px 13px;font-size:13px;">
-                <span class="ico" data-icon="plus"></span> 장면 추가
+                <span class="ico" data-icon="plus"></span> 사건 추가
               </button>
             </div>
           </div>
@@ -914,8 +1190,15 @@
             <div class="logline-label"><span class="ico" data-icon="compass"></span> 핵심 로그라인</div>
             <input id="story-logline-input" type="text" placeholder="이 이야기가 무엇에 관한 이야기인지 한 문장으로 적어보세요." class="logline-input font-serif" />
           </div>
-          <div id="plot-board-container" class="plot-board"></div>
-          <div id="plot-list-container" class="plot-list hidden"></div>
+          <div id="plot-act-filters" class="filter-pills">
+            <button data-plot-filter="all" class="btn btn-soft plot-filter-btn">전체</button>
+            <button data-plot-filter="gi" class="btn plot-filter-btn">기 (발단)</button>
+            <button data-plot-filter="seung" class="btn plot-filter-btn">승 (전개)</button>
+            <button data-plot-filter="jeon" class="btn plot-filter-btn">전 (위기)</button>
+            <button data-plot-filter="gyeol" class="btn plot-filter-btn">결 (결말)</button>
+          </div>
+          <div id="plot-list-container" class="seq-list"></div>
+          <div id="plot-board-container" class="plot-board hidden"></div>
         </div>
       </section>
 
@@ -1206,6 +1489,61 @@
     </div>
   </div>
 
+  <!-- PDF EXPORT MODAL -->
+  <div id="pdf-modal" class="modal-backdrop hidden">
+    <div class="modal-card sm">
+      <div class="modal-head">
+        <h3 class="font-serif">PDF로 내보내기</h3>
+        <button id="btn-close-pdf-modal" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>내보내기 범위</label>
+          <div class="segmented" style="width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;">
+            <button type="button" id="pdf-mode-all" class="seg-btn active">전체 화수</button>
+            <button type="button" id="pdf-mode-select" class="seg-btn">화수 선택</button>
+            <button type="button" id="pdf-mode-plot" class="seg-btn">플롯만</button>
+          </div>
+        </div>
+
+        <div id="pdf-chapter-select-wrap" class="field hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <label>포함할 회차 선택</label>
+            <div style="display:flex;gap:6px;">
+              <button type="button" id="btn-pdf-check-all" style="font-size:11px;color:var(--accent);font-weight:600;">전체 선택</button>
+              <button type="button" id="btn-pdf-uncheck-all" style="font-size:11px;color:var(--text-muted);">해제</button>
+            </div>
+          </div>
+          <div id="pdf-chapter-list" class="pdf-chapter-list"></div>
+        </div>
+
+        <div class="pop-divider" style="gap:9px;">
+          <label class="toggle-row" id="pdf-include-plot-row">
+            <span>원고 앞에 플롯 구성표 포함</span>
+            <input id="pdf-include-plot" type="checkbox" checked />
+          </label>
+          <label class="toggle-row">
+            <span>표지 페이지(제목·로그라인) 포함</span>
+            <input id="pdf-include-cover" type="checkbox" checked />
+          </label>
+          <div style="font-size:11px;line-height:1.5;color:var(--text-muted);">
+            • 새 화는 항상 <strong>다음 페이지 첫머리</strong>에서 시작됩니다.<br/>
+            • 아이패드 인쇄 화면이 뜨면 미리보기를 <strong>두 손가락으로 펼치거나 공유 → PDF로 저장</strong>을 선택하세요.
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content:flex-end;">
+        <button id="btn-cancel-pdf" class="btn">취소</button>
+        <button id="btn-run-pdf-export" class="btn btn-accent">
+          <span class="ico ico-sm" data-icon="printer"></span> PDF 만들기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINT ONLY CONTAINER -->
+  <div id="print-area"></div>
+
   <!-- TOAST -->
   <div id="toast" class="toast hidden">
     <span class="ico ico-sm" data-icon="check" style="color:#FBBF24;"></span>
@@ -1242,7 +1580,8 @@
         'arrow-up-right': '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
         'file-plus': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/>',
         'folder-open': '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
-        'check': '<path d="M20 6 9 17l-5-5"/>'
+        'check': '<path d="M20 6 9 17l-5-5"/>',
+        'printer': '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>'
       };
 
       function svgIcon(name) { return `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`; }
@@ -1400,7 +1739,8 @@
         return {
           version: 2,
           activeTab: 'write',
-          plotView: 'board',
+          plotView: 'list',
+          plotFilterAct: 'all',
           charFilterRole: 'all',
           charSearch: '',
           activeNovelId: sample.id,
@@ -1981,6 +2321,7 @@
         document.getElementById('char-search-input').value = '';
         persistState(true);
         document.getElementById('library-modal').classList.add('hidden');
+            document.getElementById('pdf-modal').classList.add('hidden');
         initRender();
         showToast(`'${getActiveNovel().title}' 작품을 열었습니다`);
       }
@@ -2094,9 +2435,15 @@
         const nv = getActiveNovel();
         if (!nv) return;
         document.getElementById('story-logline-input').value = nv.logline || '';
-        const isBoard = lib.plotView !== 'list';
+        const isBoard = lib.plotView === 'board';
+        const actFilter = lib.plotFilterAct || 'all';
         document.getElementById('btn-plot-view-board').classList.toggle('active', isBoard);
         document.getElementById('btn-plot-view-list').classList.toggle('active', !isBoard);
+        document.getElementById('plot-act-filters').classList.toggle('hidden', isBoard);
+        document.querySelectorAll('.plot-filter-btn').forEach(btn => {
+          btn.classList.toggle('btn-soft', btn.dataset.plotFilter === actFilter);
+        });
+
         const board = document.getElementById('plot-board-container');
         const list = document.getElementById('plot-list-container');
         board.classList.toggle('hidden', !isBoard);
@@ -2116,12 +2463,12 @@
                     <strong class="font-serif">${meta.label}</strong>
                     <span>${meta.subtitle}</span>
                   </div>
-                  <button data-quick-add-act="${actKey}" class="chapter-act-btn" title="이 단계에 장면 추가">
+                  <button data-quick-add-act="${actKey}" class="chapter-act-btn" title="이 단계에 사건 추가">
                     <span class="ico ico-sm" data-icon="plus"></span>
                   </button>
                 </div>
                 <div class="plot-cards">
-                  ${cardsHtml || `<div class="plot-drop-empty">장면을 추가하거나 끌어오세요</div>`}
+                  ${cardsHtml || `<div class="plot-drop-empty">사건을 추가하거나 끌어오세요</div>`}
                 </div>
               </div>
             `;
@@ -2151,38 +2498,59 @@
               if (p && p.act !== targetAct) {
                 p.act = targetAct;
                 touchNovel(); persistState(true); renderPlot();
-                showToast(`'${ACT_META[targetAct].label}' 단계로 이동했습니다`);
+                showToast(`'${ACT_META[targetAct].label}' 단계로 변경했습니다`);
               }
             });
           });
           renderIcons(board);
         } else {
-          const ordered = acts.flatMap(actKey => nv.plots.filter(p => p.act === actKey));
-          list.innerHTML = ordered.map((p, idx) => {
+          // Sequential 1 -> 2 -> 3 -> 4... list with inline 기승전결 selector and ↑/↓ reordering
+          const filtered = nv.plots.map((p, realIdx) => ({ p, realIdx })).filter(({ p }) => actFilter === 'all' || p.act === actFilter);
+          if (filtered.length === 0) {
+            list.innerHTML = `<div class="empty-state">등록된 사건이 없습니다. 오른쪽 위 <strong>사건 추가</strong> 버튼을 눌러 시작해 보세요.</div>`;
+            return;
+          }
+          list.innerHTML = filtered.map(({ p, realIdx }, displayIdx) => {
             const meta = ACT_META[p.act] || ACT_META.gi;
             const st = STATUS_META[p.status] || STATUS_META.idea;
             const chIdx = nv.chapters.findIndex(c => c.id === p.chapterId);
             const chars = (p.characterIds || []).map(cid => nv.characters.find(c => c.id === cid)).filter(Boolean);
+            const arrowHtml = displayIdx > 0 ? `<div class="seq-arrow">↓</div>` : '';
             return `
-              <div data-edit-plot="${p.id}" class="plot-list-row">
-                <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
-                  <span class="act-circle font-serif" style="background-color:${meta.dot};">${meta.label}</span>
-                  <span style="font-size:11px;color:var(--text-muted);width:26px;">#${idx + 1}</span>
-                </div>
-                <div style="flex:1;min-width:180px;">
-                  <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-                    <strong style="font-size:14px;">${escapeHtml(p.title)}</strong>
-                    <span class="badge ${st.cls}">${st.label}</span>
-                    ${chIdx >= 0 ? `<button type="button" data-jump-chapter="${p.chapterId}" class="badge badge-accent">${chIdx + 1}화 바로가기</button>` : ''}
+              <div class="seq-item">
+                ${arrowHtml}
+                <div data-edit-plot="${p.id}" class="seq-card">
+                  <div class="seq-num">${realIdx + 1}</div>
+                  <div class="seq-body">
+                    <div class="seq-top">
+                      <div class="seq-title-group">
+                        <strong style="font-size:14px;">${escapeHtml(p.title)}</strong>
+                        <select data-inline-act="${p.id}" class="seq-act-select" style="border-color:${meta.dot};color:${meta.dot};" title="기승전결 단계 선택">
+                          <option value="gi" ${p.act === 'gi' ? 'selected' : ''}>기 · 발단</option>
+                          <option value="seung" ${p.act === 'seung' ? 'selected' : ''}>승 · 전개</option>
+                          <option value="jeon" ${p.act === 'jeon' ? 'selected' : ''}>전 · 위기</option>
+                          <option value="gyeol" ${p.act === 'gyeol' ? 'selected' : ''}>결 · 결말</option>
+                        </select>
+                        <span class="badge ${st.cls}">${st.label}</span>
+                        ${chIdx >= 0 ? `<button type="button" data-jump-chapter="${p.chapterId}" class="badge badge-accent">${chIdx + 1}화 바로가기</button>` : ''}
+                      </div>
+                      <div class="seq-controls">
+                        <button type="button" data-move-plot="up" data-plot-id="${p.id}" class="chapter-act-btn" ${realIdx === 0 ? 'disabled' : ''} title="순서 위로">
+                          <span class="ico ico-sm" data-icon="chevron-up"></span>
+                        </button>
+                        <button type="button" data-move-plot="down" data-plot-id="${p.id}" class="chapter-act-btn" ${realIdx === nv.plots.length - 1 ? 'disabled' : ''} title="순서 아래로">
+                          <span class="ico ico-sm" data-icon="chevron-down"></span>
+                        </button>
+                      </div>
+                    </div>
+                    ${p.summary ? `<p style="margin:0;font-size:12px;color:var(--text-secondary);line-height:1.55;">${escapeHtml(p.summary)}</p>` : ''}
+                    ${chars.length ? `<div class="tag-row">${chars.map(c => `<span class="char-pill" style="background-color:${c.color || PALETTE[0]};">${escapeHtml(c.name)}</span>`).join('')}</div>` : ''}
                   </div>
-                  <p style="margin:5px 0 0;font-size:12px;color:var(--text-secondary);line-height:1.5;">${escapeHtml(p.summary || '')}</p>
-                </div>
-                <div class="tag-row">
-                  ${chars.map(c => `<span class="char-pill" style="background-color:${c.color || PALETTE[0]};">${escapeHtml(c.name)}</span>`).join('')}
                 </div>
               </div>
             `;
-          }).join('') || `<div class="empty-state">등록된 장면이 없습니다.</div>`;
+          }).join('');
+          renderIcons(list);
         }
       }
 
@@ -2327,6 +2695,134 @@
         const a = document.createElement('a'); a.href = url; a.download = filename;
         document.body.appendChild(a); a.click(); a.remove();
         URL.revokeObjectURL(url);
+      }
+
+      // ---- PDF EXPORT (Native Vector Print with strict per-chapter page breaks) ----
+      let pdfExportMode = 'all';
+
+      function openPdfModal(defaultMode) {
+        const nv = getActiveNovel();
+        if (!nv) return;
+        pdfExportMode = defaultMode || 'all';
+        updatePdfModeUI();
+        const listEl = document.getElementById('pdf-chapter-list');
+        listEl.innerHTML = nv.chapters.map((ch, idx) => {
+          const cnt = countChars(ch.content).all;
+          return `
+            <div class="pdf-chapter-row">
+              <label>
+                <input type="checkbox" class="pdf-ch-check" value="${ch.id}" checked />
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>${idx + 1}화</strong> · ${escapeHtml(ch.title || '제목 없음')}</span>
+              </label>
+              <span style="font-size:10px;color:var(--text-muted);flex-shrink:0;">${cnt.toLocaleString()}자</span>
+            </div>
+          `;
+        }).join('');
+        document.getElementById('pdf-modal').classList.remove('hidden');
+      }
+
+      function updatePdfModeUI() {
+        document.getElementById('pdf-mode-all').classList.toggle('active', pdfExportMode === 'all');
+        document.getElementById('pdf-mode-select').classList.toggle('active', pdfExportMode === 'select');
+        document.getElementById('pdf-mode-plot').classList.toggle('active', pdfExportMode === 'plot');
+        document.getElementById('pdf-chapter-select-wrap').classList.toggle('hidden', pdfExportMode !== 'select');
+        document.getElementById('pdf-include-plot-row').classList.toggle('hidden', pdfExportMode === 'plot');
+      }
+
+      function runPdfExport() {
+        const nv = getActiveNovel();
+        if (!nv) return;
+        const includeCover = document.getElementById('pdf-include-cover').checked;
+        const includePlot = pdfExportMode === 'plot' || document.getElementById('pdf-include-plot').checked;
+
+        let targetChapters = [];
+        if (pdfExportMode === 'all') {
+          targetChapters = nv.chapters;
+        } else if (pdfExportMode === 'select') {
+          const checked = new Set(Array.from(document.querySelectorAll('.pdf-ch-check:checked')).map(el => el.value));
+          targetChapters = nv.chapters.filter(c => checked.has(c.id));
+          if (targetChapters.length === 0) {
+            showToast('내보낼 회차를 하나 이상 선택해 주세요');
+            return;
+          }
+        }
+
+        const today = formatDate(Date.now());
+        const parts = [];
+        let hasPreviousSection = false;
+
+        if (includeCover) {
+          const totalChars = targetChapters.reduce((s, c) => s + countChars(c.content).all, 0);
+          const subtitle = pdfExportMode === 'plot'
+            ? `플롯 구성표 · 총 ${nv.plots.length}개 사건`
+            : `총 ${targetChapters.length}화 · ${totalChars.toLocaleString()}자`;
+          parts.push(`
+            <div class="print-cover">
+              <h1>${escapeHtml(nv.title || '제목 없는 작품')}</h1>
+              ${nv.genre ? `<div class="print-meta">${escapeHtml(nv.genre)}</div>` : ''}
+              <div class="print-meta">${subtitle} · ${today}</div>
+              ${nv.logline ? `<p class="print-logline">${escapeHtml(nv.logline)}</p>` : ''}
+            </div>
+          `);
+          hasPreviousSection = true;
+        }
+
+        if (includePlot) {
+          const plotRows = nv.plots.length
+            ? nv.plots.map((p, idx) => {
+                const act = ACT_META[p.act] || ACT_META.gi;
+                const chIdx = nv.chapters.findIndex(c => c.id === p.chapterId);
+                const charNames = (p.characterIds || [])
+                  .map(cid => nv.characters.find(c => c.id === cid)?.name)
+                  .filter(Boolean)
+                  .join(', ');
+                const metaParts = [];
+                if (chIdx >= 0) metaParts.push(`연결 회차: ${chIdx + 1}화`);
+                if (charNames) metaParts.push(`등장인물: ${charNames}`);
+                return `
+                  <div class="print-plot-item">
+                    <div class="print-plot-head">
+                      <span>${idx + 1}. ${escapeHtml(p.title)}</span>
+                      <span class="print-plot-badge">${act.label}</span>
+                    </div>
+                    ${p.summary ? `<p class="print-plot-body">${escapeHtml(p.summary)}</p>` : ''}
+                    ${metaParts.length ? `<div class="print-plot-meta">${escapeHtml(metaParts.join(' · '))}</div>` : ''}
+                  </div>
+                `;
+              }).join('')
+            : `<p class="print-plot-body">등록된 플롯 사건이 없습니다.</p>`;
+          parts.push(`
+            <section class="print-plot-section ${hasPreviousSection ? '' : 'is-first'}">
+              <h2 class="print-section-title">플롯 구성표 (사건 순서)</h2>
+              ${plotRows}
+            </section>
+          `);
+          hasPreviousSection = true;
+        }
+
+        targetChapters.forEach(ch => {
+          const realIdx = nv.chapters.findIndex(c => c.id === ch.id);
+          const bodyHtml = textToParagraphHtml(ch.content || '');
+          parts.push(`
+            <section class="print-chapter ${hasPreviousSection ? '' : 'is-first'}">
+              <div class="print-chapter-ep">제 ${realIdx + 1} 화</div>
+              <h2 class="print-chapter-title">${escapeHtml(ch.title || '제목 없음')}</h2>
+              <div class="print-chapter-body">${bodyHtml}</div>
+            </section>
+          `);
+          hasPreviousSection = true;
+        });
+
+        const printArea = document.getElementById('print-area');
+        printArea.innerHTML = parts.join('');
+        document.getElementById('pdf-modal').classList.add('hidden');
+        setTimeout(() => {
+          try {
+            window.print();
+          } catch (e) {
+            showToast('이 환경에서는 인쇄/PDF 저장을 열 수 없습니다');
+          }
+        }, 120);
       }
 
       function openProjectSettingsModal() {
@@ -2687,6 +3183,22 @@
 
         const handlePlotClick = e => {
           const nv = getActiveNovel();
+          if (e.target.closest('[data-inline-act]')) { e.stopPropagation(); return; }
+          const moveBtn = e.target.closest('[data-move-plot]');
+          if (moveBtn) {
+            e.stopPropagation();
+            const pid = moveBtn.dataset.plotId;
+            const dir = moveBtn.dataset.movePlot;
+            const idx = nv.plots.findIndex(x => x.id === pid);
+            if (dir === 'up' && idx > 0) {
+              [nv.plots[idx - 1], nv.plots[idx]] = [nv.plots[idx], nv.plots[idx - 1]];
+              touchNovel(); persistState(true); renderPlot();
+            } else if (dir === 'down' && idx >= 0 && idx < nv.plots.length - 1) {
+              [nv.plots[idx], nv.plots[idx + 1]] = [nv.plots[idx + 1], nv.plots[idx]];
+              touchNovel(); persistState(true); renderPlot();
+            }
+            return;
+          }
           const jumpBtn = e.target.closest('[data-jump-chapter]');
           if (jumpBtn) { e.stopPropagation(); nv.activeChapterId = jumpBtn.dataset.jumpChapter; switchTab('write'); loadActiveChapterIntoEditor(); return; }
           const addBtn = e.target.closest('[data-quick-add-act]');
@@ -2696,6 +3208,36 @@
         };
         document.getElementById('plot-board-container').addEventListener('click', handlePlotClick);
         document.getElementById('plot-list-container').addEventListener('click', handlePlotClick);
+        document.getElementById('plot-list-container').addEventListener('change', e => {
+          const sel = e.target.closest('[data-inline-act]');
+          if (!sel) return;
+          e.stopPropagation();
+          const nv = getActiveNovel();
+          const p = nv.plots.find(x => x.id === sel.dataset.inlineAct);
+          if (p) {
+            p.act = sel.value;
+            touchNovel(); persistState(true); renderPlot();
+            showToast(`'${ACT_META[sel.value].label}' 단계로 변경했습니다`);
+          }
+        });
+        document.getElementById('plot-act-filters').addEventListener('click', e => {
+          const btn = e.target.closest('.plot-filter-btn');
+          if (!btn) return;
+          lib.plotFilterAct = btn.dataset.plotFilter;
+          renderPlot();
+        });
+
+        // PDF Modal Events
+        document.getElementById('btn-open-pdf').addEventListener('click', () => openPdfModal('all'));
+        document.getElementById('btn-plot-pdf').addEventListener('click', () => openPdfModal('plot'));
+        document.getElementById('btn-close-pdf-modal').addEventListener('click', () => document.getElementById('pdf-modal').classList.add('hidden'));
+        document.getElementById('btn-cancel-pdf').addEventListener('click', () => document.getElementById('pdf-modal').classList.add('hidden'));
+        document.getElementById('pdf-mode-all').addEventListener('click', () => { pdfExportMode = 'all'; updatePdfModeUI(); });
+        document.getElementById('pdf-mode-select').addEventListener('click', () => { pdfExportMode = 'select'; updatePdfModeUI(); });
+        document.getElementById('pdf-mode-plot').addEventListener('click', () => { pdfExportMode = 'plot'; updatePdfModeUI(); });
+        document.getElementById('btn-pdf-check-all').addEventListener('click', () => document.querySelectorAll('.pdf-ch-check').forEach(cb => cb.checked = true));
+        document.getElementById('btn-pdf-uncheck-all').addEventListener('click', () => document.querySelectorAll('.pdf-ch-check').forEach(cb => cb.checked = false));
+        document.getElementById('btn-run-pdf-export').addEventListener('click', runPdfExport);
 
         document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirm);
         document.getElementById('btn-confirm-ok').addEventListener('click', () => { const cb = confirmCallback; closeConfirm(); if (typeof cb === 'function') cb(); });

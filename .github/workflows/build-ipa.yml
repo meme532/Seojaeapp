@@ -34,7 +34,7 @@ jobs:
             sips -z 1024 1024 icon.png --out "$ICONSET/AppIcon-512@2x.png"
             echo "Applied custom icon.png to AppIcon.appiconset"
           fi
-      
+
       - name: Enable Files app folder sharing (Info.plist)
         run: |
           PLIST="ios/App/App/Info.plist"
@@ -79,4 +79,3 @@ jobs:
         with:
           name: Seojae-unsigned-ipa
           path: Seojae-unsigned.ipa
-
