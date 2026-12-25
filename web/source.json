@@ -1,0 +1,19 @@
+{
+  "name": "서재 (Seojae)",
+  "identifier": "com.seojae.repo",
+  "subtitle": "오프라인·동기화 소설 집필 앱",
+  "sourceURL": "https://meme532.github.io/Seojaeapp/source.json",
+  "apps": [
+    {
+      "name": "서재",
+      "bundleIdentifier": "com.seojae.novelwriter",
+      "developerName": "meme532",
+      "subtitle": "오프라인 지원 한국어 소설 집필 앱",
+      "localizedDescription": "iPad·iPhone·PC에서 오프라인으로 집필하고 기기 간 동기화, 일괄 삭제, PDF 내보내기, 자동 백업을 지원하는 소설 집필 앱입니다.",
+      "iconURL": "https://meme532.github.io/Seojaeapp/icon.png",
+      "tintColor": "#6b4f3a",
+      "category": "productivity",
+      "versions": []
+    }
+  ]
+}

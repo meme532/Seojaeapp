@@ -999,9 +999,30 @@
       .plot-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 14, 10, 0.36);
+      z-index: 55;
+    }
     @media (max-width: 820px) {
-      .sidebar { position: fixed; top: calc(56px + env(safe-area-inset-top, 0px)); bottom: 0; left: 0; width: 270px; box-shadow: var(--shadow-pop); }
-      .sidebar.mobile-hidden { display: none; }
+      .sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: min(84vw, 300px) !important;
+        height: 100% !important;
+        z-index: 60 !important;
+        padding-top: env(safe-area-inset-top, 0px);
+        box-shadow: 0 12px 36px rgba(0,0,0,0.28) !important;
+      }
+      .sidebar.mobile-hidden { display: none !important; }
+      .sidebar-backdrop.open { display: block; }
+      #chapter-list { min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    }
+    @media (max-width: 820px) {
       .manuscript-sheet { padding: 32px 24px 44px; }
     }
     @media (max-width: 680px) {
@@ -1034,10 +1055,7 @@
         padding: 7px 6px;
         font-size: 12.5px;
       }
-      .sidebar {
-        top: calc(96px + env(safe-area-inset-top, 0px));
-        width: min(84vw, 290px);
-      }
+
       .editor-toolbar {
         padding: 7px 10px;
         gap: 6px;
@@ -1122,6 +1140,7 @@
     <div class="workspace">
       <!-- ==================== TAB 1: WRITE ==================== -->
       <section id="view-write" class="view-section">
+        <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
         <aside id="chapter-sidebar" class="sidebar">
           <div class="sidebar-novel-bar">
             <button id="btn-sidebar-library" class="novel-switch-btn" title="작품 전환 및 새 소설 추가">
@@ -3230,11 +3249,32 @@
 
         document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
+        const syncSidebarBackdrop = () => {
+          const sidebar = document.getElementById('chapter-sidebar');
+          const backdrop = document.getElementById('sidebar-backdrop');
+          if (!sidebar || !backdrop) return;
+          const isOpen = window.innerWidth <= 820 && !sidebar.classList.contains('mobile-hidden');
+          backdrop.classList.toggle('open', isOpen);
+        };
         document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
           const sidebar = document.getElementById('chapter-sidebar');
-          if (window.innerWidth <= 820) sidebar.classList.toggle('mobile-hidden');
-          else document.body.classList.toggle('focus-mode');
+          if (window.innerWidth <= 820) {
+            if (document.activeElement && typeof document.activeElement.blur === 'function') {
+              document.activeElement.blur();
+            }
+            sidebar.classList.toggle('mobile-hidden');
+            syncSidebarBackdrop();
+          } else {
+            document.body.classList.toggle('focus-mode');
+          }
         });
+        const sbBackdrop = document.getElementById('sidebar-backdrop');
+        if (sbBackdrop) {
+          sbBackdrop.addEventListener('click', () => {
+            document.getElementById('chapter-sidebar').classList.add('mobile-hidden');
+            syncSidebarBackdrop();
+          });
+        }
 
         document.getElementById('btn-focus-mode').addEventListener('click', () => {
           document.body.classList.toggle('focus-mode');

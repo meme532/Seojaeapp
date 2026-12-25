@@ -1,4 +1,4 @@
-name: Build Unsigned IPA (Fast XcodeGen)
+name: Build Unsigned IPA (Fast XcodeGen + Feather Source)
 
 on:
   workflow_dispatch:
@@ -8,6 +8,9 @@ on:
       - 'Sources/**'
       - 'project.yml'
       - '.github/workflows/build-ipa.yml'
+
+permissions:
+  contents: write
 
 concurrency:
   group: build-ipa-${{ github.ref }}
@@ -19,6 +22,18 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Bump version in Info.plist
+        run: |
+          SHORT_VER="1.0.${{ github.run_number }}"
+          BUILD_VER="${{ github.run_number }}"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${SHORT_VER}" Sources/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${BUILD_VER}" Sources/Info.plist
+          echo "VERSION=${SHORT_VER}" >> "$GITHUB_ENV"
+          echo "BUILD_VER=${BUILD_VER}" >> "$GITHUB_ENV"
+          echo "TAG=v${SHORT_VER}" >> "$GITHUB_ENV"
 
       - name: Install XcodeGen (prebuilt binary, ~2s)
         run: |
@@ -55,6 +70,8 @@ jobs:
           cp -r build/Build/Products/Release-iphoneos/Seojae.app Payload/
           zip -r Seojae-unsigned.ipa Payload
           rm -rf Payload
+          IPA_SIZE=$(stat -f%z Seojae-unsigned.ipa)
+          echo "IPA_SIZE=${IPA_SIZE}" >> "$GITHUB_ENV"
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
@@ -62,3 +79,92 @@ jobs:
           name: Seojae-unsigned-ipa
           path: Seojae-unsigned.ipa
           retention-days: 30
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" Seojae-unsigned.ipa --clobber
+          else
+            gh release create "${TAG}" Seojae-unsigned.ipa \
+              --title "서재 ${TAG}" \
+              --notes "자동 빌드된 서재(Seojae) iOS 앱 (${TAG}, Build ${BUILD_VER})"
+          fi
+
+      - name: Update Feather source.json
+        env:
+          REPO: ${{ github.repository }}
+          COMMIT_DATE: ${{ github.event.head_commit.timestamp }}
+        run: |
+          python3 - << 'PYEOF'
+          import json, os, datetime
+
+          repo = os.environ["REPO"]
+          owner, name = repo.split("/", 1)
+          ver = os.environ["VERSION"]
+          build_ver = os.environ["BUILD_VER"]
+          tag = os.environ["TAG"]
+          size = int(os.environ["IPA_SIZE"])
+          date_str = os.environ.get("COMMIT_DATE") or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          pages_base = f"https://{owner}.github.io/{name}"
+          dl_url = f"https://github.com/{repo}/releases/download/{tag}/Seojae-unsigned.ipa"
+
+          source_path = "web/source.json"
+          if os.path.exists(source_path):
+              with open(source_path, "r", encoding="utf-8") as f:
+                  data = json.load(f)
+          else:
+              data = {
+                  "name": "서재 (Seojae)",
+                  "identifier": "com.seojae.repo",
+                  "subtitle": "오프라인·동기화 소설 집필 앱",
+                  "sourceURL": f"{pages_base}/source.json",
+                  "apps": []
+              }
+
+          new_entry = {
+              "version": ver,
+              "buildVersion": build_ver,
+              "date": date_str,
+              "localizedDescription": f"서재 {tag} 자동 빌드 (빌드 #{build_ver})",
+              "downloadURL": dl_url,
+              "size": size,
+              "minOSVersion": "16.0"
+          }
+
+          if not data.get("apps"):
+              data["apps"] = [{
+                  "name": "서재",
+                  "bundleIdentifier": "com.seojae.novelwriter",
+                  "developerName": owner,
+                  "subtitle": "오프라인 지원 한국어 소설 집필 앱",
+                  "localizedDescription": "iPad·iPhone·PC에서 오프라인으로 집필하고 기기 간 동기화, 일괄 삭제, PDF 내보내기, 자동 백업을 지원하는 소설 집필 앱입니다.",
+                  "iconURL": f"{pages_base}/icon.png",
+                  "tintColor": "#6b4f3a",
+                  "category": "productivity",
+                  "versions": []
+              }]
+
+          app = data["apps"][0]
+          app["iconURL"] = f"{pages_base}/icon.png"
+          existing = [v for v in app.get("versions", []) if v.get("version") != ver]
+          app["versions"] = [new_entry] + existing[:9]
+
+          os.makedirs("web", exist_ok=True)
+          with open(source_path, "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+          PYEOF
+
+      - name: Commit & push updated source.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git add web/source.json
+          if git diff --cached --quiet; then
+            echo "source.json unchanged."
+          else
+            git commit -m "chore: update Feather source.json to ${TAG}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

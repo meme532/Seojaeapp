@@ -3,7 +3,17 @@ import WebKit
 import UIKit
 import CryptoKit
 
-struct ContentView: UIViewRepresentable {
+struct ContentView: View {
+    var body: some View {
+        ZStack {
+            Color(red: 246/255.0, green: 243/255.0, blue: 237/255.0)
+                .ignoresSafeArea()
+            SeojaeWebView()
+        }
+    }
+}
+
+struct SeojaeWebView: UIViewRepresentable {
     func makeCoordinator() -> SeojaeBridge {
         SeojaeBridge()
     }
