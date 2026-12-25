@@ -1754,8 +1754,14 @@
               <input id="input-gist-token" type="password" placeholder="ghp_... 또는 github_pat_..." style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-surface);font-size:12px;outline:none;" />
             </div>
             <div class="field">
-              <label>Gist ID (비워두면 첫 업로드 시 자동 생성)</label>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <label style="margin:0;">Gist ID (비워두면 첫 업로드 시 자동 생성)</label>
+                <button id="btn-copy-gist-id" type="button" class="btn" style="padding:2px 7px;font-size:10px;border-radius:6px;flex-shrink:0;">ID 복사</button>
+              </div>
               <input id="input-gist-id" type="text" placeholder="예: a1b2c3d4e5f6..." />
+              <div style="margin-top:6px;padding:7px 9px;border-radius:8px;background:rgba(180,83,9,0.09);border:1px solid rgba(180,83,9,0.28);font-size:11px;line-height:1.45;color:var(--text-primary);">
+                <strong>중요:</strong> iPad·iPhone·PC <strong>모두 반드시 같은 Gist ID</strong>를 입력해야 연동됩니다. 한 기기에서 만든 ID를 복사해 다른 기기에 그대로 붙여넣으세요.
+              </div>
             </div>
             <label class="toggle-row" style="font-size:11px;">
               <span>저장할 때마다 클라우드 자동 동기화</span>
@@ -2339,12 +2345,12 @@
         } else if (!document.activeElement || document.activeElement.id !== 'manuscript-editor') {
           pullFromCloudGist(false, true);
         }
-      }, 25000);
+      }, 2000);
 
       function scheduleCloudSync() {
         if (!cloudCfg.autoSync || !cloudCfg.token || !cloudCfg.gistId) return;
         clearTimeout(cloudSyncTimer);
-        cloudSyncTimer = setTimeout(() => pushToCloudGist(false), 3500);
+        cloudSyncTimer = setTimeout(() => pushToCloudGist(false), 500);
       }
 
       // PC File System Access API
@@ -4128,10 +4134,59 @@
           saveCloudConfig(cloudCfg);
           updateCloudUI();
         });
+        const GIST_WARN_KEY = 'seojae_hide_gist_warn_v1';
+        const btnCopyGist = document.getElementById('btn-copy-gist-id');
+        if (btnCopyGist) {
+          btnCopyGist.addEventListener('click', async () => {
+            const val = extractGistId(document.getElementById('input-gist-id').value || cloudCfg.gistId);
+            if (!val) { showToast('복사할 Gist ID가 없습니다'); return; }
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(val);
+              } else {
+                const ta = document.createElement('textarea');
+                ta.value = val;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+              }
+              showToast('Gist ID를 복사했습니다');
+            } catch (e) {
+              showToast('복사에 실패했습니다. ID를 길게 눌러 복사해 주세요');
+            }
+          });
+        }
+        const gistWarnModal = document.getElementById('gist-warn-modal');
+        const closeGistWarn = () => { if (gistWarnModal) gistWarnModal.classList.add('hidden'); };
+        const bGwClose = document.getElementById('btn-close-gist-warn');
+        const bGwCancel = document.getElementById('btn-gist-warn-cancel');
+        const bGwProceed = document.getElementById('btn-gist-warn-proceed');
+        if (bGwClose) bGwClose.addEventListener('click', closeGistWarn);
+        if (bGwCancel) bGwCancel.addEventListener('click', closeGistWarn);
+        if (gistWarnModal) gistWarnModal.addEventListener('click', e => { if (e.target === gistWarnModal) closeGistWarn(); });
+        if (bGwProceed) {
+          bGwProceed.addEventListener('click', () => {
+            const chk = document.getElementById('chk-hide-gist-warn');
+            if (chk && chk.checked) {
+              try { localStorage.setItem(GIST_WARN_KEY, '1'); } catch (e) {}
+            }
+            closeGistWarn();
+            pushToCloudGist(true);
+          });
+        }
         document.getElementById('btn-cloud-push').addEventListener('click', () => {
-          cloudCfg.token = document.getElementById('input-gist-token').value.trim();
-          cloudCfg.gistId = document.getElementById('input-gist-id').value.trim();
-          saveCloudConfig(cloudCfg);
+          syncCloudInputsToConfig();
+          const hasId = !!extractGistId(cloudCfg.gistId);
+          const hasToken = !!(cloudCfg.token || '').trim();
+          let hideWarn = false;
+          try { hideWarn = localStorage.getItem(GIST_WARN_KEY) === '1'; } catch (e) {}
+          if (hasToken && !hasId && !hideWarn && gistWarnModal) {
+            const chk = document.getElementById('chk-hide-gist-warn');
+            if (chk) chk.checked = false;
+            gistWarnModal.classList.remove('hidden');
+            return;
+          }
           pushToCloudGist(true);
         });
         document.getElementById('btn-cloud-pull').addEventListener('click', () => {
@@ -4259,6 +4314,34 @@
         <div style="display:flex;justify-content:flex-end;margin-top:6px;">
           <button id="btn-cloud-help-ok" type="button" class="btn btn-accent" style="padding:8px 16px;">확인</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- NEW GIST ID WARNING MODAL -->
+  <div id="gist-warn-modal" class="modal-backdrop hidden" style="z-index:1150;">
+    <div class="modal-card sm" style="max-width:420px;">
+      <div class="modal-head">
+        <h3 class="font-serif" style="margin:0;font-size:16px;">새 Gist ID를 생성할까요?</h3>
+        <button id="btn-close-gist-warn" type="button" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
+      </div>
+      <div class="modal-body" style="gap:12px;">
+        <p style="margin:0;font-size:13px;line-height:1.6;color:var(--text-primary);">
+          <strong>혹시 다른 기기(iPad·iPhone·PC)에서 이미 생성한 Gist ID가 있나요?</strong>
+        </p>
+        <p style="margin:0;font-size:12px;line-height:1.55;color:var(--text-secondary);">
+          이미 있다면 <strong>취소</strong>를 눌러 그 Gist ID를 먼저 입력해야 같은 서재로 연동됩니다.<br/>
+          비워둔 채 계속하면 <strong>새 Gist ID</strong>가 따로 생성됩니다.
+        </p>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-secondary);cursor:pointer;padding-top:2px;">
+          <input id="chk-hide-gist-warn" type="checkbox" style="width:16px;height:16px;flex-shrink:0;" />
+          <span>다시 보지 않기</span>
+        </label>
+      </div>
+      <div class="modal-foot" style="justify-content:flex-end;gap:8px;">
+        <button id="btn-gist-warn-cancel" type="button" class="btn">취소</button>
+        <button id="btn-gist-warn-proceed" type="button" class="btn btn-accent">새 Gist ID 만들기</button>
       </div>
     </div>
   </div>
