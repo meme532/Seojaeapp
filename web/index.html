@@ -3307,8 +3307,10 @@
 
       // ---- BIND EVENTS ----
             window.__seojaeSetKeyboard = function(offsetPx, durationSec) {
-        var dur = (typeof durationSec === 'number' && durationSec > 0) ? durationSec : 0.25;
-        var curve = 'cubic-bezier(0.32, 0.72, 0, 1)';
+        var rawDur = (typeof durationSec === 'number' && durationSec > 0) ? durationSec : 0.25;
+        // Compensate ~1 frame Swift->WKWebView IPC delay & match iOS curve 7 spring launch
+        var dur = Math.max(0.18, rawDur - 0.03);
+        var curve = 'cubic-bezier(0.22, 1, 0.36, 1)';
         var sb = document.querySelector('.statusbar');
         if (sb) {
           sb.style.transition = 'transform ' + dur + 's ' + curve;
