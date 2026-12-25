@@ -9,6 +9,7 @@ struct ContentView: View {
             Color(red: 246/255.0, green: 243/255.0, blue: 237/255.0)
                 .ignoresSafeArea()
             SeojaeWebView()
+                .ignoresSafeArea(.keyboard, edges: .bottom)
         }
     }
 }
@@ -29,6 +30,7 @@ struct SeojaeWebView: UIViewRepresentable {
 
         let webView = WKWebView(frame: .zero, configuration: config)
         context.coordinator.webView = webView
+        webView.navigationDelegate = context.coordinator
         webView.scrollView.bounces = false
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.isOpaque = false
@@ -37,7 +39,7 @@ struct SeojaeWebView: UIViewRepresentable {
         webView.scrollView.backgroundColor = bg
 
         context.coordinator.loadInitialWebView()
-        context.coordinator.startForegroundObserver()
+        context.coordinator.startObservers()
         context.coordinator.checkForWebUpdate()
         return webView
     }
@@ -45,16 +47,19 @@ struct SeojaeWebView: UIViewRepresentable {
     func updateUIView(_ uiView: WKWebView, context: Context) {}
 }
 
-final class SeojaeBridge: NSObject, WKScriptMessageHandler {
+final class SeojaeBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
     weak var webView: WKWebView?
-    private let remoteIndexURLString = "https://meme532.github.io/Seojaeapp/index.html"
+    private let remoteURLCandidates = [
+        "https://raw.githubusercontent.com/meme532/Seojaeapp/main/web/index.html",
+        "https://meme532.github.io/Seojaeapp/index.html"
+    ]
     private var isCheckingUpdate = false
-    private var foregroundObserver: NSObjectProtocol?
+    private var isPageLoaded = false
+    private var pendingUpdateBanner = false
+    private var observers: [NSObjectProtocol] = []
 
     deinit {
-        if let observer = foregroundObserver {
-            NotificationCenter.default.removeObserver(observer)
-        }
+        observers.forEach { NotificationCenter.default.removeObserver($0) }
     }
 
     private var documentsDir: URL? {
@@ -84,7 +89,7 @@ final class SeojaeBridge: NSObject, WKScriptMessageHandler {
         if let cached = cachedIndexURL,
            FileManager.default.fileExists(atPath: cached.path),
            let attrs = try? FileManager.default.attributesOfItem(atPath: cached.path),
-           let size = attrs[.size] as? Int, size > 1000 {
+           let size = attrs[.size] as? Int, size > 10000 {
             return cached
         }
         return bundledIndexURL
@@ -92,18 +97,57 @@ final class SeojaeBridge: NSObject, WKScriptMessageHandler {
 
     func loadInitialWebView() {
         guard let webView = webView, let targetURL = activeIndexURL() else { return }
+        isPageLoaded = false
+        pendingUpdateBanner = false
         let readAccessDir = targetURL.deletingLastPathComponent()
         webView.loadFileURL(targetURL, allowingReadAccessTo: readAccessDir)
     }
 
-    func startForegroundObserver() {
-        foregroundObserver = NotificationCenter.default.addObserver(
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        isPageLoaded = true
+        if pendingUpdateBanner {
+            showUpdateBanner()
+        }
+    }
+
+    func startObservers() {
+        let nc = NotificationCenter.default
+
+        observers.append(nc.addObserver(
             forName: UIApplication.willEnterForegroundNotification,
             object: nil,
             queue: .main
         ) { [weak self] _ in
             self?.checkForWebUpdate()
-        }
+        })
+
+        // Send exact keyboard overlap height so only scroll padding adjusts (zero WKWebView frame relayout!)
+        observers.append(nc.addObserver(
+            forName: UIResponder.keyboardWillChangeFrameNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] note in
+            guard let self = self,
+                  let webView = self.webView,
+                  let info = note.userInfo,
+                  let endFrame = info[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
+            let screenHeight = webView.window?.screen.bounds.height ?? UIScreen.main.bounds.height
+            let overlap = max(0, screenHeight - endFrame.origin.y)
+            let safeBottom = webView.safeAreaInsets.bottom
+            let pad = max(0, Int(overlap - safeBottom))
+            let js = "var s = document.querySelector('.manuscript-scroll'); if (s) { s.style.paddingBottom = '" + String(pad + 44) + "px'; }"
+            webView.evaluateJavaScript(js, completionHandler: nil)
+        })
+
+        observers.append(nc.addObserver(
+            forName: UIResponder.keyboardWillHideNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            guard let webView = self?.webView else { return }
+            let js = "var s = document.querySelector('.manuscript-scroll'); if (s) { s.style.paddingBottom = '44px'; }"
+            webView.evaluateJavaScript(js, completionHandler: nil)
+        })
     }
 
     private func sha256Hex(_ data: Data) -> String {
@@ -111,26 +155,32 @@ final class SeojaeBridge: NSObject, WKScriptMessageHandler {
     }
 
     func checkForWebUpdate() {
-        guard !isCheckingUpdate,
-              let cachedURL = cachedIndexURL,
-              let remoteBase = URL(string: remoteIndexURLString) else { return }
-
+        guard !isCheckingUpdate, cachedIndexURL != nil else { return }
         isCheckingUpdate = true
+        tryFetchCandidate(index: 0)
+    }
+
+    private func tryFetchCandidate(index: Int) {
+        guard index < remoteURLCandidates.count,
+              let cachedURL = cachedIndexURL,
+              let remoteBase = URL(string: remoteURLCandidates[index]) else {
+            isCheckingUpdate = false
+            return
+        }
+
         var components = URLComponents(url: remoteBase, resolvingAgainstBaseURL: false)
         components?.queryItems = [URLQueryItem(name: "t", value: String(Int(Date().timeIntervalSince1970)))]
         guard let requestURL = components?.url else {
-            isCheckingUpdate = false
+            tryFetchCandidate(index: index + 1)
             return
         }
 
         var request = URLRequest(url: requestURL)
         request.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
-        request.timeoutInterval = 12
+        request.timeoutInterval = 10
 
         URLSession.shared.dataTask(with: request) { [weak self] data, response, error in
             guard let self = self else { return }
-            defer { self.isCheckingUpdate = false }
-
             guard error == nil,
                   let http = response as? HTTPURLResponse,
                   http.statusCode == 200,
@@ -138,9 +188,11 @@ final class SeojaeBridge: NSObject, WKScriptMessageHandler {
                   data.count > 10000,
                   let text = String(data: data, encoding: .utf8),
                   text.contains("seojae_library_v2") else {
-                // Offline or invalid response: keep using local copy silently.
+                self.tryFetchCandidate(index: index + 1)
                 return
             }
+
+            defer { self.isCheckingUpdate = false }
 
             let newHash = self.sha256Hex(data)
             let currentURL = self.activeIndexURL()
@@ -154,10 +206,14 @@ final class SeojaeBridge: NSObject, WKScriptMessageHandler {
             do {
                 try data.write(to: cachedURL, options: .atomic)
                 DispatchQueue.main.async { [weak self] in
-                    self?.showUpdateBanner()
+                    guard let self = self else { return }
+                    self.pendingUpdateBanner = true
+                    if self.isPageLoaded {
+                        self.showUpdateBanner()
+                    }
                 }
             } catch {
-                // Ignore write error and continue offline with current copy.
+                // Keep running offline with current copy
             }
         }.resume()
     }
@@ -166,10 +222,10 @@ final class SeojaeBridge: NSObject, WKScriptMessageHandler {
         guard let webView = webView else { return }
         let js = """
         (function() {
-          if (document.getElementById('seojae-ota-banner')) return;
+          if (!document.body || document.getElementById('seojae-ota-banner')) return;
           var bar = document.createElement('div');
           bar.id = 'seojae-ota-banner';
-          bar.style.cssText = 'position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;background:#2b211a;color:#f6f2ea;padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.28);display:flex;align-items:center;gap:12px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;max-width:92vw;';
+          bar.style.cssText = 'position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;background:#2b211a;color:#f6f2ea;padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.28);display:flex;align-items:center;gap:12px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;max-width:92vw;';
           var msg = document.createElement('span');
           msg.textContent = '새 버전이 다운로드되었습니다.';
           var btn = document.createElement('button');

@@ -93,7 +93,7 @@ jobs:
           else
             gh release create "${TAG}" Seojae-unsigned.ipa \
               --title "서재 ${TAG}" \
-              --notes "자동 빌드된 서재(Seojae) iOS 앱 (${TAG}, Build ${BUILD_VER})"
+              --notes "서재 ${TAG} (Build ${BUILD_VER}): 키보드 120fps 무리사이즈 스크롤 패딩 전환, OTA 업데이트 배너 표시 버그 수정(didFinish + raw 우선 조회)"
           fi
 
       - name: Update Feather source.json
