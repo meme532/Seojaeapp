@@ -93,7 +93,7 @@ jobs:
           else
             gh release create "${TAG}" Seojae-unsigned.ipa \
               --title "서재 ${TAG}" \
-              --notes "서재 ${TAG} (Build ${BUILD_VER}): 글자 수 바 키보드 동기화 120fps GPU 슬라이드(translate3d) 복구 및 전체 애니메이션·그림자 복구"
+              --notes "서재 ${TAG} (Build ${BUILD_VER}): WKWebView 외부 자동 스크롤 고정(상단 바 사라짐 방지) 및 글자 수 바 키보드 상단 딱 맞춤 정렬"
           fi
 
       - name: Update Feather source.json

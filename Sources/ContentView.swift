@@ -31,7 +31,9 @@ struct SeojaeWebView: UIViewRepresentable {
         let webView = WKWebView(frame: .zero, configuration: config)
         context.coordinator.webView = webView
         webView.navigationDelegate = context.coordinator
+        webView.scrollView.delegate = context.coordinator
         webView.scrollView.bounces = false
+        webView.scrollView.isScrollEnabled = false
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.isOpaque = false
         let bg = UIColor(red: 246/255.0, green: 243/255.0, blue: 237/255.0, alpha: 1.0)
@@ -47,7 +49,13 @@ struct SeojaeWebView: UIViewRepresentable {
     func updateUIView(_ uiView: WKWebView, context: Context) {}
 }
 
-final class SeojaeBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
+final class SeojaeBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate, UIScrollViewDelegate {
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        if scrollView.contentOffset != .zero {
+            scrollView.contentOffset = .zero
+        }
+    }
+
     weak var webView: WKWebView?
     private let remoteURLCandidates = [
         "https://raw.githubusercontent.com/meme532/Seojaeapp/main/web/index.html",
@@ -132,10 +140,10 @@ final class SeojaeBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate
                   let info = note.userInfo,
                   let endFrame = info[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
             let duration = (info[UIResponder.keyboardAnimationDurationUserInfoKey] as? Double) ?? 0.25
-            let screenHeight = webView.window?.screen.bounds.height ?? UIScreen.main.bounds.height
-            let overlap = max(0, screenHeight - endFrame.origin.y)
+            let frameInWeb = webView.convert(endFrame, from: nil)
+            let rawOverlap = max(0, webView.bounds.maxY - frameInWeb.minY)
             let safeBottom = webView.safeAreaInsets.bottom
-            let offset = max(0, Int(overlap - safeBottom))
+            let offset = max(0, Int(rawOverlap - safeBottom))
             let js = "if (window.__seojaeSetKeyboard) { window.__seojaeSetKeyboard(" + String(offset) + ", " + String(format: "%.3f", duration) + "); }"
             webView.evaluateJavaScript(js, completionHandler: nil)
         })
