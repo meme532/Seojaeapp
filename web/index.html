@@ -3926,6 +3926,21 @@
         });
 
         // Cloud Sync (GitHub Private Gist) Events
+                const btnCloudHelp = document.getElementById('btn-cloud-help');
+        const cloudHelpModal = document.getElementById('cloud-help-modal');
+        const closeCloudHelp = () => { if (cloudHelpModal) cloudHelpModal.classList.add('hidden'); };
+        if (btnCloudHelp && cloudHelpModal) {
+          btnCloudHelp.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            cloudHelpModal.classList.remove('hidden');
+          });
+          const b1 = document.getElementById('btn-close-cloud-help');
+          const b2 = document.getElementById('btn-cloud-help-ok');
+          if (b1) b1.addEventListener('click', closeCloudHelp);
+          if (b2) b2.addEventListener('click', closeCloudHelp);
+          cloudHelpModal.addEventListener('click', e => { if (e.target === cloudHelpModal) closeCloudHelp(); });
+        }
         document.getElementById('btn-cloud-save-config').addEventListener('click', () => {
           cloudCfg.token = document.getElementById('input-gist-token').value.trim();
           cloudCfg.gistId = document.getElementById('input-gist-id').value.trim();
