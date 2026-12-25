@@ -121,7 +121,7 @@ final class SeojaeBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate
             self?.checkForWebUpdate()
         })
 
-        // Send exact keyboard overlap height so only scroll padding adjusts (zero WKWebView frame relayout!)
+        // Slide statusbar (글자 수 바) GPU-composited right on top of keyboard at 120fps with native duration & curve!
         observers.append(nc.addObserver(
             forName: UIResponder.keyboardWillChangeFrameNotification,
             object: nil,
@@ -131,11 +131,12 @@ final class SeojaeBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate
                   let webView = self.webView,
                   let info = note.userInfo,
                   let endFrame = info[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
+            let duration = (info[UIResponder.keyboardAnimationDurationUserInfoKey] as? Double) ?? 0.25
             let screenHeight = webView.window?.screen.bounds.height ?? UIScreen.main.bounds.height
             let overlap = max(0, screenHeight - endFrame.origin.y)
             let safeBottom = webView.safeAreaInsets.bottom
-            let pad = max(0, Int(overlap - safeBottom))
-            let js = "var s = document.querySelector('.manuscript-scroll'); if (s) { s.style.paddingBottom = '" + String(pad + 44) + "px'; }"
+            let offset = max(0, Int(overlap - safeBottom))
+            let js = "if (window.__seojaeSetKeyboard) { window.__seojaeSetKeyboard(" + String(offset) + ", " + String(format: "%.3f", duration) + "); }"
             webView.evaluateJavaScript(js, completionHandler: nil)
         })
 
@@ -143,9 +144,10 @@ final class SeojaeBridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate
             forName: UIResponder.keyboardWillHideNotification,
             object: nil,
             queue: .main
-        ) { [weak self] _ in
+        ) { [weak self] note in
             guard let webView = self?.webView else { return }
-            let js = "var s = document.querySelector('.manuscript-scroll'); if (s) { s.style.paddingBottom = '44px'; }"
+            let duration = (note.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? Double) ?? 0.25
+            let js = "if (window.__seojaeSetKeyboard) { window.__seojaeSetKeyboard(0, " + String(format: "%.3f", duration) + "); }"
             webView.evaluateJavaScript(js, completionHandler: nil)
         })
     }
