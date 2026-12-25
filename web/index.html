@@ -1088,6 +1088,50 @@
       .manuscript-sheet { padding: 24px 18px 36px; border-radius: 14px; }
       .modal-card { width: 94vw; max-height: 88vh; }
     }
+
+    /* 120Hz ProMotion smooth scroll & keyboard responsiveness */
+    .editor-main, .manuscript-scroll, .view-scroll, #chapter-list {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+    }
+    .manuscript-scroll {
+      will-change: scroll-position;
+      transform: translateZ(0);
+    }
+    .modal-backdrop, .sidebar {
+      will-change: opacity, transform;
+    }
+    .btn, .tab-btn, .chapter-card {
+      transition: background-color 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn:active, .tab-btn:active { transform: scale(0.97); }
+    .help-step {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .help-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: var(--accent-fg);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
   </style>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon.png" />
@@ -1624,9 +1668,12 @@
 
         <!-- Cross-Device Cloud Sync via Private GitHub Gist -->
         <div class="pop-divider">
-          <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
             <strong style="font-size:12px;">기기 간 클라우드 연동 (iPad ↔ iPhone ↔ PC)</strong>
-            <span id="cloud-sync-badge" class="badge badge-idea">미연결</span>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <button id="btn-cloud-help" type="button" class="btn" style="padding:3px 8px;font-size:11px;border-radius:7px;">자세히 보기</button>
+              <span id="cloud-sync-badge" class="badge badge-idea">미연결</span>
+            </div>
           </div>
           <div class="cloud-box">
             <p style="margin:0;font-size:11px;line-height:1.5;color:var(--text-muted);">본인 GitHub 계정의 <strong>비공개(Secret) Gist</strong>에 전체 서재를 동기화합니다. 패드·폰에 같은 토큰과 Gist ID를 넣어두면 오프라인에서 쓰고 인터넷이 연결될 때 자동 연동됩니다.</p>
@@ -3903,5 +3950,60 @@
       });
     })();
   </script>
+
+  <!-- CLOUD SYNC HELP MODAL -->
+  <div id="cloud-help-modal" class="modal-backdrop hidden" style="z-index:1100;">
+    <div class="modal-card" style="max-width:520px;max-height:86vh;display:flex;flex-direction:column;">
+      <div class="modal-header" style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);flex-shrink:0;">
+        <strong style="font-size:15px;">기기 간 클라우드 연동 자세히 보기</strong>
+        <button id="btn-close-cloud-help" type="button" class="btn btn-icon" style="border:none;background:transparent;font-size:16px;" aria-label="닫기">✕</button>
+      </div>
+      <div style="padding:16px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:10px;">
+        <p style="margin:0 0 2px;font-size:12px;line-height:1.55;color:var(--text-secondary);">
+          GitHub 계정의 <strong>비공개(Secret) Gist</strong>를 개인 저장소로 써서 iPad·iPhone·PC 어디서든 같은 원고와 설정을 주고받을 수 있습니다. (무료, 토큰은 기기 내부에만 따로 저장되며 백업 JSON에는 포함되지 않습니다.)
+        </p>
+
+        <div class="help-step">
+          <span class="help-num">1</span>
+          <div><strong>GitHub 토큰 발급하기</strong><br/>GitHub 로그인 → 오른쪽 위 프로필 → <strong>Settings</strong> → 왼쪽 맨 아래 <strong>Developer settings</strong> → <strong>Personal access tokens</strong> → <strong>Tokens (classic)</strong> → <strong>Generate new token (classic)</strong></div>
+        </div>
+
+        <div class="help-step">
+          <span class="help-num">2</span>
+          <div><strong>권한은 <code>gist</code> 하나만 체크</strong><br/>Note에 <code>seojae</code> 같은 이름을 적고, Expiration(만료 기간)은 원하는 대로 고른 뒤, 체크박스 목록에서 <strong><code>gist</code>만 선택</strong>하고 맨 아래 Generate token을 누르세요.</div>
+        </div>
+
+        <div class="help-step">
+          <span class="help-num">3</span>
+          <div><strong>토큰 복사 → 첫 기기에 입력</strong><br/>발급된 <code>ghp_...</code> 문자열은 한 번만 보입니다. 바로 복사해 이 앱의 <strong>GitHub 토큰</strong> 칸에 붙여넣으세요.</div>
+        </div>
+
+        <div class="help-step">
+          <span class="help-num">4</span>
+          <div><strong>첫 업로드로 Gist ID 자동 생성</strong><br/><strong>Gist ID</strong> 칸은 비워둔 채 <strong>클라우드에 올리기</strong>를 누르면 비공개 Gist가 자동 생성되고 ID가 자동으로 채워집니다.</div>
+        </div>
+
+        <div class="help-step">
+          <span class="help-num">5</span>
+          <div><strong>다른 기기(iPhone/iPad/PC) 연결</strong><br/>다른 기기에서도 같은 <strong>토큰</strong>과 생성된 <strong>Gist ID</strong>를 넣고 <strong>설정 저장</strong> → <strong>클라우드에서 받기</strong>를 누르면 전체 서재가 그대로 불러와집니다.</div>
+        </div>
+
+        <div class="help-step">
+          <span class="help-num">6</span>
+          <div><strong>자동 동기화 켜기</strong><br/><strong>저장할 때마다 클라우드 자동 동기화</strong>를 켜 두면 온라인일 때 수정한 내용이 자동 업로드되고, 오프라인에서 쓴 글은 인터넷이 다시 연결될 때 자동으로 올라갑니다.</div>
+        </div>
+
+        <div style="margin-top:4px;padding:10px 12px;border-radius:10px;border:1px dashed var(--border);font-size:11.5px;line-height:1.55;color:var(--text-muted);">
+          <strong>iCloud(아이클라우드)는 왜 수동 백업만 되나요?</strong><br/>
+          Feather로 서명하는 앱은 Apple 개발자 포털의 iCloud 전용 권한(Entitlement)이 없어 자동 CloudKit 연동 시 서명·설치 오류가 납니다. 대신 JSON 백업 파일을 <strong>파일 앱 → iCloud Drive</strong>에 저장·복원하는 방식은 바로 사용할 수 있습니다.
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+          <button id="btn-cloud-help-ok" type="button" class="btn btn-accent" style="padding:8px 16px;">확인</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
