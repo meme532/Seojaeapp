@@ -146,8 +146,30 @@ jobs:
                   "versions": []
               }]
 
+          # Ensure root-level Feather/AltStore fields always exist
+          data["iconURL"] = f"{pages_base}/icon.png"
+          data["website"] = f"https://github.com/{repo}"
+          data["sourceURL"] = f"{pages_base}/source.json"
+          data["tintColor"] = "6B4F3A"
+          data.setdefault("featuredApps", ["com.seojae.novelwriter"])
+          data.setdefault("news", [])
+          data.setdefault("userInfo", {})
+
           app = data["apps"][0]
           app["iconURL"] = f"{pages_base}/icon.png"
+          app["tintColor"] = "6B4F3A"
+          app.setdefault("category", "productivity")
+          app.setdefault("screenshotURLs", [])
+          app.setdefault("appPermissions", {"entitlements": [], "privacy": {}})
+
+          # Top-level v1 compatibility fields (prevents Feather 'data missing' parse error)
+          app["version"] = ver
+          app["versionDate"] = date_str
+          app["versionDescription"] = f"서재 {tag} 자동 빌드 (빌드 #{build_ver})"
+          app["downloadURL"] = dl_url
+          app["size"] = size
+
+          # AltStore v2 versions array
           existing = [v for v in app.get("versions", []) if v.get("version") != ver]
           app["versions"] = [new_entry] + existing[:9]
 
