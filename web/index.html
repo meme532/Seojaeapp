@@ -1085,7 +1085,7 @@
       .char-grid, .plot-board, .novel-grid, .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
       .chapter-title-input { font-size: 22px; }
       .manuscript-scroll { padding: 14px 10px 30px; }
-      .manuscript-sheet { padding: 24px 18px 36px; border-radius: 14px; }
+      .manuscript-sheet { padding: 24px 18px 36px; border-radius: 14px; min-height: 460px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
       .modal-card { width: 94vw; max-height: 88vh; }
     }
 
@@ -1094,12 +1094,14 @@
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
     }
-    .manuscript-scroll {
-      will-change: scroll-position;
-      transform: translateZ(0);
+    .topbar, .editor-toolbar, .statusbar {
+      contain: layout style;
     }
-    .modal-backdrop, .sidebar {
-      will-change: opacity, transform;
+    .manuscript-sheet {
+      contain: style;
+    }
+    .sidebar {
+      contain: layout style;
     }
     .btn, .tab-btn, .chapter-card {
       transition: background-color 0.14s cubic-bezier(0.22, 1, 0.36, 1),
