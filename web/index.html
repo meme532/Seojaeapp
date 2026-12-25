@@ -814,6 +814,55 @@
       flex-shrink: 0;
     }
 
+    /* Bulk Select Mode */
+    .bulk-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+    .bulk-bar.compact {
+      margin: 6px 10px 2px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      font-size: 11px;
+      gap: 4px;
+    }
+    .bulk-check {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .is-selected-card {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 1.5px var(--accent) !important;
+      background-color: var(--accent-soft) !important;
+    }
+    .cloud-box {
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cloud-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+    }
+
     /* Dedicated Print / PDF Area */
     #print-area {
       display: none;
@@ -966,6 +1015,9 @@
       .stats-left { gap: 10px; }
     }
   </style>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <meta name="theme-color" content="#2b211a" />
 </head>
 <body data-theme="paper">
   <div class="app-shell">
@@ -1029,9 +1081,19 @@
           </div>
           <div class="sidebar-head">
             <span>회차 / 챕터 목록</span>
-            <button id="btn-add-chapter" class="btn btn-soft" style="padding:4px 8px;font-size:11px;">
-              <span class="ico ico-xs" data-icon="plus"></span> 추가
-            </button>
+            <div style="display:flex;align-items:center;gap:4px;">
+              <button id="btn-ch-select-mode" class="btn" style="padding:4px 7px;font-size:11px;">선택</button>
+              <button id="btn-add-chapter" class="btn btn-soft" style="padding:4px 8px;font-size:11px;">
+                <span class="ico ico-xs" data-icon="plus"></span> 추가
+              </button>
+            </div>
+          </div>
+          <div id="ch-bulk-bar" class="bulk-bar compact hidden">
+            <span id="ch-bulk-count" style="font-weight:600;color:var(--accent);">0개 선택</span>
+            <div style="display:flex;gap:4px;">
+              <button id="btn-ch-select-all" type="button" class="btn" style="padding:3px 6px;font-size:10px;">전체</button>
+              <button id="btn-ch-delete-bulk" type="button" class="btn btn-danger-solid" style="padding:3px 7px;font-size:10px;">삭제</button>
+            </div>
           </div>
           <div id="chapter-list" class="chapter-list"></div>
           <div class="sidebar-foot">
@@ -1144,9 +1206,12 @@
               <h1 class="font-serif">캐릭터 설정집</h1>
               <p>현재 선택한 작품의 등장인물 성격, 배경, 말투와 관계를 관리하세요.</p>
             </div>
-            <button id="btn-new-character" class="btn btn-accent" style="padding:9px 14px;font-size:13px;">
-              <span class="ico" data-icon="user-plus"></span> 새 캐릭터 추가
-            </button>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button id="btn-char-select-mode" class="btn" style="padding:8px 12px;font-size:12px;">선택 삭제</button>
+              <button id="btn-new-character" class="btn btn-accent" style="padding:9px 14px;font-size:13px;">
+                <span class="ico" data-icon="user-plus"></span> 새 캐릭터 추가
+              </button>
+            </div>
           </div>
           <div class="filter-bar">
             <div id="char-role-filters" class="filter-pills">
@@ -1159,6 +1224,14 @@
             <div class="search-box">
               <span class="ico ico-sm" data-icon="search"></span>
               <input id="char-search-input" type="text" placeholder="이름, 키워드 검색..." class="search-input" />
+            </div>
+          </div>
+          <div id="char-bulk-bar" class="bulk-bar hidden">
+            <span id="char-bulk-count" style="font-weight:600;color:var(--accent);">0개 선택됨</span>
+            <div style="display:flex;gap:6px;">
+              <button id="btn-char-select-all" type="button" class="btn">전체 선택</button>
+              <button id="btn-char-unselect-all" type="button" class="btn">해제</button>
+              <button id="btn-char-delete-bulk" type="button" class="btn btn-danger-solid">선택 삭제</button>
             </div>
           </div>
           <div id="character-grid" class="char-grid"></div>
@@ -1174,6 +1247,7 @@
               <p>사건을 1 → 2 → 3 → 4 순서대로 나열하고, 각 사건마다 기·승·전·결을 지정하세요.</p>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button id="btn-plot-select-mode" class="btn" style="padding:8px 11px;font-size:12px;">선택 삭제</button>
               <button id="btn-plot-pdf" class="btn btn-elevated" style="padding:8px 11px;font-size:12px;">
                 <span class="ico ico-sm" data-icon="printer"></span> 플롯 PDF
               </button>
@@ -1196,6 +1270,14 @@
             <button data-plot-filter="seung" class="btn plot-filter-btn">승 (전개)</button>
             <button data-plot-filter="jeon" class="btn plot-filter-btn">전 (위기)</button>
             <button data-plot-filter="gyeol" class="btn plot-filter-btn">결 (결말)</button>
+          </div>
+          <div id="plot-bulk-bar" class="bulk-bar hidden">
+            <span id="plot-bulk-count" style="font-weight:600;color:var(--accent);">0개 선택됨</span>
+            <div style="display:flex;gap:6px;">
+              <button id="btn-plot-select-all" type="button" class="btn">전체 선택</button>
+              <button id="btn-plot-unselect-all" type="button" class="btn">해제</button>
+              <button id="btn-plot-delete-bulk" type="button" class="btn btn-danger-solid">선택 삭제</button>
+            </div>
           </div>
           <div id="plot-list-container" class="seq-list"></div>
           <div id="plot-board-container" class="plot-board hidden"></div>
@@ -1263,6 +1345,7 @@
           <span id="library-count-badge" class="badge badge-accent">1편</span>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
+          <button id="btn-lib-select-mode" type="button" class="btn">선택 삭제</button>
           <button id="btn-toggle-new-novel" type="button" class="btn btn-accent">
             <span class="ico ico-sm" data-icon="plus"></span> 새 소설 만들기
           </button>
@@ -1294,6 +1377,14 @@
           </div>
         </div>
 
+        <div id="lib-bulk-bar" class="bulk-bar hidden">
+          <span id="lib-bulk-count" style="font-weight:600;color:var(--accent);">0개 선택됨</span>
+          <div style="display:flex;gap:6px;">
+            <button id="btn-lib-select-all" type="button" class="btn">전체 선택</button>
+            <button id="btn-lib-unselect-all" type="button" class="btn">해제</button>
+            <button id="btn-lib-delete-bulk" type="button" class="btn btn-danger-solid">선택 삭제</button>
+          </div>
+        </div>
         <div id="novel-grid" class="novel-grid"></div>
       </div>
       <div class="modal-foot">
@@ -1453,6 +1544,37 @@
             <button id="btn-link-existing-file" type="button" class="btn btn-elevated" style="padding:8px;">
               <span class="ico ico-sm" data-icon="folder-open"></span> 기존 파일 열기
             </button>
+          </div>
+        </div>
+
+        <!-- Cross-Device Cloud Sync via Private GitHub Gist -->
+        <div class="pop-divider">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <strong style="font-size:12px;">기기 간 클라우드 연동 (iPad ↔ iPhone ↔ PC)</strong>
+            <span id="cloud-sync-badge" class="badge badge-idea">미연결</span>
+          </div>
+          <div class="cloud-box">
+            <p style="margin:0;font-size:11px;line-height:1.5;color:var(--text-muted);">본인 GitHub 계정의 <strong>비공개(Secret) Gist</strong>에 전체 서재를 동기화합니다. 패드·폰에 같은 토큰과 Gist ID를 넣어두면 오프라인에서 쓰고 인터넷이 연결될 때 자동 연동됩니다.</p>
+            <div class="field">
+              <label>GitHub 토큰 (gist 권한 필요)</label>
+              <input id="input-gist-token" type="password" placeholder="ghp_... 또는 github_pat_..." style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-surface);font-size:12px;outline:none;" />
+            </div>
+            <div class="field">
+              <label>Gist ID (비워두면 첫 업로드 시 자동 생성)</label>
+              <input id="input-gist-id" type="text" placeholder="예: a1b2c3d4e5f6..." />
+            </div>
+            <label class="toggle-row" style="font-size:11px;">
+              <span>저장할 때마다 클라우드 자동 동기화</span>
+              <input id="toggle-cloud-auto" type="checkbox" />
+            </label>
+            <div class="form-grid-2" style="gap:8px;">
+              <button id="btn-cloud-push" type="button" class="btn btn-accent" style="padding:7px;">클라우드에 올리기</button>
+              <button id="btn-cloud-pull" type="button" class="btn" style="padding:7px;">클라우드에서 받기</button>
+            </div>
+            <div class="cloud-status-row">
+              <span id="cloud-last-sync" style="color:var(--text-muted);">마지막 동기화: 없음</span>
+              <button id="btn-cloud-save-config" type="button" style="font-size:11px;color:var(--accent);font-weight:600;">설정 저장</button>
+            </div>
           </div>
         </div>
 
@@ -1817,6 +1939,150 @@
       let confirmCallback = null;
       let draggedPlotId = null;
 
+      // Bulk selection state
+      const bulk = {
+        chapters: { active: false, ids: new Set() },
+        characters: { active: false, ids: new Set() },
+        plots: { active: false, ids: new Set() },
+        novels: { active: false, ids: new Set() }
+      };
+
+      // Cloud Sync Config (stored separately so tokens NEVER leak into backup JSONs)
+      const CLOUD_KEY = 'seojae_cloud_sync_v1';
+      let cloudSyncTimer = null;
+      let isCloudSyncing = false;
+      function loadCloudConfig() {
+        try {
+          const raw = localStorage.getItem(CLOUD_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return { token: '', gistId: '', autoSync: false, lastSync: '' };
+      }
+      function saveCloudConfig(cfg) {
+        try { localStorage.setItem(CLOUD_KEY, JSON.stringify(cfg)); } catch (e) {}
+      }
+      let cloudCfg = loadCloudConfig();
+
+      function updateCloudUI() {
+        const badge = document.getElementById('cloud-sync-badge');
+        const lastEl = document.getElementById('cloud-last-sync');
+        const tokEl = document.getElementById('input-gist-token');
+        const idEl = document.getElementById('input-gist-id');
+        const autoEl = document.getElementById('toggle-cloud-auto');
+        if (tokEl && !tokEl.matches(':focus')) tokEl.value = cloudCfg.token || '';
+        if (idEl && !idEl.matches(':focus')) idEl.value = cloudCfg.gistId || '';
+        if (autoEl) autoEl.checked = !!cloudCfg.autoSync;
+        if (badge) {
+          if (cloudCfg.token && cloudCfg.gistId) {
+            badge.textContent = cloudCfg.autoSync ? '자동 연동 ON' : '연결됨';
+            badge.className = 'badge badge-done';
+          } else if (cloudCfg.token) {
+            badge.textContent = '토큰 입력됨';
+            badge.className = 'badge badge-draft';
+          } else {
+            badge.textContent = '미연결';
+            badge.className = 'badge badge-idea';
+          }
+        }
+        if (lastEl) lastEl.textContent = '마지막 동기화: ' + (cloudCfg.lastSync || '없음');
+      }
+
+      async function pushToCloudGist(showFeedback) {
+        if (!cloudCfg.token) {
+          if (showFeedback) showToast('GitHub 토큰을 먼저 입력하고 설정 저장을 눌러 주세요');
+          return;
+        }
+        if (!navigator.onLine) {
+          if (showFeedback) showToast('오프라인 상태입니다. 인터넷 연결 시 동기화됩니다');
+          return;
+        }
+        if (isCloudSyncing) return;
+        isCloudSyncing = true;
+        try {
+          lib.updatedAt = Date.now();
+          const bodyObj = {
+            description: '서재 (Seojae) 소설 라이브러리 백업',
+            public: false,
+            files: {
+              'seojae_library.json': { content: JSON.stringify(lib, null, 2) }
+            }
+          };
+          const url = cloudCfg.gistId
+            ? `https://api.github.com/gists/${encodeURIComponent(cloudCfg.gistId)}`
+            : 'https://api.github.com/gists';
+          const method = cloudCfg.gistId ? 'PATCH' : 'POST';
+          const res = await fetch(url, {
+            method,
+            headers: {
+              'Authorization': `Bearer ${cloudCfg.token.trim()}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(bodyObj)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (data && data.id) cloudCfg.gistId = data.id;
+          const now = new Date();
+          cloudCfg.lastSync = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          saveCloudConfig(cloudCfg);
+          updateCloudUI();
+          if (showFeedback) showToast('클라우드(Gist)에 저장했습니다');
+        } catch (err) {
+          if (showFeedback) showToast('클라우드 저장 실패: 토큰 권한(gist) 또는 Gist ID를 확인해 주세요');
+        } finally {
+          isCloudSyncing = false;
+        }
+      }
+
+      async function pullFromCloudGist(showFeedback, onlyIfNewer) {
+        if (!cloudCfg.token || !cloudCfg.gistId) {
+          if (showFeedback) showToast('토큰과 Gist ID를 입력해 주세요');
+          return;
+        }
+        if (!navigator.onLine) {
+          if (showFeedback) showToast('오프라인 상태입니다. 기기 저장본으로 작업할 수 있습니다');
+          return;
+        }
+        if (isCloudSyncing) return;
+        isCloudSyncing = true;
+        try {
+          const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cloudCfg.gistId)}`, {
+            headers: {
+              'Authorization': `Bearer ${cloudCfg.token.trim()}`,
+              'Accept': 'application/vnd.github+json'
+            }
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const fileObj = data && data.files && data.files['seojae_library.json'];
+          if (!fileObj || !fileObj.content) throw new Error('missing file');
+          const remote = normalizeImportedData(JSON.parse(fileObj.content));
+          if (!remote) throw new Error('invalid json');
+          if (onlyIfNewer && (remote.updatedAt || 0) <= (lib.updatedAt || 0)) {
+            return;
+          }
+          lib = remote;
+          try { localStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(lib)); } catch (e) {}
+          const now = new Date();
+          cloudCfg.lastSync = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          saveCloudConfig(cloudCfg);
+          updateCloudUI();
+          initRender();
+          if (showFeedback) showToast('클라우드에서 최신 작품을 가져왔습니다');
+        } catch (err) {
+          if (showFeedback) showToast('클라우드 불러오기 실패: 네트워크 또는 Gist 설정을 확인해 주세요');
+        } finally {
+          isCloudSyncing = false;
+        }
+      }
+
+      function scheduleCloudSync() {
+        if (!cloudCfg.autoSync || !cloudCfg.token || !cloudCfg.gistId) return;
+        clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = setTimeout(() => pushToCloudGist(false), 3500);
+      }
+
       // PC File System Access API
       let fileHandle = null;
       let fileSaveTimer = null;
@@ -2036,6 +2302,7 @@
           });
           fileHandle = handle;
           updateFileSyncUI();
+        updateCloudUI();
           await writeStateToLinkedFile(true);
         } catch (err) {
           if (err && err.name === 'AbortError') return;
@@ -2073,10 +2340,12 @@
         if (statusEl) statusEl.textContent = '저장 중…';
         clearTimeout(saveTimer);
         const doSave = () => {
+          lib.updatedAt = Date.now();
           try { localStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(lib)); } catch (e) {}
           if (statusEl) statusEl.textContent = (nativeFs || fileHandle) ? '파일 동기화 대기…' : '자동 저장됨';
           scheduleNativeSave(immediate);
           scheduleLinkedFileSave(immediate);
+          scheduleCloudSync();
         };
         if (immediate) doSave();
         else saveTimer = setTimeout(doSave, 250);
@@ -2230,13 +2499,19 @@
         const nv = getActiveNovel();
         const listEl = document.getElementById('chapter-list');
         if (!nv) { listEl.innerHTML = ''; return; }
+        const chBulk = bulk.chapters;
+        document.getElementById('ch-bulk-bar').classList.toggle('hidden', !chBulk.active);
+        document.getElementById('btn-ch-select-mode').textContent = chBulk.active ? '완료' : '선택';
+        document.getElementById('ch-bulk-count').textContent = `${chBulk.ids.size}개 선택`;
         listEl.innerHTML = nv.chapters.map((ch, idx) => {
           const active = ch.id === nv.activeChapterId;
+          const checked = chBulk.ids.has(ch.id);
           const cnt = countChars(ch.content).all;
           const st = STATUS_META[ch.status] || STATUS_META.draft;
           return `
-            <div data-chapter-id="${ch.id}" class="chapter-item ${active ? 'active' : ''}">
+            <div data-chapter-id="${ch.id}" class="chapter-item ${active && !chBulk.active ? 'active' : ''} ${checked ? 'is-selected-card' : ''}">
               <div class="chapter-item-top">
+                ${chBulk.active ? `<input type="checkbox" class="bulk-check" data-bulk-ch="${ch.id}" ${checked ? 'checked' : ''} style="margin-top:2px;" />` : ''}
                 <div class="chapter-item-info">
                   <div class="chapter-item-meta">
                     <span class="chapter-num">${idx + 1}화</span>
@@ -2304,14 +2579,20 @@
       function renderLibraryGrid() {
         document.getElementById('library-count-badge').textContent = `${lib.novels.length}편`;
         const grid = document.getElementById('novel-grid');
+        const nvBulk = bulk.novels;
+        document.getElementById('lib-bulk-bar').classList.toggle('hidden', !nvBulk.active);
+        document.getElementById('btn-lib-select-mode').textContent = nvBulk.active ? '완료' : '선택 삭제';
+        document.getElementById('lib-bulk-count').textContent = `${nvBulk.ids.size}개 선택됨`;
         grid.innerHTML = lib.novels.map(nv => {
           const active = nv.id === lib.activeNovelId;
+          const checked = nvBulk.ids.has(nv.id);
           const totalChars = countNovelChars(nv);
           return `
-            <article data-open-novel="${nv.id}" class="novel-card ${active ? 'active' : ''}">
+            <article data-open-novel="${nv.id}" class="novel-card ${active && !nvBulk.active ? 'active' : ''} ${checked ? 'is-selected-card' : ''}">
               <div class="novel-spine" style="background-color:${nv.color || PALETTE[0]};"></div>
               <div class="novel-card-body">
                 <div class="novel-card-top">
+                  ${nvBulk.active ? `<input type="checkbox" class="bulk-check" data-bulk-novel="${nv.id}" ${checked ? 'checked' : ''} style="margin-top:2px;" />` : ''}
                   <div style="min-width:0;flex:1;">
                     <h4 class="font-serif">${escapeHtml(nv.title || '제목 없는 작품')}</h4>
                     <div style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap;">
@@ -2379,12 +2660,18 @@
           return;
         }
 
+        const cBulk = bulk.characters;
+        document.getElementById('char-bulk-bar').classList.toggle('hidden', !cBulk.active);
+        document.getElementById('btn-char-select-mode').textContent = cBulk.active ? '선택 완료' : '선택 삭제';
+        document.getElementById('char-bulk-count').textContent = `${cBulk.ids.size}개 선택됨`;
         grid.innerHTML = filtered.map(c => {
+          const checked = cBulk.ids.has(c.id);
           const initial = (c.name || '?').trim().slice(0, 1);
           const traitsHtml = (c.traits || []).slice(0, 4).map(t => `<span class="trait-pill">${escapeHtml(t)}</span>`).join('');
           return `
-            <article data-edit-char="${c.id}" class="char-card">
+            <article data-edit-char="${c.id}" class="char-card ${checked ? 'is-selected-card' : ''}">
               <div class="char-card-top">
+                ${cBulk.active ? `<input type="checkbox" class="bulk-check" data-bulk-char="${c.id}" ${checked ? 'checked' : ''} style="margin-top:4px;" />` : ''}
                 <div class="char-avatar font-serif" style="background-color:${c.color || PALETTE[0]};">${escapeHtml(initial)}</div>
                 <div style="min-width:0;flex:1;">
                   <div class="char-name-row">
@@ -2472,6 +2759,10 @@
         document.getElementById('btn-plot-view-board').classList.toggle('active', isBoard);
         document.getElementById('btn-plot-view-list').classList.toggle('active', !isBoard);
         document.getElementById('plot-act-filters').classList.toggle('hidden', isBoard);
+        const pBulk = bulk.plots;
+        document.getElementById('plot-bulk-bar').classList.toggle('hidden', !pBulk.active);
+        document.getElementById('btn-plot-select-mode').textContent = pBulk.active ? '선택 완료' : '선택 삭제';
+        document.getElementById('plot-bulk-count').textContent = `${pBulk.ids.size}개 선택됨`;
         document.querySelectorAll('.plot-filter-btn').forEach(btn => {
           btn.classList.toggle('btn-soft', btn.dataset.plotFilter === actFilter);
         });
@@ -2551,7 +2842,8 @@
             return `
               <div class="seq-item">
                 ${arrowHtml}
-                <div data-edit-plot="${p.id}" class="seq-card">
+                <div data-edit-plot="${p.id}" class="seq-card ${pBulk.ids.has(p.id) ? 'is-selected-card' : ''}">
+                  ${pBulk.active ? `<input type="checkbox" class="bulk-check" data-bulk-plot="${p.id}" ${pBulk.ids.has(p.id) ? 'checked' : ''} style="margin-top:7px;" />` : ''}
                   <div class="seq-num">${realIdx + 1}</div>
                   <div class="seq-body">
                     <div class="seq-top">
@@ -2591,9 +2883,12 @@
         const chIdx = nv.chapters.findIndex(c => c.id === p.chapterId);
         const chars = (p.characterIds || []).map(cid => nv.characters.find(c => c.id === cid)).filter(Boolean);
         return `
-          <div data-edit-plot="${p.id}" data-plot-id="${p.id}" ${draggable ? 'draggable="true"' : ''} class="plot-card">
+          <div data-edit-plot="${p.id}" data-plot-id="${p.id}" ${draggable && !bulk.plots.active ? 'draggable="true"' : ''} class="plot-card ${bulk.plots.ids.has(p.id) ? 'is-selected-card' : ''}">
             <div class="plot-card-top">
-              <h4>${escapeHtml(p.title)}</h4>
+              <div style="display:flex;align-items:flex-start;gap:6px;min-width:0;">
+                ${bulk.plots.active ? `<input type="checkbox" class="bulk-check" data-bulk-plot="${p.id}" ${bulk.plots.ids.has(p.id) ? 'checked' : ''} style="margin-top:1px;" />` : ''}
+                <h4>${escapeHtml(p.title)}</h4>
+              </div>
               <span class="badge ${st.cls}">${st.label}</span>
             </div>
             ${p.summary ? `<p>${escapeHtml(p.summary)}</p>` : ''}
@@ -2963,7 +3258,16 @@
             return;
           }
           const card = e.target.closest('[data-open-novel]');
-          if (card) switchNovel(card.dataset.openNovel);
+          if (card) {
+            const nid = card.dataset.openNovel;
+            if (bulk.novels.active) {
+              if (bulk.novels.ids.has(nid)) bulk.novels.ids.delete(nid);
+              else bulk.novels.ids.add(nid);
+              renderLibraryGrid();
+              return;
+            }
+            switchNovel(nid);
+          }
         });
 
         // Typography Popover
@@ -3034,7 +3338,14 @@
           }
           const item = e.target.closest('.chapter-item');
           if (item) {
-            nv.activeChapterId = item.dataset.chapterId;
+            const cid = item.dataset.chapterId;
+            if (bulk.chapters.active) {
+              if (bulk.chapters.ids.has(cid)) bulk.chapters.ids.delete(cid);
+              else bulk.chapters.ids.add(cid);
+              renderChapterList();
+              return;
+            }
+            nv.activeChapterId = cid;
             persistState(); renderChapterList(); loadActiveChapterIntoEditor();
             if (window.innerWidth <= 820) document.getElementById('chapter-sidebar').classList.add('mobile-hidden');
           }
@@ -3189,7 +3500,18 @@
             showToast('캐릭터가 삭제되었습니다');
           });
         });
-        document.getElementById('character-grid').addEventListener('click', e => { const card = e.target.closest('[data-edit-char]'); if (card) openCharModal(card.dataset.editChar); });
+        document.getElementById('character-grid').addEventListener('click', e => {
+          const card = e.target.closest('[data-edit-char]');
+          if (!card) return;
+          const cid = card.dataset.editChar;
+          if (bulk.characters.active) {
+            if (bulk.characters.ids.has(cid)) bulk.characters.ids.delete(cid);
+            else bulk.characters.ids.add(cid);
+            renderCharacters();
+            return;
+          }
+          openCharModal(cid);
+        });
         document.getElementById('char-role-filters').addEventListener('click', e => { const btn = e.target.closest('.char-filter-btn'); if (btn) { lib.charFilterRole = btn.dataset.role; renderCharacters(); } });
         document.getElementById('char-search-input').addEventListener('input', e => { lib.charSearch = e.target.value; renderCharacters(); });
 
@@ -3239,7 +3561,16 @@
           const addBtn = e.target.closest('[data-quick-add-act]');
           if (addBtn) { e.stopPropagation(); openPlotModal(null, addBtn.dataset.quickAddAct); return; }
           const card = e.target.closest('[data-edit-plot]');
-          if (card) openPlotModal(card.dataset.editPlot);
+          if (card) {
+            const pid = card.dataset.editPlot;
+            if (bulk.plots.active) {
+              if (bulk.plots.ids.has(pid)) bulk.plots.ids.delete(pid);
+              else bulk.plots.ids.add(pid);
+              renderPlot();
+              return;
+            }
+            openPlotModal(pid);
+          }
         };
         document.getElementById('plot-board-container').addEventListener('click', handlePlotClick);
         document.getElementById('plot-list-container').addEventListener('click', handlePlotClick);
@@ -3274,6 +3605,141 @@
         document.getElementById('btn-pdf-uncheck-all').addEventListener('click', () => document.querySelectorAll('.pdf-ch-check').forEach(cb => cb.checked = false));
         document.getElementById('btn-run-pdf-export').addEventListener('click', runPdfExport);
 
+        // Bulk Select & Delete Events — Chapters
+        document.getElementById('btn-ch-select-mode').addEventListener('click', () => {
+          bulk.chapters.active = !bulk.chapters.active;
+          bulk.chapters.ids.clear();
+          renderChapterList();
+        });
+        document.getElementById('btn-ch-select-all').addEventListener('click', () => {
+          const nv = getActiveNovel();
+          if (bulk.chapters.ids.size === nv.chapters.length) bulk.chapters.ids.clear();
+          else nv.chapters.forEach(c => bulk.chapters.ids.add(c.id));
+          renderChapterList();
+        });
+        document.getElementById('btn-ch-delete-bulk').addEventListener('click', () => {
+          const nv = getActiveNovel();
+          if (bulk.chapters.ids.size === 0) { showToast('삭제할 회차를 선택해 주세요'); return; }
+          if (bulk.chapters.ids.size >= nv.chapters.length) { showToast('최소 1개의 회차는 남아 있어야 합니다'); return; }
+          const count = bulk.chapters.ids.size;
+          openConfirm('회차 일괄 삭제', `선택한 ${count}개의 회차를 한 번에 삭제할까요?`, () => {
+            nv.chapters = nv.chapters.filter(c => !bulk.chapters.ids.has(c.id));
+            if (!nv.chapters.some(c => c.id === nv.activeChapterId)) nv.activeChapterId = nv.chapters[0].id;
+            bulk.chapters.active = false; bulk.chapters.ids.clear();
+            touchNovel(); persistState(true); renderChapterList(); loadActiveChapterIntoEditor();
+            showToast(`${count}개 회차를 삭제했습니다`);
+          });
+        });
+
+        // Bulk Select & Delete Events — Characters
+        document.getElementById('btn-char-select-mode').addEventListener('click', () => {
+          bulk.characters.active = !bulk.characters.active;
+          bulk.characters.ids.clear();
+          renderCharacters();
+        });
+        document.getElementById('btn-char-select-all').addEventListener('click', () => {
+          const nv = getActiveNovel();
+          nv.characters.forEach(c => bulk.characters.ids.add(c.id));
+          renderCharacters();
+        });
+        document.getElementById('btn-char-unselect-all').addEventListener('click', () => {
+          bulk.characters.ids.clear();
+          renderCharacters();
+        });
+        document.getElementById('btn-char-delete-bulk').addEventListener('click', () => {
+          const nv = getActiveNovel();
+          if (bulk.characters.ids.size === 0) { showToast('삭제할 캐릭터를 선택해 주세요'); return; }
+          const count = bulk.characters.ids.size;
+          openConfirm('캐릭터 일괄 삭제', `선택한 ${count}명의 캐릭터를 한 번에 삭제할까요?`, () => {
+            nv.characters = nv.characters.filter(c => !bulk.characters.ids.has(c.id));
+            nv.plots.forEach(p => { p.characterIds = (p.characterIds || []).filter(cid => !bulk.characters.ids.has(cid)); });
+            bulk.characters.active = false; bulk.characters.ids.clear();
+            touchNovel(); persistState(true); renderCharacters();
+            showToast(`${count}명의 캐릭터를 삭제했습니다`);
+          });
+        });
+
+        // Bulk Select & Delete Events — Plots
+        document.getElementById('btn-plot-select-mode').addEventListener('click', () => {
+          bulk.plots.active = !bulk.plots.active;
+          bulk.plots.ids.clear();
+          renderPlot();
+        });
+        document.getElementById('btn-plot-select-all').addEventListener('click', () => {
+          const nv = getActiveNovel();
+          nv.plots.forEach(p => bulk.plots.ids.add(p.id));
+          renderPlot();
+        });
+        document.getElementById('btn-plot-unselect-all').addEventListener('click', () => {
+          bulk.plots.ids.clear();
+          renderPlot();
+        });
+        document.getElementById('btn-plot-delete-bulk').addEventListener('click', () => {
+          const nv = getActiveNovel();
+          if (bulk.plots.ids.size === 0) { showToast('삭제할 사건을 선택해 주세요'); return; }
+          const count = bulk.plots.ids.size;
+          openConfirm('플롯 일괄 삭제', `선택한 ${count}개의 사건을 한 번에 삭제할까요?`, () => {
+            nv.plots = nv.plots.filter(p => !bulk.plots.ids.has(p.id));
+            bulk.plots.active = false; bulk.plots.ids.clear();
+            touchNovel(); persistState(true); renderPlot();
+            showToast(`${count}개의 사건을 삭제했습니다`);
+          });
+        });
+
+        // Bulk Select & Delete Events — Novels (내 서재)
+        document.getElementById('btn-lib-select-mode').addEventListener('click', () => {
+          bulk.novels.active = !bulk.novels.active;
+          bulk.novels.ids.clear();
+          renderLibraryGrid();
+        });
+        document.getElementById('btn-lib-select-all').addEventListener('click', () => {
+          lib.novels.forEach(n => bulk.novels.ids.add(n.id));
+          renderLibraryGrid();
+        });
+        document.getElementById('btn-lib-unselect-all').addEventListener('click', () => {
+          bulk.novels.ids.clear();
+          renderLibraryGrid();
+        });
+        document.getElementById('btn-lib-delete-bulk').addEventListener('click', () => {
+          if (bulk.novels.ids.size === 0) { showToast('삭제할 작품을 선택해 주세요'); return; }
+          if (bulk.novels.ids.size >= lib.novels.length) { showToast('최소 1개의 작품은 남아 있어야 합니다'); return; }
+          const count = bulk.novels.ids.size;
+          openConfirm('작품 일괄 삭제', `선택한 ${count}편의 소설과 모든 원고·캐릭터·플롯을 삭제할까요?`, () => {
+            lib.novels = lib.novels.filter(n => !bulk.novels.ids.has(n.id));
+            if (!lib.novels.some(n => n.id === lib.activeNovelId)) lib.activeNovelId = lib.novels[0].id;
+            bulk.novels.active = false; bulk.novels.ids.clear();
+            persistState(true); renderLibraryGrid(); initRender();
+            showToast(`${count}편의 작품을 삭제했습니다`);
+          });
+        });
+
+        // Cloud Sync (GitHub Private Gist) Events
+        document.getElementById('btn-cloud-save-config').addEventListener('click', () => {
+          cloudCfg.token = document.getElementById('input-gist-token').value.trim();
+          cloudCfg.gistId = document.getElementById('input-gist-id').value.trim();
+          cloudCfg.autoSync = document.getElementById('toggle-cloud-auto').checked;
+          saveCloudConfig(cloudCfg);
+          updateCloudUI();
+          showToast('클라우드 연동 설정을 저장했습니다');
+        });
+        document.getElementById('toggle-cloud-auto').addEventListener('change', e => {
+          cloudCfg.autoSync = e.target.checked;
+          saveCloudConfig(cloudCfg);
+          updateCloudUI();
+        });
+        document.getElementById('btn-cloud-push').addEventListener('click', () => {
+          cloudCfg.token = document.getElementById('input-gist-token').value.trim();
+          cloudCfg.gistId = document.getElementById('input-gist-id').value.trim();
+          saveCloudConfig(cloudCfg);
+          pushToCloudGist(true);
+        });
+        document.getElementById('btn-cloud-pull').addEventListener('click', () => {
+          cloudCfg.token = document.getElementById('input-gist-token').value.trim();
+          cloudCfg.gistId = document.getElementById('input-gist-id').value.trim();
+          saveCloudConfig(cloudCfg);
+          pullFromCloudGist(true, false);
+        });
+
         document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirm);
         document.getElementById('btn-confirm-ok').addEventListener('click', () => { const cb = confirmCallback; closeConfirm(); if (typeof cb === 'function') cb(); });
 
@@ -3305,7 +3771,20 @@
       window.addEventListener('DOMContentLoaded', () => {
         bindEvents();
         initRender();
-        // Inside Capacitor IPA, ensure native backup file stays synced on startup
+        // Auto-register Service Worker on GitHub Pages / HTTPS for offline support
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          navigator.serviceWorker.register('./sw.js').then(reg => {
+            reg.addEventListener('updatefound', () => {
+              const nw = reg.installing;
+              if (nw) nw.addEventListener('statechange', () => {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  showToast('새 버전이 업데이트되었습니다. 새로고침하면 적용됩니다');
+                }
+              });
+            });
+          }).catch(() => {});
+        }
+        // Native iPad IPA: auto-restore if localStorage wiped, else keep Files app backup fresh
         if (nativeFs) {
           const hasLocal = !!localStorage.getItem(LIB_STORAGE_KEY);
           if (!hasLocal) {
@@ -3316,6 +3795,15 @@
             writeLibraryToNativeFs(false);
           }
         }
+        // Cloud auto-pull on launch if newer version exists on another device
+        if (cloudCfg.autoSync && cloudCfg.token && cloudCfg.gistId && navigator.onLine) {
+          pullFromCloudGist(false, true);
+        }
+        window.addEventListener('online', () => {
+          if (cloudCfg.autoSync && cloudCfg.token && cloudCfg.gistId) {
+            pushToCloudGist(false);
+          }
+        });
       });
     })();
   </script>

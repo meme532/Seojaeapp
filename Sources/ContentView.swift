@@ -1,6 +1,7 @@
 import SwiftUI
 import WebKit
 import UIKit
+import CryptoKit
 
 struct ContentView: UIViewRepresentable {
     func makeCoordinator() -> SeojaeBridge {
@@ -25,10 +26,9 @@ struct ContentView: UIViewRepresentable {
         webView.backgroundColor = bg
         webView.scrollView.backgroundColor = bg
 
-        if let indexURL = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "web") {
-            let webDir = indexURL.deletingLastPathComponent()
-            webView.loadFileURL(indexURL, allowingReadAccessTo: webDir)
-        }
+        context.coordinator.loadInitialWebView()
+        context.coordinator.startForegroundObserver()
+        context.coordinator.checkForWebUpdate()
         return webView
     }
 
@@ -37,9 +37,152 @@ struct ContentView: UIViewRepresentable {
 
 final class SeojaeBridge: NSObject, WKScriptMessageHandler {
     weak var webView: WKWebView?
+    private let remoteIndexURLString = "https://meme532.github.io/Seojaeapp/index.html"
+    private var isCheckingUpdate = false
+    private var foregroundObserver: NSObjectProtocol?
+
+    deinit {
+        if let observer = foregroundObserver {
+            NotificationCenter.default.removeObserver(observer)
+        }
+    }
 
     private var documentsDir: URL? {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
+    }
+
+    private var cachedWebDir: URL? {
+        guard let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
+            return nil
+        }
+        let dir = appSupport.appendingPathComponent("seojae_web", isDirectory: true)
+        if !FileManager.default.fileExists(atPath: dir.path) {
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        }
+        return dir
+    }
+
+    private var cachedIndexURL: URL? {
+        cachedWebDir?.appendingPathComponent("index.html")
+    }
+
+    private var bundledIndexURL: URL? {
+        Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "web")
+    }
+
+    private func activeIndexURL() -> URL? {
+        if let cached = cachedIndexURL,
+           FileManager.default.fileExists(atPath: cached.path),
+           let attrs = try? FileManager.default.attributesOfItem(atPath: cached.path),
+           let size = attrs[.size] as? Int, size > 1000 {
+            return cached
+        }
+        return bundledIndexURL
+    }
+
+    func loadInitialWebView() {
+        guard let webView = webView, let targetURL = activeIndexURL() else { return }
+        let readAccessDir = targetURL.deletingLastPathComponent()
+        webView.loadFileURL(targetURL, allowingReadAccessTo: readAccessDir)
+    }
+
+    func startForegroundObserver() {
+        foregroundObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.willEnterForegroundNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.checkForWebUpdate()
+        }
+    }
+
+    private func sha256Hex(_ data: Data) -> String {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    func checkForWebUpdate() {
+        guard !isCheckingUpdate,
+              let cachedURL = cachedIndexURL,
+              let remoteBase = URL(string: remoteIndexURLString) else { return }
+
+        isCheckingUpdate = true
+        var components = URLComponents(url: remoteBase, resolvingAgainstBaseURL: false)
+        components?.queryItems = [URLQueryItem(name: "t", value: String(Int(Date().timeIntervalSince1970)))]
+        guard let requestURL = components?.url else {
+            isCheckingUpdate = false
+            return
+        }
+
+        var request = URLRequest(url: requestURL)
+        request.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
+        request.timeoutInterval = 12
+
+        URLSession.shared.dataTask(with: request) { [weak self] data, response, error in
+            guard let self = self else { return }
+            defer { self.isCheckingUpdate = false }
+
+            guard error == nil,
+                  let http = response as? HTTPURLResponse,
+                  http.statusCode == 200,
+                  let data = data,
+                  data.count > 10000,
+                  let text = String(data: data, encoding: .utf8),
+                  text.contains("seojae_library_v2") else {
+                // Offline or invalid response: keep using local copy silently.
+                return
+            }
+
+            let newHash = self.sha256Hex(data)
+            let currentURL = self.activeIndexURL()
+            let currentData = currentURL.flatMap { try? Data(contentsOf: $0) }
+            let currentHash = currentData.map { self.sha256Hex($0) }
+
+            if currentHash == newHash {
+                return
+            }
+
+            do {
+                try data.write(to: cachedURL, options: .atomic)
+                DispatchQueue.main.async { [weak self] in
+                    self?.showUpdateBanner()
+                }
+            } catch {
+                // Ignore write error and continue offline with current copy.
+            }
+        }.resume()
+    }
+
+    private func showUpdateBanner() {
+        guard let webView = webView else { return }
+        let js = """
+        (function() {
+          if (document.getElementById('seojae-ota-banner')) return;
+          var bar = document.createElement('div');
+          bar.id = 'seojae-ota-banner';
+          bar.style.cssText = 'position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;background:#2b211a;color:#f6f2ea;padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.28);display:flex;align-items:center;gap:12px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;max-width:92vw;';
+          var msg = document.createElement('span');
+          msg.textContent = '새 버전이 다운로드되었습니다.';
+          var btn = document.createElement('button');
+          btn.textContent = '지금 적용';
+          btn.style.cssText = 'background:#c89f65;color:#1f1712;border:none;border-radius:8px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;';
+          btn.onclick = function() {
+            if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.seojaeNative) {
+              window.webkit.messageHandlers.seojaeNative.postMessage({ action: 'reloadLatest' });
+            } else {
+              location.reload();
+            }
+          };
+          var close = document.createElement('button');
+          close.textContent = '✕';
+          close.style.cssText = 'background:transparent;color:#d6cdc2;border:none;font-size:14px;cursor:pointer;padding:2px 4px;';
+          close.onclick = function() { bar.remove(); };
+          bar.appendChild(msg);
+          bar.appendChild(btn);
+          bar.appendChild(close);
+          document.body.appendChild(bar);
+        })();
+        """
+        webView.evaluateJavaScript(js, completionHandler: nil)
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
@@ -72,6 +215,14 @@ final class SeojaeBridge: NSObject, WKScriptMessageHandler {
             DispatchQueue.main.async { [weak self] in
                 self?.webView?.evaluateJavaScript("if (window.\(callback)) { window.\(callback)(\(jsonStr)); }", completionHandler: nil)
             }
+
+        case "reloadLatest":
+            DispatchQueue.main.async { [weak self] in
+                self?.loadInitialWebView()
+            }
+
+        case "checkUpdate":
+            checkForWebUpdate()
 
         case "print":
             DispatchQueue.main.async { [weak self] in
