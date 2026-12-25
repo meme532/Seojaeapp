@@ -20,8 +20,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install XcodeGen
-        run: brew install xcodegen
+      - name: Install XcodeGen (prebuilt binary, ~2s)
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            curl -fsSL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+            unzip -qo /tmp/xcodegen.zip -d /tmp/xcodegen_bin
+            cp /tmp/xcodegen_bin/xcodegen/bin/xcodegen /usr/local/bin/xcodegen
+            chmod +x /usr/local/bin/xcodegen
+            rm -rf /tmp/xcodegen.zip /tmp/xcodegen_bin
+          fi
+          xcodegen --version
 
       - name: Generate Xcode project
         run: xcodegen generate
@@ -34,6 +42,8 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
+            ARCHS=arm64 \
+            COMPILER_INDEX_STORE_ENABLE=NO \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
