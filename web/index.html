@@ -1149,6 +1149,54 @@
     }
     body.native-statusbar-active .statusbar { display: none !important; }
     body.native-statusbar-active .manuscript-scroll { padding-bottom: 76px; }
+
+    /* Fix iPhone modal horizontal overflow / right-side white clip */
+    .modal-card, .modal-body, .modal-head, .modal-foot,
+    .modal-body > *, .cloud-box, .pop-divider, .field, .field input,
+    .field select, .field textarea, .toggle-row, .form-grid-2, .form-grid-3 {
+      box-sizing: border-box !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+    .modal-card {
+      overflow-x: hidden !important;
+      width: min(94vw, 560px) !important;
+    }
+    .modal-body {
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 16px !important;
+    }
+    .cloud-box, .pop-divider {
+      width: 100% !important;
+      overflow: hidden;
+    }
+    .cloud-box input[type="text"],
+    .cloud-box input[type="password"] {
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+    .toggle-row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+      width: 100% !important;
+    }
+    .toggle-row input[type="checkbox"] {
+      flex-shrink: 0 !important;
+      width: 18px !important;
+      height: 18px !important;
+    }
+    .cloud-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
   </style>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon.png" />
@@ -1692,8 +1740,8 @@
 
         <!-- Cross-Device Cloud Sync via Private GitHub Gist -->
         <div class="pop-divider">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <strong style="font-size:12px;">기기 간 클라우드 연동 (iPad ↔ iPhone ↔ PC)</strong>
+          <div class="cloud-header-row">
+            <strong style="font-size:12px;flex:1 1 auto;min-width:140px;">기기 간 클라우드 연동 (iPad ↔ iPhone ↔ PC)</strong>
             <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
               <button id="btn-cloud-help" type="button" class="btn" style="padding:3px 8px;font-size:11px;border-radius:7px;">자세히 보기</button>
               <span id="cloud-sync-badge" class="badge badge-idea">미연결</span>
@@ -2098,6 +2146,7 @@
       const CLOUD_KEY = 'seojae_cloud_sync_v1';
       let cloudSyncTimer = null;
       let isCloudSyncing = false;
+      let hasPendingCloudPush = false;
       function loadCloudConfig() {
         try {
           const raw = localStorage.getItem(CLOUD_KEY);
@@ -2199,6 +2248,7 @@
           cloudCfg.lastSync = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
           saveCloudConfig(cloudCfg);
           updateCloudUI();
+          hasPendingCloudPush = false;
           if (showFeedback) showToast('클라우드(Gist)에 저장했습니다');
         } catch (err) {
           const msg = err && err.message ? err.message : '알 수 없는 오류';
@@ -2251,14 +2301,21 @@
           if (onlyIfNewer && (remote.updatedAt || 0) <= (lib.updatedAt || 0)) {
             return;
           }
+          clearTimeout(cloudSyncTimer);
+          hasPendingCloudPush = false;
           lib = remote;
           try { localStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(lib)); } catch (e) {}
+          scheduleNativeSave(true);
           const now = new Date();
           cloudCfg.lastSync = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
           saveCloudConfig(cloudCfg);
           updateCloudUI();
           initRender();
+          if (document.getElementById('library-modal') && !document.getElementById('library-modal').classList.contains('hidden')) {
+            renderLibraryGrid();
+          }
           if (showFeedback) showToast('클라우드에서 최신 작품을 가져왔습니다');
+          else showToast('클라우드 최신 내용을 자동으로 불러왔습니다');
         } catch (err) {
           const msg = err && err.message ? err.message : '알 수 없는 오류';
           if (lastEl) lastEl.textContent = `불러오기 실패: ${msg}`;
@@ -2273,6 +2330,16 @@
           pullFromCloudGist(false, true);
         }
       });
+
+
+      setInterval(() => {
+        if (document.hidden || !navigator.onLine || !cloudCfg.autoSync || !cloudCfg.token || !cloudCfg.gistId) return;
+        if (hasPendingCloudPush) {
+          pushToCloudGist(false);
+        } else if (!document.activeElement || document.activeElement.id !== 'manuscript-editor') {
+          pullFromCloudGist(false, true);
+        }
+      }, 25000);
 
       function scheduleCloudSync() {
         if (!cloudCfg.autoSync || !cloudCfg.token || !cloudCfg.gistId) return;
@@ -2532,17 +2599,20 @@
         }
       }
 
-      function persistState(immediate) {
+      function persistState(immediate, isContentEdit = true) {
         const statusEl = document.getElementById('save-status');
-        if (statusEl) statusEl.textContent = '저장 중…';
+        if (statusEl && isContentEdit) statusEl.textContent = '저장 중…';
         clearTimeout(saveTimer);
         const doSave = () => {
-          lib.updatedAt = Date.now();
+          if (isContentEdit) {
+            lib.updatedAt = Date.now();
+            hasPendingCloudPush = true;
+          }
           try { localStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(lib)); } catch (e) {}
           if (statusEl) statusEl.textContent = (nativeFs || fileHandle) ? '파일 동기화 대기…' : '자동 저장됨';
           scheduleNativeSave(immediate);
           scheduleLinkedFileSave(immediate);
-          scheduleCloudSync();
+          if (isContentEdit) scheduleCloudSync();
         };
         if (immediate) doSave();
         else saveTimer = setTimeout(doSave, 250);
@@ -2750,7 +2820,7 @@
         updateStats();
       }
 
-      function switchTab(tab) {
+      function switchTab(tab, skipEditFlag = false) {
         lib.activeTab = tab;
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
         document.getElementById('view-write').classList.toggle('hidden', tab !== 'write');
@@ -2760,7 +2830,7 @@
         if (tab === 'plot') renderPlot();
         if (tab === 'write') { renderChapterList(); updateStats(); }
         if (window.__seojaePushNativeStatus) window.__seojaePushNativeStatus();
-        persistState();
+        persistState(false, !skipEditFlag);
       }
 
       // ---- LIBRARY (MULTI-NOVEL) ----
@@ -2810,7 +2880,7 @@
                 <div class="novel-card-foot">
                   <span>수정 ${formatDate(nv.updatedAt)}</span>
                   <div style="display:flex;gap:4px;">
-                    <button type="button" data-rename-novel="${nv.id}" class="btn" style="padding:3px 7px;font-size:10px;">제목 수정</button>
+                    <button type="button" data-settings-novel="${nv.id}" class="btn" style="padding:3px 7px;font-size:10px;">작품 설정</button>
                     <button type="button" data-dup-novel="${nv.id}" class="btn" style="padding:3px 7px;font-size:10px;">복제</button>
                     <button type="button" data-del-novel="${nv.id}" class="btn btn-danger-ghost" style="padding:3px 7px;font-size:10px;">삭제</button>
                   </div>
@@ -3531,22 +3601,16 @@
         });
 
         document.getElementById('novel-grid').addEventListener('click', e => {
-          const renameBtn = e.target.closest('[data-rename-novel]');
-          if (renameBtn) {
+          const settingsBtn = e.target.closest('[data-settings-novel]');
+          if (settingsBtn) {
             e.stopPropagation();
-            const target = lib.novels.find(n => n.id === renameBtn.dataset.renameNovel);
-            if (!target) return;
-            const nextTitle = window.prompt('새 작품 제목을 입력하세요', target.title || '');
-            if (nextTitle === null) return;
-            const trimmed = nextTitle.trim();
-            if (!trimmed) { showToast('작품 제목을 비워둘 수 없습니다'); return; }
-            target.title = trimmed;
-            target.updatedAt = Date.now();
-            lib.updatedAt = Date.now();
-            persistState(true);
-            renderLibraryGrid();
+            const targetId = settingsBtn.dataset.settingsNovel;
+            if (!lib.novels.some(n => n.id === targetId)) return;
+            lib.activeNovelId = targetId;
+            persistState(true, false);
+            document.getElementById('library-modal').classList.add('hidden');
             initRender();
-            showToast('작품 제목을 변경했습니다');
+            openProjectSettingsModal('project');
             return;
           }
           const dupBtn = e.target.closest('[data-dup-novel]');
@@ -4102,7 +4166,7 @@
         loadActiveChapterIntoEditor();
         renderCharacters();
         renderPlot();
-        switchTab(lib.activeTab || 'write');
+        switchTab(lib.activeTab || 'write', true);
       }
 
       window.addEventListener('DOMContentLoaded', () => {
