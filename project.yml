@@ -17,11 +17,11 @@ targets:
     platform: iOS
     sources:
       - path: Sources
+        excludes:
+          - "Info.plist"
       - path: web
         buildPhase: resources
         type: folder
-    info:
-      path: Sources/Info.plist
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.seojae.novelwriter
