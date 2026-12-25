@@ -1147,6 +1147,8 @@
       justify-content: center;
       margin-top: 1px;
     }
+    body.native-statusbar-active .statusbar { display: none !important; }
+    body.native-statusbar-active .manuscript-scroll { padding-bottom: 76px; }
   </style>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon.png" />
@@ -2568,6 +2570,7 @@
       function applyTypographySettings() {
         const s = lib.settings;
         document.body.setAttribute('data-theme', s.theme);
+        if (window.__seojaePushNativeStatus) window.__seojaePushNativeStatus();
         const root = document.documentElement.style;
         root.setProperty('--editor-font', s.fontFamily);
         root.setProperty('--editor-size', s.fontSize + 'px');
@@ -2630,6 +2633,7 @@
           const badge = document.querySelector(`[data-ch-count="${ch.id}"]`);
           if (badge) badge.textContent = all.toLocaleString() + '자';
         }
+        if (window.__seojaePushNativeStatus) window.__seojaePushNativeStatus();
       }
 
       function renderChapterList() {
@@ -2697,6 +2701,7 @@
         if (tab === 'characters') renderCharacters();
         if (tab === 'plot') renderPlot();
         if (tab === 'write') { renderChapterList(); updateStats(); }
+        if (window.__seojaePushNativeStatus) window.__seojaePushNativeStatus();
         persistState();
       }
 
@@ -3307,24 +3312,45 @@
 
       // ---- BIND EVENTS ----
             window.__seojaeSetKeyboard = function(offsetPx, durationSec) {
-        var rawDur = (typeof durationSec === 'number' && durationSec > 0) ? durationSec : 0.25;
-        // Compensate ~1 frame Swift->WKWebView IPC delay & match iOS curve 7 spring launch
-        var dur = Math.max(0.18, rawDur - 0.03);
+        var dur = (typeof durationSec === 'number' && durationSec > 0) ? durationSec : 0.25;
         var curve = 'cubic-bezier(0.22, 1, 0.36, 1)';
-        var sb = document.querySelector('.statusbar');
-        if (sb) {
-          sb.style.transition = 'transform ' + dur + 's ' + curve;
-          sb.style.transform = offsetPx > 0 ? ('translate3d(0, -' + offsetPx + 'px, 0)') : 'translate3d(0, 0, 0)';
-        }
         var sc = document.querySelector('.manuscript-scroll');
         if (sc) {
-          sc.style.paddingBottom = offsetPx > 0 ? ((offsetPx + 76) + 'px') : '44px';
+          sc.style.paddingBottom = offsetPx > 0 ? ((offsetPx + 96) + 'px') : '76px';
         }
         var modalBody = document.querySelector('.modal-backdrop:not(.hidden) .modal-card');
         if (modalBody) {
           modalBody.style.transition = 'transform ' + dur + 's ' + curve;
           modalBody.style.transform = offsetPx > 0 ? ('translate3d(0, -' + Math.round(offsetPx * 0.22) + 'px, 0)') : 'translate3d(0, 0, 0)';
         }
+      };
+
+      window.__seojaePushNativeStatus = function() {
+        try {
+          if (!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.seojaeNative)) return;
+          const nv = getActiveNovel();
+          const ch = getActiveChapter();
+          const visible = (lib.activeTab === 'write') && !!nv;
+          const theme = (lib.settings && lib.settings.theme) || document.body.getAttribute('data-theme') || 'paper';
+          if (!visible) {
+            window.webkit.messageHandlers.seojaeNative.postMessage({ action: 'updateStatus', visible: false, theme: theme });
+            return;
+          }
+          const { all, noSpace } = countChars(ch ? ch.content : '');
+          const goal = Math.max(100, Number(nv.chapterGoal) || 3000);
+          const pct = Math.min(1, Math.max(0, all / goal));
+          window.webkit.messageHandlers.seojaeNative.postMessage({
+            action: 'updateStatus',
+            visible: true,
+            theme: theme,
+            charsAll: all.toLocaleString(),
+            charsNoSpace: noSpace.toLocaleString(),
+            pages: (all / 200).toFixed(1),
+            readTime: Math.max(1, Math.ceil(all / 500)) + '분',
+            goalText: `${all.toLocaleString()} / ${goal.toLocaleString()}자`,
+            goalPct: pct
+          });
+        } catch (e) {}
       };
 
       function bindEvents() {
