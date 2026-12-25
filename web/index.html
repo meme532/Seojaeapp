@@ -3356,6 +3356,13 @@
             syncSidebarBackdrop();
           });
         }
+        // Automatically sync/hide dark backdrop whenever sidebar class changes (e.g., selecting a chapter, switching tabs)
+        const sbEl = document.getElementById('chapter-sidebar');
+        if (sbEl && typeof MutationObserver !== 'undefined') {
+          new MutationObserver(() => syncSidebarBackdrop()).observe(sbEl, { attributes: true, attributeFilter: ['class'] });
+        }
+        window.addEventListener('resize', syncSidebarBackdrop);
+        syncSidebarBackdrop();
 
         document.getElementById('btn-focus-mode').addEventListener('click', () => {
           document.body.classList.toggle('focus-mode');
