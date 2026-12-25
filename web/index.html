@@ -2832,6 +2832,11 @@
         document.getElementById('view-write').classList.toggle('hidden', tab !== 'write');
         document.getElementById('view-characters').classList.toggle('hidden', tab !== 'characters');
         document.getElementById('view-plot').classList.toggle('hidden', tab !== 'plot');
+        const sbToggleBtn = document.getElementById('btn-toggle-sidebar');
+        if (sbToggleBtn) {
+          sbToggleBtn.style.visibility = (tab === 'write') ? 'visible' : 'hidden';
+          sbToggleBtn.style.pointerEvents = (tab === 'write') ? 'auto' : 'none';
+        }
         if (tab === 'characters') renderCharacters();
         if (tab === 'plot') renderPlot();
         if (tab === 'write') { renderChapterList(); updateStats(); }
@@ -3521,16 +3526,7 @@
         document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
           const sidebar = document.getElementById('chapter-sidebar');
           if (lib.activeTab !== 'write') {
-            switchTab('write');
-            if (window.innerWidth <= 820) {
-              if (document.activeElement && typeof document.activeElement.blur === 'function') {
-                document.activeElement.blur();
-              }
-              sidebar.classList.remove('mobile-hidden');
-              syncSidebarBackdrop();
-            } else {
-              document.body.classList.remove('focus-mode');
-            }
+            // Do not jump back to Manuscript tab when pressed on Characters/Plot
             return;
           }
           if (window.innerWidth <= 820) {
