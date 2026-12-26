@@ -566,7 +566,7 @@
     .seg-btn.active { background-color: var(--bg-surface); color: var(--text-primary); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
     .logline-bar { background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; display: flex; align-items: flex-start; gap: 12px; flex-wrap: nowrap; }
     .logline-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent); flex-shrink: 0; padding-top: 3px; }
-    .logline-input { flex: 1; min-width: 0; width: 100%; background: transparent; border: none; border-bottom: 1px solid transparent; outline: none; font-size: 14px; line-height: 1.55; padding: 2px 0; resize: none; overflow: hidden; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; min-height: 24px; color: var(--text-primary); display: block; }
+    .logline-input { flex: 1 1 auto; min-width: 0; width: 100%; background: transparent; border: none; border-bottom: 1px solid transparent; outline: none; font-size: 14px; line-height: 1.55; padding: 2px 0; resize: none; overflow: hidden; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; min-height: 28px; color: var(--text-primary); display: block; field-sizing: content; box-sizing: border-box; }
     .logline-input:focus { border-bottom-color: var(--accent); }
 
     /* Idea notes & Transcription notes */
@@ -1137,6 +1137,7 @@
       }
       .logline-bar { flex-direction: column; align-items: stretch; gap: 6px; padding: 12px 14px; }
       .logline-label { padding-top: 0; }
+      .logline-input { flex: 0 0 auto; width: 100%; height: auto; min-height: 28px; }
       .tr-form-row { grid-template-columns: 1fr 96px; }
       .memo-grid { grid-template-columns: 1fr; }
       .tr-card { padding: 14px 15px; }
@@ -1300,7 +1301,7 @@
           <span style="min-width:0;display:flex;flex-direction:column;overflow:hidden;">
             <span style="display:flex;align-items:center;gap:5px;min-width:0;">
               <span id="project-title-display" class="brand-title font-serif">안개 낀 항구의 시계공</span>
-              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v31</span>
+              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v32</span>
             </span>
             <span id="save-status" class="brand-sub hide-xs">자동 저장됨</span>
           </span>
@@ -2187,7 +2188,7 @@
         });
       }
 
-      const APP_WEB_VERSION = 'v31';
+      const APP_WEB_VERSION = 'v32';
       const LIB_STORAGE_KEY = 'seojae_library_v2';
       const LEGACY_STORAGE_KEY = 'seojae_novel_studio_v1';
       const NATIVE_BACKUP_FILE = 'seojae_library.json';
@@ -3116,8 +3117,10 @@
       function autoResizeLogline() {
         const el = document.getElementById('story-logline-input');
         if (!el) return;
+        if (el.offsetParent === null) return;
         el.style.height = 'auto';
-        el.style.height = Math.max(24, el.scrollHeight) + 'px';
+        const sh = el.scrollHeight;
+        if (sh > 0) el.style.height = Math.max(28, sh + 2) + 'px';
       }
 
       function switchTab(tab, skipEditFlag = false) {
@@ -3138,7 +3141,7 @@
           sbToggleBtn.style.pointerEvents = (tab === 'write') ? 'auto' : 'none';
         }
         if (tab === 'characters') renderCharacters();
-        if (tab === 'plot') { renderPlot(); requestAnimationFrame(autoResizeLogline); }
+        if (tab === 'plot') { renderPlot(); requestAnimationFrame(autoResizeLogline); setTimeout(autoResizeLogline, 60); }
         if (tab === 'ideas') renderIdeas();
         if (tab === 'transcription') renderTranscriptions();
         if (tab === 'write') { renderChapterList(); updateStats(); renderChapterIdeasDrawer(); }
