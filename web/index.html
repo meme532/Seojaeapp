@@ -199,6 +199,17 @@
       max-width: 175px;
     }
     .brand-sub { display: block; font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    textarea.auto-grow {
+      resize: none;
+      overflow: hidden;
+      min-height: 38px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      field-sizing: content;
+      box-sizing: border-box;
+    }
     .app-ver-badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 600; color: var(--text-muted); background-color: var(--bg-panel); border: 1px solid var(--border); border-radius: 6px; padding: 1px 5px; line-height: 1.3; flex-shrink: 0; font-variant-numeric: tabular-nums; }
 
     .nav-tabs {
@@ -1301,7 +1312,7 @@
           <span style="min-width:0;display:flex;flex-direction:column;overflow:hidden;">
             <span style="display:flex;align-items:center;gap:5px;min-width:0;">
               <span id="project-title-display" class="brand-title font-serif">안개 낀 항구의 시계공</span>
-              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v32</span>
+              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v33</span>
             </span>
             <span id="save-status" class="brand-sub hide-xs">자동 저장됨</span>
           </span>
@@ -1781,11 +1792,11 @@
           </div>
         </div>
         <div class="form-grid-2">
-          <div class="field"><label>나이 / 직업 / 소속</label><input id="char-meta" type="text" placeholder="예: 29세 · 회중시계 수리공" /></div>
+          <div class="field"><label>나이 / 직업 / 소속</label><textarea id="char-meta" rows="1" class="auto-grow" placeholder="예: 29세 · 회중시계 수리공"></textarea></div>
           <div class="field"><label>대표 색상</label><div id="char-color-picker" class="color-dots"></div></div>
         </div>
-        <div class="field"><label>한 줄 소개</label><input id="char-tagline" type="text" placeholder="이 인물을 가장 잘 보여주는 한 문장" /></div>
-        <div class="field"><label>성격 키워드 (쉼표로 구분)</label><input id="char-traits" type="text" placeholder="예: 신중함, 관찰력, 고집스러움" /></div>
+        <div class="field"><label>한 줄 소개</label><textarea id="char-tagline" rows="1" class="auto-grow" placeholder="이 인물을 가장 잘 보여주는 한 문장"></textarea></div>
+        <div class="field"><label>성격 키워드 (쉼표로 구분)</label><textarea id="char-traits" rows="1" class="auto-grow" placeholder="예: 신중함, 관찰력, 고집스러움"></textarea></div>
         <div class="form-grid-2">
           <div class="field"><label>외모 및 인상</label><textarea id="char-appearance" rows="2" placeholder="체격, 눈빛, 복장, 습관 등"></textarea></div>
           <div class="field"><label>목표 / 결핍 / 약점</label><textarea id="char-goal" rows="2" placeholder="무엇을 원하고 무엇을 두려워하나요?"></textarea></div>
@@ -1816,7 +1827,7 @@
       </div>
       <div class="modal-body">
         <input type="hidden" id="plot-id" />
-        <div class="field"><label>장면 제목 *</label><input id="plot-title" type="text" placeholder="예: 12시 정각에 멈춘 회중시계 발견" /></div>
+        <div class="field"><label>장면 제목 *</label><textarea id="plot-title" rows="1" class="auto-grow" placeholder="예: 12시 정각에 멈춘 회중시계 발견"></textarea></div>
         <div class="form-grid-2">
           <div class="field">
             <label>단계 (기승전결)</label>
@@ -2059,7 +2070,7 @@
         <input type="hidden" id="idea-edit-id" />
         <div class="field">
           <label for="idea-title-input">제목 (선택)</label>
-          <input id="idea-title-input" type="text" placeholder="예: 3화 엔딩 반전 대사" />
+          <textarea id="idea-title-input" rows="1" class="auto-grow" placeholder="예: 3화 엔딩 반전 대사"></textarea>
         </div>
         <div class="field">
           <label for="idea-tag-input">태그 (선택)</label>
@@ -2188,7 +2199,7 @@
         });
       }
 
-      const APP_WEB_VERSION = 'v32';
+      const APP_WEB_VERSION = 'v33';
       const LIB_STORAGE_KEY = 'seojae_library_v2';
       const LEGACY_STORAGE_KEY = 'seojae_novel_studio_v1';
       const NATIVE_BACKUP_FILE = 'seojae_library.json';
@@ -3312,6 +3323,7 @@
         renderLinkedIdeasInContainer('char-linked-ideas', existing ? getIdeasForChar(nv, existing.id) : []);
         document.getElementById('btn-delete-char').classList.toggle('hidden', !existing);
         document.getElementById('char-modal').classList.remove('hidden');
+        setTimeout(() => window.__seojaeRefreshAutoGrow && window.__seojaeRefreshAutoGrow(document.getElementById('char-modal')), 30);
       }
 
       function closeCharModal() { document.getElementById('char-modal').classList.add('hidden'); }
@@ -3544,6 +3556,7 @@
         renderLinkedIdeasInContainer('plot-linked-ideas', existing ? getIdeasForPlot(nv, existing.id) : []);
         document.getElementById('btn-delete-plot').classList.toggle('hidden', !existing);
         document.getElementById('plot-modal').classList.remove('hidden');
+        setTimeout(() => window.__seojaeRefreshAutoGrow && window.__seojaeRefreshAutoGrow(document.getElementById('plot-modal')), 30);
       }
 
       function closePlotModal() { document.getElementById('plot-modal').classList.add('hidden'); }
@@ -4760,6 +4773,7 @@
 
         document.getElementById('btn-delete-idea').classList.toggle('hidden', !item);
         document.getElementById('idea-modal').classList.remove('hidden');
+        setTimeout(() => window.__seojaeRefreshAutoGrow && window.__seojaeRefreshAutoGrow(document.getElementById('idea-modal')), 30);
         setTimeout(() => document.getElementById(item ? 'idea-content-input' : 'idea-title-input').focus(), 50);
       }
 
@@ -5098,6 +5112,21 @@
             vv.addEventListener('resize', syncViewport);
             vv.addEventListener('scroll', syncViewport);
           }
+        document.addEventListener('input', (e) => {
+          const t = e.target;
+          if (t && t.classList && t.classList.contains('auto-grow')) {
+            t.style.height = 'auto';
+            if (t.scrollHeight > 0) t.style.height = Math.max(38, t.scrollHeight + 2) + 'px';
+          }
+        });
+        function refreshAutoGrow(root) {
+          (root || document).querySelectorAll('textarea.auto-grow').forEach(t => {
+            if (t.offsetParent === null) return;
+            t.style.height = 'auto';
+            if (t.scrollHeight > 0) t.style.height = Math.max(38, t.scrollHeight + 2) + 'px';
+          });
+        }
+        window.__seojaeRefreshAutoGrow = refreshAutoGrow;
           document.addEventListener('focusin', (e) => {
             const target = e.target;
             if (!target || !target.closest('.modal-body')) return;
