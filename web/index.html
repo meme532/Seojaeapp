@@ -697,7 +697,11 @@
     .sync-box { border-radius: 12px; border: 1px solid var(--border); background-color: var(--bg-elevated); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip-btn { padding: 5px 11px; border-radius: 99px; font-size: 12px; border: 1px solid var(--border); background-color: var(--bg-elevated); color: var(--text-secondary); }
-    .chip-btn.active { color: #FFFFFF; border-color: transparent; }
+    .chip-btn.active { background-color: var(--accent); color: #FFFFFF; border-color: var(--accent); font-weight: 600; }
+    .char-details { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .char-detail-item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .char-detail-label { font-size: 10.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.01em; }
+    .char-detail-text { font-size: 12.5px; line-height: 1.55; color: var(--text-secondary); white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; }
 
     .new-novel-form {
       background-color: var(--bg-elevated);
@@ -3199,7 +3203,7 @@
 
         const filtered = nv.characters.filter(c => {
           const matchRole = roleFilter === 'all' || c.role === roleFilter;
-          const hay = [c.name, c.role, c.meta, c.tagline, (c.traits || []).join(' '), c.backstory].join(' ').toLowerCase();
+          const hay = [c.name, c.role, c.meta, c.tagline, (c.traits || []).join(' '), c.appearance, c.goal, c.backstory, c.speech, c.relations].join(' ').toLowerCase();
           return matchRole && (!query || hay.includes(query));
         });
 
@@ -3217,7 +3221,17 @@
         grid.innerHTML = filtered.map(c => {
           const checked = cBulk.ids.has(c.id);
           const initial = (c.name || '?').trim().slice(0, 1);
-          const traitsHtml = (c.traits || []).slice(0, 4).map(t => `<span class="trait-pill">${escapeHtml(t)}</span>`).join('');
+          const traitsHtml = (c.traits || []).map(t => `<span class="trait-pill">${escapeHtml(t)}</span>`).join('');
+          const detailRows = [
+            { label: '외모 및 인상', value: (c.appearance || '').trim() },
+            { label: '목표 / 결핍 / 약점', value: (c.goal || '').trim() },
+            { label: '배경 서사', value: (c.backstory || '').trim() },
+            { label: '주요 관계', value: (c.relations || '').trim() }
+          ].filter(r => r.value);
+          const detailsHtml = detailRows.length
+            ? `<div class="char-details">${detailRows.map(r => `<div class="char-detail-item"><span class="char-detail-label">${r.label}</span><span class="char-detail-text">${escapeHtml(r.value)}</span></div>`).join('')}</div>`
+            : '';
+          const hasAnyContent = Boolean((c.tagline || '').trim() || traitsHtml || detailsHtml || (c.speech || '').trim());
           return `
             <article data-edit-char="${c.id}" class="char-card ${checked ? 'is-selected-card' : ''}">
               <div class="char-card-top">
@@ -3231,8 +3245,9 @@
                   <p class="char-meta">${escapeHtml(c.meta || '세부 정보 미입력')}</p>
                 </div>
               </div>
-              <p class="char-tagline">${escapeHtml(c.tagline || c.backstory || '카드를 눌러 상세 설정을 입력하세요.')}</p>
+              ${(c.tagline || '').trim() ? `<p class="char-tagline">${escapeHtml(c.tagline.trim())}</p>` : (!hasAnyContent ? `<p class="char-tagline">카드를 눌러 상세 설정을 입력하세요.</p>` : '')}
               ${traitsHtml ? `<div class="tag-row">${traitsHtml}</div>` : ''}
+              ${detailsHtml}
               ${c.speech ? `<div class="char-speech font-serif">${escapeHtml(c.speech)}</div>` : ''}
             </article>
           `;

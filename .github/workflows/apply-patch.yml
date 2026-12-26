@@ -1,0 +1,64 @@
+name: Apply Web Patch
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'patches/*.py'
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run pending patch scripts
+        run: |
+          set -e
+          mkdir -p patches/applied
+          shopt -s nullglob
+          for f in patches/*.py; do
+            echo "Applying $f..."
+            python3 "$f"
+            mv "$f" "patches/applied/$(basename "$f")"
+          done
+
+      - name: Verify JavaScript syntax
+        run: |
+          python3 - << 'PYEOF'
+          import re, subprocess, tempfile
+          from pathlib import Path
+          html = Path('web/index.html').read_text(encoding='utf-8')
+          scripts = re.findall(r'<script[^>]*>([\s\S]*?)</script>', html)
+          for i, s in enumerate(scripts):
+              with tempfile.NamedTemporaryFile('w', suffix='.js', encoding='utf-8', delete=False) as tf:
+                  tf.write(s)
+                  p = tf.name
+              res = subprocess.run(['node', '--check', p], capture_output=True, text=True)
+              Path(p).unlink(missing_ok=True)
+              if res.returncode != 0:
+                  print(f"Syntax error in script {i}:", res.stderr)
+                  raise SystemExit(1)
+          print(f"Verified {len(scripts)} script block(s): OK")
+          PYEOF
+
+      - name: Commit updated web/index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/index.html patches/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Apply web patch and update web/index.html"
+          git push
