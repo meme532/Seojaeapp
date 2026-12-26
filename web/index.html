@@ -600,6 +600,10 @@
     .tr-page-count { font-size: 10.5px; opacity: 0.78; font-variant-numeric: tabular-nums; }
     .tr-page-add { border-style: dashed; color: var(--accent); }
     .tr-page-manage { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; flex-shrink: 0; }
+    .tr-group-badge { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; background-color: var(--accent-soft); color: var(--accent); font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+    .tr-bulk-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tr-bulk-move-wrap { display: inline-flex; align-items: center; gap: 4px; }
+    .tr-bulk-move-select { height: 30px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--border); background-color: var(--bg-surface); color: var(--text-primary); font-size: 12px; max-width: 140px; }
     .tr-list { display: flex; flex-direction: column; gap: 14px; }
     .tr-card { background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; min-width: 0; }
     .tr-card:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
@@ -1320,7 +1324,7 @@
           <span style="min-width:0;display:flex;flex-direction:column;overflow:hidden;">
             <span style="display:flex;align-items:center;gap:5px;min-width:0;">
               <span id="project-title-display" class="brand-title font-serif">안개 낀 항구의 시계공</span>
-              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v35</span>
+              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v36</span>
             </span>
             <span id="save-status" class="brand-sub hide-xs">자동 저장됨</span>
           </span>
@@ -1641,7 +1645,7 @@
               <p>작품과 별개로 인상 깊었던 문장과 배울 점을 모아두는 개인 기록 공간입니다.</p>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <button id="btn-tr-select-mode" class="btn" style="padding:8px 11px;font-size:12px;">선택 삭제</button>
+              <button id="btn-tr-select-mode" class="btn" style="padding:8px 11px;font-size:12px;">항목 선택</button>
               <button id="btn-new-tr" class="btn btn-accent" style="padding:8px 13px;font-size:13px;">
                 <span class="ico" data-icon="plus"></span> 문장 추가
               </button>
@@ -1661,9 +1665,13 @@
               <input id="tr-search-input" type="text" placeholder="문장, 작품명, 이유, 배울 점 검색..." class="search-input" />
             </div>
           </div>
-          <div id="tr-bulk-bar" class="bulk-bar hidden">
+          <div id="tr-bulk-bar" class="bulk-bar hidden" style="flex-wrap:wrap;gap:8px;">
             <span id="tr-bulk-count" style="font-weight:600;color:var(--accent);">0개 선택됨</span>
-            <div style="display:flex;gap:6px;">
+            <div class="tr-bulk-actions">
+              <div class="tr-bulk-move-wrap">
+                <select id="tr-bulk-move-select" class="tr-bulk-move-select" aria-label="이동할 그룹 선택"></select>
+                <button id="btn-tr-move-bulk" type="button" class="btn btn-soft" style="padding:5px 10px;font-size:12px;">그룹 이동</button>
+              </div>
               <button id="btn-tr-select-all" type="button" class="btn">전체 선택</button>
               <button id="btn-tr-unselect-all" type="button" class="btn">해제</button>
               <button id="btn-tr-delete-bulk" type="button" class="btn btn-danger-solid">선택 삭제</button>
@@ -2248,7 +2256,7 @@
         });
       }
 
-      const APP_WEB_VERSION = 'v35';
+      const APP_WEB_VERSION = 'v36';
       const LIB_STORAGE_KEY = 'seojae_library_v2';
       const LEGACY_STORAGE_KEY = 'seojae_novel_studio_v1';
       const NATIVE_BACKUP_FILE = 'seojae_library.json';
@@ -4852,8 +4860,8 @@
         if (!Array.isArray(lib.transcriptionPages) || lib.transcriptionPages.length === 0) {
           lib.transcriptionPages = [{ id: 'trp_default', title: '기본 노트', createdAt: Date.now() }];
         }
-        if (!lib.transcriptionPages.some(p => p.id === lib.activeTranscriptionPageId)) {
-          lib.activeTranscriptionPageId = lib.transcriptionPages[0].id;
+        if (lib.activeTranscriptionPageId !== 'ALL' && !lib.transcriptionPages.some(p => p.id === lib.activeTranscriptionPageId)) {
+          lib.activeTranscriptionPageId = 'ALL';
         }
         const fallbackId = lib.transcriptionPages[0].id;
         ensureTrArray().forEach(n => {
@@ -4869,11 +4877,20 @@
         const notes = ensureTrArray();
         const tabsEl = document.getElementById('tr-page-tabs');
         if (!tabsEl) return;
-        tabsEl.innerHTML = pages.map(p => {
+        const allActive = lib.activeTranscriptionPageId === 'ALL';
+        const allTabHtml = `<button type="button" class="tr-page-pill ${allActive ? 'active' : ''}" data-tr-switch-page="ALL"><span>전체</span><span class="tr-page-count">${notes.length}</span></button>`;
+        tabsEl.innerHTML = allTabHtml + pages.map(p => {
           const count = notes.filter(n => n.pageId === p.id).length;
           const active = p.id === lib.activeTranscriptionPageId;
           return `<button type="button" class="tr-page-pill ${active ? 'active' : ''}" data-tr-switch-page="${p.id}"><span>${escapeHtml(p.title || '이름 없음')}</span><span class="tr-page-count">${count}</span></button>`;
         }).join('');
+        const moveSel = document.getElementById('tr-bulk-move-select');
+        if (moveSel) {
+          const prev = moveSel.value;
+          moveSel.innerHTML = pages.map(p => `<option value="${p.id}">${escapeHtml(p.title || '이름 없음')}</option>`).join('');
+          if (pages.some(p => p.id === prev)) moveSel.value = prev;
+          else if (lib.activeTranscriptionPageId !== 'ALL') moveSel.value = lib.activeTranscriptionPageId;
+        }
         tabsEl.querySelectorAll('[data-tr-switch-page]').forEach(btn => {
           btn.addEventListener('click', () => {
             lib.activeTranscriptionPageId = btn.dataset.trSwitchPage;
@@ -4902,7 +4919,9 @@
 
       function getFilteredTranscriptions() {
         ensureTrPages();
-        const list = ensureTrArray().filter(n => n.pageId === lib.activeTranscriptionPageId);
+        const list = lib.activeTranscriptionPageId === 'ALL'
+          ? ensureTrArray()
+          : ensureTrArray().filter(n => n.pageId === lib.activeTranscriptionPageId);
         const q = trSearchQuery.trim().toLowerCase();
         const sorted = [...list].sort((a, b) => {
           const dCmp = (b.date || '').localeCompare(a.date || '');
@@ -4924,12 +4943,17 @@
         const container = document.getElementById('tr-list-container');
         if (!container) return;
         renderTrPagesBar();
-        const pageTotal = ensureTrArray().filter(n => n.pageId === lib.activeTranscriptionPageId).length;
+        const isAll = lib.activeTranscriptionPageId === 'ALL';
+        const pages = ensureTrPages();
+        const pageMap = Object.fromEntries(pages.map(p => [p.id, p.title || '이름 없음']));
+        const pageTotal = isAll
+          ? ensureTrArray().length
+          : ensureTrArray().filter(n => n.pageId === lib.activeTranscriptionPageId).length;
         const filtered = getFilteredTranscriptions();
         const trBulk = bulk.transcriptions;
-        document.getElementById('tr-count-label').textContent = `이 페이지 ${pageTotal}개` + (trSearchQuery.trim() ? ` (검색 ${filtered.length}개)` : '');
+        document.getElementById('tr-count-label').textContent = (isAll ? `전체 ${pageTotal}개` : `이 그룹 ${pageTotal}개`) + (trSearchQuery.trim() ? ` (검색 ${filtered.length}개)` : '');
         document.getElementById('tr-bulk-bar').classList.toggle('hidden', !trBulk.active);
-        document.getElementById('btn-tr-select-mode').textContent = trBulk.active ? '완료' : '선택 삭제';
+        document.getElementById('btn-tr-select-mode').textContent = trBulk.active ? '완료' : '항목 선택';
         document.getElementById('tr-bulk-count').textContent = `${trBulk.ids.size}개 선택됨`;
 
         if (filtered.length === 0) {
@@ -4947,6 +4971,7 @@
               <div class="tr-card-meta">
                 <div class="tr-source-chip">
                   ${trBulk.active ? `<input type="checkbox" class="bulk-check" data-tr-check="${item.id}" ${checked ? 'checked' : ''} />` : ''}
+                  ${isAll ? `<span class="tr-group-badge">${escapeHtml(pageMap[item.pageId] || '기본 노트')}</span>` : ''}
                   <span>${escapeHtml(item.date || '')}</span>
                   ${(workLabel || pageLabel) ? `<span style="opacity:0.45;">·</span>` : ''}
                   ${workLabel ? `<span class="tr-work">${escapeHtml(workLabel)}</span>` : ''}
@@ -4971,7 +4996,8 @@
         const sel = document.getElementById('tr-page-select');
         if (sel) {
           sel.innerHTML = pages.map(p => `<option value="${p.id}">${escapeHtml(p.title || '이름 없음')}</option>`).join('');
-          sel.value = item ? (item.pageId || lib.activeTranscriptionPageId) : lib.activeTranscriptionPageId;
+          const defaultPageId = lib.activeTranscriptionPageId === 'ALL' ? pages[0].id : lib.activeTranscriptionPageId;
+          sel.value = item ? (item.pageId || defaultPageId) : defaultPageId;
         }
         document.getElementById('tr-modal-title').textContent = item ? '필사 문장 수정' : '필사 문장 추가';
         document.getElementById('tr-edit-id').value = item ? item.id : '';
@@ -5128,6 +5154,10 @@
         document.getElementById('btn-tr-new-page').addEventListener('click', () => openTrPageModal(null));
         document.getElementById('btn-tr-edit-page').addEventListener('click', () => {
           ensureTrPages();
+          if (lib.activeTranscriptionPageId === 'ALL') {
+            showToast('관리할 그룹(페이지) 탭을 먼저 선택해주세요');
+            return;
+          }
           openTrPageModal(lib.activeTranscriptionPageId);
         });
         document.getElementById('btn-close-tr-page-modal').addEventListener('click', closeTrPageModal);
@@ -5186,6 +5216,26 @@
           bulk.transcriptions.ids.clear();
           renderTranscriptions();
         });
+        document.getElementById('btn-tr-move-bulk').addEventListener('click', () => {
+          const count = bulk.transcriptions.ids.size;
+          if (!count) { showToast('이동할 문장을 먼저 선택해주세요'); return; }
+          const moveSel = document.getElementById('tr-bulk-move-select');
+          const targetId = moveSel ? moveSel.value : '';
+          const pages = ensureTrPages();
+          const targetPage = pages.find(p => p.id === targetId);
+          if (!targetPage) return;
+          ensureTrArray().forEach(n => {
+            if (bulk.transcriptions.ids.has(n.id)) {
+              n.pageId = targetId;
+              n.updatedAt = Date.now();
+            }
+          });
+          bulk.transcriptions.ids.clear();
+          bulk.transcriptions.active = false;
+          persistState(true);
+          renderTranscriptions();
+          showToast(`${count}개 문장을 '${targetPage.title}' 그룹으로 이동했습니다`);
+        });
         document.getElementById('btn-tr-delete-bulk').addEventListener('click', () => {
           const count = bulk.transcriptions.ids.size;
           if (!count) return;
@@ -5201,7 +5251,8 @@
           const id = document.getElementById('tr-edit-id').value;
           ensureTrPages();
           const selEl = document.getElementById('tr-page-select');
-          const pageId = (selEl && selEl.value) ? selEl.value : lib.activeTranscriptionPageId;
+          const fallbackPid = lib.activeTranscriptionPageId === 'ALL' ? ensureTrPages()[0].id : lib.activeTranscriptionPageId;
+          const pageId = (selEl && selEl.value) ? selEl.value : fallbackPid;
           const date = document.getElementById('tr-date-input').value || todayYMD();
           const sentence = document.getElementById('tr-sentence-input').value.trim();
           const workTitle = document.getElementById('tr-work-input').value.trim();
@@ -5217,7 +5268,7 @@
           } else {
             list.unshift({ id: uid('tr'), pageId, date, sentence, workTitle, page, reason, takeaway, createdAt: now, updatedAt: now });
           }
-          lib.activeTranscriptionPageId = pageId;
+          if (lib.activeTranscriptionPageId !== 'ALL') lib.activeTranscriptionPageId = pageId;
           persistState(true); closeTrModal(); renderTranscriptions();
           showToast(id ? '필사 문장이 수정되었습니다' : '필사 문장이 저장되었습니다');
         });
