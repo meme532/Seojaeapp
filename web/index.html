@@ -106,7 +106,7 @@
       overflow: hidden;
       background-color: var(--bg-app);
       color: var(--text-primary);
-      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, sans-serif;
+      font-family: var(--app-font, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, sans-serif);
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
     }
@@ -114,7 +114,7 @@
     button, input, select, textarea { font-family: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: transparent; padding: 0; }
     .hidden { display: none !important; }
-    .font-serif { font-family: 'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', Georgia, serif; }
+    .font-serif { font-family: var(--app-serif-font, 'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', Georgia, serif); }
 
     .app-shell {
       position: fixed;
@@ -612,7 +612,7 @@
     .tr-note-box { background-color: var(--bg-app); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; min-width: 0; }
     .tr-note-label { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
     .tr-note-text { font-size: 13px; line-height: 1.6; color: var(--text-secondary); white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; }
-    .tr-form-row { display: grid; grid-template-columns: 1fr 120px; gap: 10px; }
+    .tr-form-row { display: grid; grid-template-columns: 1fr 142px; gap: 10px; }
     .memo-empty { background-color: var(--bg-surface); border: 1px dashed var(--border); border-radius: 14px; padding: 40px 20px; text-align: center; color: var(--text-muted); font-size: 13.5px; line-height: 1.6; }
     .idea-ref-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .idea-ref-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; font-size: 11px; border: 1px solid var(--border); background-color: var(--bg-app); color: var(--text-secondary); cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1157,7 +1157,7 @@
       .logline-bar { flex-direction: column; align-items: stretch; gap: 6px; padding: 12px 14px; }
       .logline-label { padding-top: 0; }
       .logline-input { flex: 0 0 auto; width: 100%; height: auto; min-height: 28px; }
-      .tr-form-row { grid-template-columns: 1fr 96px; }
+      .tr-form-row { grid-template-columns: 1fr 124px; }
       .memo-grid { grid-template-columns: 1fr; }
       .tr-card { padding: 14px 15px; }
 
@@ -1320,7 +1320,7 @@
           <span style="min-width:0;display:flex;flex-direction:column;overflow:hidden;">
             <span style="display:flex;align-items:center;gap:5px;min-width:0;">
               <span id="project-title-display" class="brand-title font-serif">안개 낀 항구의 시계공</span>
-              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v34</span>
+              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v35</span>
             </span>
             <span id="save-status" class="brand-sub hide-xs">자동 저장됨</span>
           </span>
@@ -1698,6 +1698,10 @@
               <span style="font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;">노토 고딕</span><small>웹소설용 산세리프</small>
             </button>
           </div>
+          <label class="toggle-row" style="margin-top:8px;">
+            <span>앱 전체에 같은 글꼴 적용</span>
+            <input id="toggle-app-font" type="checkbox" />
+          </label>
         </div>
         <div class="pop-divider">
           <div>
@@ -2148,7 +2152,7 @@
           </div>
           <div class="field">
             <label for="tr-page-input">페이지 수</label>
-            <input id="tr-page-input" type="text" inputmode="numeric" placeholder="예: 42" />
+            <input id="tr-page-input" type="text" inputmode="text" placeholder="예: 42 또는 102-104" />
           </div>
         </div>
         <div class="field">
@@ -2244,7 +2248,7 @@
         });
       }
 
-      const APP_WEB_VERSION = 'v34';
+      const APP_WEB_VERSION = 'v35';
       const LIB_STORAGE_KEY = 'seojae_library_v2';
       const LEGACY_STORAGE_KEY = 'seojae_novel_studio_v1';
       const NATIVE_BACKUP_FILE = 'seojae_library.json';
@@ -3054,6 +3058,15 @@
         if (window.__seojaePushNativeStatus) window.__seojaePushNativeStatus();
         const root = document.documentElement.style;
         root.setProperty('--editor-font', s.fontFamily);
+        if (s.applyFontToApp) {
+          root.setProperty('--app-font', s.fontFamily);
+          root.setProperty('--app-serif-font', s.fontFamily);
+        } else {
+          root.removeProperty('--app-font');
+          root.removeProperty('--app-serif-font');
+        }
+        const appFontToggle = document.getElementById('toggle-app-font');
+        if (appFontToggle) appFontToggle.checked = !!s.applyFontToApp;
         root.setProperty('--editor-size', s.fontSize + 'px');
         root.setProperty('--editor-line-height', String(s.lineHeight));
         root.setProperty('--editor-para-gap', s.paraGap + 'px');
@@ -4060,6 +4073,11 @@
         document.getElementById('range-font-size').addEventListener('input', e => { lib.settings.fontSize = Number(e.target.value); applyTypographySettings(); persistState(); });
         document.getElementById('range-line-height').addEventListener('input', e => { lib.settings.lineHeight = Number(e.target.value); applyTypographySettings(); persistState(); });
         document.getElementById('range-para-gap').addEventListener('input', e => { lib.settings.paraGap = Number(e.target.value); applyTypographySettings(); persistState(); });
+        document.getElementById('toggle-app-font').addEventListener('change', e => {
+          lib.settings.applyFontToApp = e.target.checked;
+          applyTypographySettings();
+          persistState(true, false);
+        });
         document.getElementById('toggle-indent').addEventListener('change', e => { lib.settings.indent = e.target.checked; applyTypographySettings(); persistState(); });
         document.getElementById('toggle-trim-leading').addEventListener('change', e => { lib.settings.trimLeading = e.target.checked; persistState(); });
         document.getElementById('toggle-collapse-blank').addEventListener('change', e => { lib.settings.collapseBlank = e.target.checked; persistState(); });
@@ -4932,7 +4950,7 @@
                   <span>${escapeHtml(item.date || '')}</span>
                   ${(workLabel || pageLabel) ? `<span style="opacity:0.45;">·</span>` : ''}
                   ${workLabel ? `<span class="tr-work">${escapeHtml(workLabel)}</span>` : ''}
-                  ${pageLabel ? `<span>p. ${escapeHtml(pageLabel)}</span>` : ''}
+                  ${pageLabel ? `<span>${escapeHtml(/(^p\.?\s*|p\.?$|쪽$)/i.test(pageLabel) ? pageLabel : 'p. ' + pageLabel)}</span>` : ''}
                 </div>
                 ${!trBulk.active ? `<button type="button" class="btn" data-tr-del="${item.id}" style="padding:3px 7px;font-size:11px;color:var(--danger,#B91C1C);border-color:transparent;background:transparent;">삭제</button>` : ''}
               </div>
