@@ -592,6 +592,14 @@
     .memo-tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background-color: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
     .memo-body { font-size: 13.5px; line-height: 1.65; color: var(--text-secondary); white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; }
     .memo-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--text-muted); margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .tr-pages-bar { display: flex; align-items: center; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 0 8px; margin-bottom: 6px; scrollbar-width: none; }
+    .tr-pages-bar::-webkit-scrollbar { display: none; }
+    .tr-page-pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background-color: var(--bg-surface); color: var(--text-secondary); font-size: 12.5px; font-weight: 500; white-space: nowrap; flex-shrink: 0; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+    .tr-page-pill:hover { border-color: var(--accent); color: var(--text-primary); }
+    .tr-page-pill.active { background-color: var(--accent); border-color: var(--accent); color: #FFFFFF; font-weight: 600; }
+    .tr-page-count { font-size: 10.5px; opacity: 0.78; font-variant-numeric: tabular-nums; }
+    .tr-page-add { border-style: dashed; color: var(--accent); }
+    .tr-page-manage { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; flex-shrink: 0; }
     .tr-list { display: flex; flex-direction: column; gap: 14px; }
     .tr-card { background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; min-width: 0; }
     .tr-card:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
@@ -1312,7 +1320,7 @@
           <span style="min-width:0;display:flex;flex-direction:column;overflow:hidden;">
             <span style="display:flex;align-items:center;gap:5px;min-width:0;">
               <span id="project-title-display" class="brand-title font-serif">안개 낀 항구의 시계공</span>
-              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v33</span>
+              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v34</span>
             </span>
             <span id="save-status" class="brand-sub hide-xs">자동 저장됨</span>
           </span>
@@ -1637,6 +1645,13 @@
               <button id="btn-new-tr" class="btn btn-accent" style="padding:8px 13px;font-size:13px;">
                 <span class="ico" data-icon="plus"></span> 문장 추가
               </button>
+            </div>
+          </div>
+          <div class="tr-pages-bar" id="tr-pages-bar">
+            <div id="tr-page-tabs" style="display:flex;align-items:center;gap:6px;"></div>
+            <button id="btn-tr-new-page" type="button" class="tr-page-pill tr-page-add">+ 새 페이지</button>
+            <div class="tr-page-manage">
+              <button id="btn-tr-edit-page" type="button" class="btn" style="padding:5px 9px;font-size:11.5px;">페이지 관리</button>
             </div>
           </div>
           <div class="filter-bar">
@@ -2112,9 +2127,15 @@
       </div>
       <div class="modal-body">
         <input type="hidden" id="tr-edit-id" />
-        <div class="field">
-          <label for="tr-date-input">날짜</label>
-          <input id="tr-date-input" type="date" />
+        <div class="tr-form-row" style="grid-template-columns:1fr 1fr;">
+          <div class="field">
+            <label for="tr-page-select">필사노트 페이지</label>
+            <select id="tr-page-select"></select>
+          </div>
+          <div class="field">
+            <label for="tr-date-input">날짜</label>
+            <input id="tr-date-input" type="date" />
+          </div>
         </div>
         <div class="field">
           <label for="tr-sentence-input">문장</label>
@@ -2144,6 +2165,30 @@
         <div style="display:flex;gap:8px;margin-left:auto;">
           <button id="btn-cancel-tr" type="button" class="btn">취소</button>
           <button id="btn-save-tr" type="button" class="btn btn-accent">저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TRANSCRIPTION PAGE MODAL ==================== -->
+  <div id="tr-page-modal" class="modal-backdrop hidden">
+    <div class="modal-card sm">
+      <div class="modal-head">
+        <h3 id="tr-page-modal-title" class="font-serif">새 필사노트 페이지</h3>
+        <button id="btn-close-tr-page-modal" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="tr-page-edit-id" />
+        <div class="field">
+          <label for="tr-page-title-input">페이지 이름</label>
+          <input id="tr-page-title-input" type="text" placeholder="예: 소설 문장, 시·산문, 2026 독서노트" />
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button id="btn-delete-tr-page" type="button" class="btn btn-danger hidden">페이지 삭제</button>
+        <div style="display:flex;gap:8px;margin-left:auto;">
+          <button id="btn-cancel-tr-page" type="button" class="btn">취소</button>
+          <button id="btn-save-tr-page" type="button" class="btn btn-accent">저장</button>
         </div>
       </div>
     </div>
@@ -2199,7 +2244,7 @@
         });
       }
 
-      const APP_WEB_VERSION = 'v33';
+      const APP_WEB_VERSION = 'v34';
       const LIB_STORAGE_KEY = 'seojae_library_v2';
       const LEGACY_STORAGE_KEY = 'seojae_novel_studio_v1';
       const NATIVE_BACKUP_FILE = 'seojae_library.json';
@@ -2353,6 +2398,8 @@
           charSearch: '',
           activeNovelId: sample.id,
           settings: getDefaultSettings(),
+          transcriptionPages: [{ id: 'trp_default', title: '기본 노트', createdAt: Date.now() }],
+          activeTranscriptionPageId: 'trp_default',
           transcriptionNotes: [],
           novels: [sample]
         };
@@ -2391,6 +2438,8 @@
           return {
             ...fallback,
             ...raw,
+            transcriptionPages: Array.isArray(raw.transcriptionPages) && raw.transcriptionPages.length > 0 ? raw.transcriptionPages : [{ id: 'trp_default', title: '기본 노트', createdAt: Date.now() }],
+            activeTranscriptionPageId: raw.activeTranscriptionPageId || 'trp_default',
             transcriptionNotes: Array.isArray(raw.transcriptionNotes) ? raw.transcriptionNotes : [],
             novels: raw.novels.map(n => ({
               ...n,
@@ -4781,8 +4830,61 @@
         document.getElementById('idea-modal').classList.add('hidden');
       }
 
+      function ensureTrPages() {
+        if (!Array.isArray(lib.transcriptionPages) || lib.transcriptionPages.length === 0) {
+          lib.transcriptionPages = [{ id: 'trp_default', title: '기본 노트', createdAt: Date.now() }];
+        }
+        if (!lib.transcriptionPages.some(p => p.id === lib.activeTranscriptionPageId)) {
+          lib.activeTranscriptionPageId = lib.transcriptionPages[0].id;
+        }
+        const fallbackId = lib.transcriptionPages[0].id;
+        ensureTrArray().forEach(n => {
+          if (!n.pageId || !lib.transcriptionPages.some(p => p.id === n.pageId)) {
+            n.pageId = fallbackId;
+          }
+        });
+        return lib.transcriptionPages;
+      }
+
+      function renderTrPagesBar() {
+        const pages = ensureTrPages();
+        const notes = ensureTrArray();
+        const tabsEl = document.getElementById('tr-page-tabs');
+        if (!tabsEl) return;
+        tabsEl.innerHTML = pages.map(p => {
+          const count = notes.filter(n => n.pageId === p.id).length;
+          const active = p.id === lib.activeTranscriptionPageId;
+          return `<button type="button" class="tr-page-pill ${active ? 'active' : ''}" data-tr-switch-page="${p.id}"><span>${escapeHtml(p.title || '이름 없음')}</span><span class="tr-page-count">${count}</span></button>`;
+        }).join('');
+        tabsEl.querySelectorAll('[data-tr-switch-page]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            lib.activeTranscriptionPageId = btn.dataset.trSwitchPage;
+            bulk.transcriptions.ids.clear();
+            bulk.transcriptions.active = false;
+            persistState(false, false);
+            renderTranscriptions();
+          });
+        });
+      }
+
+      function openTrPageModal(pageId = null) {
+        const pages = ensureTrPages();
+        const p = pageId ? pages.find(x => x.id === pageId) : null;
+        document.getElementById('tr-page-modal-title').textContent = p ? '필사노트 페이지 관리' : '새 필사노트 페이지';
+        document.getElementById('tr-page-edit-id').value = p ? p.id : '';
+        document.getElementById('tr-page-title-input').value = p ? (p.title || '') : '';
+        document.getElementById('btn-delete-tr-page').classList.toggle('hidden', !p || pages.length <= 1);
+        document.getElementById('tr-page-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('tr-page-title-input').focus(), 60);
+      }
+
+      function closeTrPageModal() {
+        document.getElementById('tr-page-modal').classList.add('hidden');
+      }
+
       function getFilteredTranscriptions() {
-        const list = ensureTrArray();
+        ensureTrPages();
+        const list = ensureTrArray().filter(n => n.pageId === lib.activeTranscriptionPageId);
         const q = trSearchQuery.trim().toLowerCase();
         const sorted = [...list].sort((a, b) => {
           const dCmp = (b.date || '').localeCompare(a.date || '');
@@ -4803,9 +4905,11 @@
       function renderTranscriptions() {
         const container = document.getElementById('tr-list-container');
         if (!container) return;
+        renderTrPagesBar();
+        const pageTotal = ensureTrArray().filter(n => n.pageId === lib.activeTranscriptionPageId).length;
         const filtered = getFilteredTranscriptions();
         const trBulk = bulk.transcriptions;
-        document.getElementById('tr-count-label').textContent = `총 ${ensureTrArray().length}개` + (trSearchQuery.trim() ? ` (검색 ${filtered.length}개)` : '');
+        document.getElementById('tr-count-label').textContent = `이 페이지 ${pageTotal}개` + (trSearchQuery.trim() ? ` (검색 ${filtered.length}개)` : '');
         document.getElementById('tr-bulk-bar').classList.toggle('hidden', !trBulk.active);
         document.getElementById('btn-tr-select-mode').textContent = trBulk.active ? '완료' : '선택 삭제';
         document.getElementById('tr-bulk-count').textContent = `${trBulk.ids.size}개 선택됨`;
@@ -4843,8 +4947,14 @@
       }
 
       function openTrModal(trId = null) {
+        const pages = ensureTrPages();
         const list = ensureTrArray();
         const item = trId ? list.find(x => x.id === trId) : null;
+        const sel = document.getElementById('tr-page-select');
+        if (sel) {
+          sel.innerHTML = pages.map(p => `<option value="${p.id}">${escapeHtml(p.title || '이름 없음')}</option>`).join('');
+          sel.value = item ? (item.pageId || lib.activeTranscriptionPageId) : lib.activeTranscriptionPageId;
+        }
         document.getElementById('tr-modal-title').textContent = item ? '필사 문장 수정' : '필사 문장 추가';
         document.getElementById('tr-edit-id').value = item ? item.id : '';
         document.getElementById('tr-date-input').value = item ? (item.date || todayYMD()) : todayYMD();
@@ -4996,6 +5106,49 @@
           }
         });
 
+        // Transcription pages
+        document.getElementById('btn-tr-new-page').addEventListener('click', () => openTrPageModal(null));
+        document.getElementById('btn-tr-edit-page').addEventListener('click', () => {
+          ensureTrPages();
+          openTrPageModal(lib.activeTranscriptionPageId);
+        });
+        document.getElementById('btn-close-tr-page-modal').addEventListener('click', closeTrPageModal);
+        document.getElementById('btn-cancel-tr-page').addEventListener('click', closeTrPageModal);
+        document.getElementById('tr-page-modal').addEventListener('click', e => { if (e.target.id === 'tr-page-modal') closeTrPageModal(); });
+        document.getElementById('btn-save-tr-page').addEventListener('click', () => {
+          const id = document.getElementById('tr-page-edit-id').value;
+          const title = document.getElementById('tr-page-title-input').value.trim();
+          if (!title) { showToast('페이지 이름을 입력해주세요'); return; }
+          const pages = ensureTrPages();
+          if (id) {
+            const p = pages.find(x => x.id === id);
+            if (p) p.title = title;
+          } else {
+            const newId = uid('trp');
+            pages.push({ id: newId, title, createdAt: Date.now() });
+            lib.activeTranscriptionPageId = newId;
+          }
+          persistState(true); closeTrPageModal(); renderTranscriptions();
+          showToast(id ? '페이지 이름이 변경되었습니다' : '새 필사노트 페이지가 추가되었습니다');
+        });
+        document.getElementById('btn-delete-tr-page').addEventListener('click', () => {
+          const id = document.getElementById('tr-page-edit-id').value;
+          const pages = ensureTrPages();
+          if (!id || pages.length <= 1) return;
+          const p = pages.find(x => x.id === id);
+          const count = ensureTrArray().filter(n => n.pageId === id).length;
+          const msg = count > 0
+            ? `'${p ? p.title : ''}' 페이지와 안의 문장 ${count}개를 모두 삭제할까요?`
+            : `'${p ? p.title : ''}' 페이지를 삭제할까요?`;
+          openConfirm('필사노트 페이지 삭제', msg, () => {
+            lib.transcriptionPages = pages.filter(x => x.id !== id);
+            lib.transcriptionNotes = ensureTrArray().filter(n => n.pageId !== id);
+            lib.activeTranscriptionPageId = lib.transcriptionPages[0].id;
+            persistState(true); closeTrPageModal(); renderTranscriptions();
+            showToast('페이지가 삭제되었습니다');
+          });
+        });
+
         // Transcription notes
         document.getElementById('btn-new-tr').addEventListener('click', () => openTrModal());
         document.getElementById('btn-close-tr-modal').addEventListener('click', closeTrModal);
@@ -5028,6 +5181,9 @@
         });
         document.getElementById('btn-save-tr').addEventListener('click', () => {
           const id = document.getElementById('tr-edit-id').value;
+          ensureTrPages();
+          const selEl = document.getElementById('tr-page-select');
+          const pageId = (selEl && selEl.value) ? selEl.value : lib.activeTranscriptionPageId;
           const date = document.getElementById('tr-date-input').value || todayYMD();
           const sentence = document.getElementById('tr-sentence-input').value.trim();
           const workTitle = document.getElementById('tr-work-input').value.trim();
@@ -5039,10 +5195,11 @@
           const now = Date.now();
           if (id) {
             const idx = list.findIndex(x => x.id === id);
-            if (idx >= 0) list[idx] = { ...list[idx], date, sentence, workTitle, page, reason, takeaway, updatedAt: now };
+            if (idx >= 0) list[idx] = { ...list[idx], pageId, date, sentence, workTitle, page, reason, takeaway, updatedAt: now };
           } else {
-            list.unshift({ id: uid('tr'), date, sentence, workTitle, page, reason, takeaway, createdAt: now, updatedAt: now });
+            list.unshift({ id: uid('tr'), pageId, date, sentence, workTitle, page, reason, takeaway, createdAt: now, updatedAt: now });
           }
+          lib.activeTranscriptionPageId = pageId;
           persistState(true); closeTrModal(); renderTranscriptions();
           showToast(id ? '필사 문장이 수정되었습니다' : '필사 문장이 저장되었습니다');
         });
