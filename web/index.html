@@ -161,13 +161,13 @@
       padding-top: env(safe-area-inset-top, 0px);
       padding-left: calc(14px + env(safe-area-inset-left, 0px));
       padding-right: calc(14px + env(safe-area-inset-right, 0px));
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
       z-index: 30;
     }
-    .topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; justify-self: start; max-width: 100%; overflow: hidden; }
     .brand-btn {
       display: flex;
       align-items: center;
@@ -198,7 +198,7 @@
       text-overflow: ellipsis;
       max-width: 175px;
     }
-    .brand-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .nav-tabs {
       display: flex;
@@ -225,7 +225,7 @@
     .tab-btn:hover { color: var(--text-primary); }
     .tab-btn.active { background-color: var(--accent-soft); color: var(--accent); font-weight: 600; }
 
-    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; justify-self: end; }
 
     /* Buttons */
     .btn {
@@ -1079,6 +1079,8 @@
     @media (max-width: 680px) {
       .hide-xs { display: none !important; }
       .topbar {
+        display: flex;
+        justify-content: space-between;
         flex-wrap: wrap;
         row-gap: 6px;
         column-gap: 6px;
