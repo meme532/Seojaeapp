@@ -563,10 +563,57 @@
     .segmented { display: inline-flex; padding: 3px; border-radius: 9px; background-color: var(--bg-panel); border: 1px solid var(--border); }
     .seg-btn { padding: 5px 11px; border-radius: 7px; font-size: 12px; color: var(--text-secondary); }
     .seg-btn.active { background-color: var(--bg-surface); color: var(--text-primary); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
-    .logline-bar { background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .logline-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent); flex-shrink: 0; }
-    .logline-input { flex: 1; min-width: 200px; background: transparent; border: none; border-bottom: 1px solid transparent; outline: none; font-size: 14px; padding: 2px 0; }
+    .logline-bar { background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; display: flex; align-items: flex-start; gap: 12px; flex-wrap: nowrap; }
+    .logline-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent); flex-shrink: 0; padding-top: 3px; }
+    .logline-input { flex: 1; min-width: 0; width: 100%; background: transparent; border: none; border-bottom: 1px solid transparent; outline: none; font-size: 14px; line-height: 1.55; padding: 2px 0; resize: none; overflow: hidden; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; min-height: 24px; color: var(--text-primary); display: block; }
     .logline-input:focus { border-bottom-color: var(--accent); }
+
+    /* Idea notes & Transcription notes */
+    .tr-nav-btn { padding: 7px 11px; font-size: 12.5px; gap: 5px; }
+    .tr-nav-btn.active { background-color: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+    .memo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .memo-card { background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s; position: relative; min-width: 0; }
+    .memo-card:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    .memo-card.bulk-selected { border-color: var(--accent); background-color: var(--accent-soft); }
+    .memo-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .memo-card-title { font-size: 15px; font-weight: 700; color: var(--text-primary); line-height: 1.4; word-break: keep-all; overflow-wrap: break-word; min-width: 0; }
+    .memo-tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background-color: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+    .memo-body { font-size: 13.5px; line-height: 1.65; color: var(--text-secondary); white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; }
+    .memo-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--text-muted); margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .tr-list { display: flex; flex-direction: column; gap: 14px; }
+    .tr-card { background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; min-width: 0; }
+    .tr-card:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .tr-card.bulk-selected { border-color: var(--accent); background-color: var(--accent-soft); }
+    .tr-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); }
+    .tr-source-chip { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tr-work { font-weight: 600; color: var(--text-primary); }
+    .tr-quote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--accent); background-color: var(--bg-elevated); border-radius: 0 10px 10px 0; font-size: 15.5px; line-height: 1.75; color: var(--text-primary); white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; }
+    .tr-notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .tr-note-box { background-color: var(--bg-app); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+    .tr-note-label { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .tr-note-text { font-size: 13px; line-height: 1.6; color: var(--text-secondary); white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; }
+    .tr-form-row { display: grid; grid-template-columns: 1fr 120px; gap: 10px; }
+    .memo-empty { background-color: var(--bg-surface); border: 1px dashed var(--border); border-radius: 14px; padding: 40px 20px; text-align: center; color: var(--text-muted); font-size: 13.5px; line-height: 1.6; }
+    .idea-ref-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .idea-ref-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; font-size: 11px; border: 1px solid var(--border); background-color: var(--bg-app); color: var(--text-secondary); cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .idea-ref-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .idea-ref-dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+    .linked-ideas-section { border-top: 1px dashed var(--border); padding-top: 12px; margin-top: 6px; display: flex; flex-direction: column; gap: 8px; }
+    .linked-ideas-title { font-size: 12px; font-weight: 700; color: var(--accent); display: inline-flex; align-items: center; gap: 5px; }
+    .linked-ideas-list { display: flex; flex-direction: column; gap: 6px; }
+    .linked-idea-item { background-color: var(--bg-app); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; text-align: left; width: 100%; transition: border-color 0.15s; }
+    .linked-idea-item:hover { border-color: var(--accent); }
+    .linked-idea-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .linked-idea-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .linked-idea-body { font-size: 12px; line-height: 1.5; color: var(--text-secondary); white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; }
+    .chapter-ideas-drawer { background-color: var(--bg-app); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .chapter-ideas-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 16px; background: transparent; border: none; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .chapter-ideas-toggle:hover { background-color: var(--bg-elevated); color: var(--text-primary); }
+    .chapter-ideas-toggle-left { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); }
+    .chapter-ideas-panel { padding: 4px 16px 12px; max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .chapter-ideas-panel .linked-idea-item { background-color: var(--bg-surface); }
+    #idea-modal { z-index: 1200; }
+    @media print { .chapter-ideas-drawer { display: none !important; } }
     .plot-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
     .plot-column { background-color: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 240px; transition: background-color 0.15s, border-color 0.15s; }
     .plot-column.drag-over { background-color: var(--accent-soft); border-color: var(--accent); }
@@ -1041,7 +1088,8 @@
       .topbar-right { flex-shrink: 0; display: flex; align-items: center; gap: 4px; }
       .brand-btn { padding: 3px 4px; gap: 6px; }
       .brand-mark { width: 28px; height: 28px; border-radius: 8px; }
-      .brand-title { max-width: calc(100vw - 175px); font-size: 14px; }
+      .brand-title { max-width: calc(100vw - 230px); font-size: 14px; }
+      .tr-nav-btn { padding: 6px 8px; font-size: 11.5px; gap: 3px; }
       .nav-tabs {
         order: 3;
         width: 100%;
@@ -1052,9 +1100,16 @@
       .tab-btn {
         flex: 1 1 0;
         justify-content: center;
-        padding: 7px 6px;
-        font-size: 12.5px;
+        padding: 7px 3px;
+        font-size: 11.5px;
+        gap: 3px;
+        white-space: nowrap;
       }
+      .logline-bar { flex-direction: column; align-items: stretch; gap: 6px; padding: 12px 14px; }
+      .logline-label { padding-top: 0; }
+      .tr-form-row { grid-template-columns: 1fr 96px; }
+      .memo-grid { grid-template-columns: 1fr; }
+      .tr-card { padding: 14px 15px; }
 
       .editor-toolbar {
         padding: 7px 10px;
@@ -1232,9 +1287,17 @@
           <span class="ico ico-sm" data-icon="layers"></span>
           <span>플롯</span>
         </button>
+        <button data-tab="ideas" class="tab-btn">
+          <span class="ico ico-sm" data-icon="lightbulb"></span>
+          <span>아이디어</span>
+        </button>
       </nav>
 
       <div class="topbar-right">
+        <button id="btn-open-transcription" class="btn btn-elevated tr-nav-btn" title="필사노트 (인상 깊은 문장 모음)">
+          <span class="ico ico-sm" data-icon="book-open"></span>
+          <span>필사노트</span>
+        </button>
         <button id="btn-toggle-type-popover" class="btn btn-elevated" title="글꼴 및 서식 설정">
           <span class="font-serif" style="font-weight:700;font-size:14px;line-height:1;">가</span>
           <span class="hide-xs">글꼴·서식</span>
@@ -1348,6 +1411,20 @@
             </div>
           </div>
 
+          <div id="chapter-ideas-drawer" class="chapter-ideas-drawer hidden">
+            <button id="btn-toggle-chapter-ideas" type="button" class="chapter-ideas-toggle" aria-expanded="false">
+              <span class="chapter-ideas-toggle-left">
+                <span class="ico ico-xs" data-icon="lightbulb"></span>
+                <span id="chapter-ideas-toggle-label">연결된 아이디어 0개</span>
+              </span>
+              <span id="chapter-ideas-toggle-state" style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--text-muted);">
+                <span>펼치기</span>
+                <span class="ico ico-xs" data-icon="chevron-down"></span>
+              </span>
+            </button>
+            <div id="chapter-ideas-panel" class="chapter-ideas-panel hidden"></div>
+          </div>
+
           <div class="manuscript-scroll">
             <article class="manuscript-sheet">
               <div class="sheet-meta">
@@ -1446,7 +1523,7 @@
           </div>
           <div class="logline-bar">
             <div class="logline-label"><span class="ico" data-icon="compass"></span> 핵심 로그라인</div>
-            <input id="story-logline-input" type="text" placeholder="이 이야기가 무엇에 관한 이야기인지 한 문장으로 적어보세요." class="logline-input font-serif" />
+            <textarea id="story-logline-input" rows="1" placeholder="이 이야기가 무엇에 관한 이야기인지 한 문장으로 적어보세요." class="logline-input font-serif"></textarea>
           </div>
           <div id="plot-act-filters" class="filter-pills">
             <button data-plot-filter="all" class="btn btn-soft plot-filter-btn">전체</button>
@@ -1465,6 +1542,74 @@
           </div>
           <div id="plot-list-container" class="seq-list"></div>
           <div id="plot-board-container" class="plot-board hidden"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: IDEAS (PER NOVEL) ==================== -->
+      <section id="view-ideas" class="view-section view-scroll hidden">
+        <div class="container-xl">
+          <div class="page-header">
+            <div>
+              <h1 class="font-serif">아이디어 노트</h1>
+              <p>이 작품에 떠오른 생각, 대사 조각, 설정 아이디어를 가볍게 메모하세요.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button id="btn-idea-select-mode" class="btn" style="padding:8px 11px;font-size:12px;">선택 삭제</button>
+              <button id="btn-new-idea" class="btn btn-accent" style="padding:8px 13px;font-size:13px;">
+                <span class="ico" data-icon="plus"></span> 아이디어 추가
+              </button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <div style="font-size:12.5px;color:var(--text-muted);" id="idea-count-label">총 0개</div>
+            <div class="search-box">
+              <span class="ico ico-sm" data-icon="search"></span>
+              <input id="idea-search-input" type="text" placeholder="제목, 태그, 내용 검색..." class="search-input" />
+            </div>
+          </div>
+          <div id="idea-bulk-bar" class="bulk-bar hidden">
+            <span id="idea-bulk-count" style="font-weight:600;color:var(--accent);">0개 선택됨</span>
+            <div style="display:flex;gap:6px;">
+              <button id="btn-idea-select-all" type="button" class="btn">전체 선택</button>
+              <button id="btn-idea-unselect-all" type="button" class="btn">해제</button>
+              <button id="btn-idea-delete-bulk" type="button" class="btn btn-danger-solid">선택 삭제</button>
+            </div>
+          </div>
+          <div id="idea-list-container" class="memo-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== GLOBAL: TRANSCRIPTION NOTES ==================== -->
+      <section id="view-transcription" class="view-section view-scroll hidden">
+        <div class="container-xl">
+          <div class="page-header">
+            <div>
+              <h1 class="font-serif">필사노트</h1>
+              <p>작품과 별개로 인상 깊었던 문장과 배울 점을 모아두는 개인 기록 공간입니다.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button id="btn-tr-select-mode" class="btn" style="padding:8px 11px;font-size:12px;">선택 삭제</button>
+              <button id="btn-new-tr" class="btn btn-accent" style="padding:8px 13px;font-size:13px;">
+                <span class="ico" data-icon="plus"></span> 문장 추가
+              </button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <div style="font-size:12.5px;color:var(--text-muted);" id="tr-count-label">총 0개</div>
+            <div class="search-box">
+              <span class="ico ico-sm" data-icon="search"></span>
+              <input id="tr-search-input" type="text" placeholder="문장, 작품명, 이유, 배울 점 검색..." class="search-input" />
+            </div>
+          </div>
+          <div id="tr-bulk-bar" class="bulk-bar hidden">
+            <span id="tr-bulk-count" style="font-weight:600;color:var(--accent);">0개 선택됨</span>
+            <div style="display:flex;gap:6px;">
+              <button id="btn-tr-select-all" type="button" class="btn">전체 선택</button>
+              <button id="btn-tr-unselect-all" type="button" class="btn">해제</button>
+              <button id="btn-tr-delete-bulk" type="button" class="btn btn-danger-solid">선택 삭제</button>
+            </div>
+          </div>
+          <div id="tr-list-container" class="tr-list"></div>
         </div>
       </section>
 
@@ -1616,6 +1761,7 @@
           <div class="field"><label>대표 대사 / 말투 특징</label><textarea id="char-speech" rows="2" placeholder='예: "시간은 거짓말을 하지 않아요."'></textarea></div>
           <div class="field"><label>주요 관계 메모</label><textarea id="char-relations" rows="2" placeholder="다른 캐릭터와의 관계나 감정선"></textarea></div>
         </div>
+        <div id="char-linked-ideas" class="linked-ideas-section hidden"></div>
       </div>
       <div class="modal-foot">
         <button id="btn-delete-char" class="btn btn-danger-ghost hidden">캐릭터 삭제</button>
@@ -1659,6 +1805,7 @@
         <div class="field"><label>연결할 회차</label><select id="plot-chapter"><option value="">연결 안 함</option></select></div>
         <div class="field"><label>장면 요약 / 핵심 사건</label><textarea id="plot-summary" rows="4" placeholder="이 장면에서 일어나는 핵심 갈등, 복선, 감정 변화를 적어두세요."></textarea></div>
         <div class="field"><label>등장 캐릭터</label><div id="plot-char-chips" class="chip-group"></div></div>
+        <div id="plot-linked-ideas" class="linked-ideas-section hidden"></div>
       </div>
       <div class="modal-foot">
         <button id="btn-delete-plot" class="btn btn-danger-ghost hidden">장면 삭제</button>
@@ -1867,6 +2014,96 @@
   <!-- PRINT ONLY CONTAINER -->
   <div id="print-area"></div>
 
+  <!-- ==================== IDEA MODAL ==================== -->
+  <div id="idea-modal" class="modal-backdrop hidden">
+    <div class="modal-card md">
+      <div class="modal-head">
+        <h3 id="idea-modal-title" class="font-serif">아이디어 추가</h3>
+        <button id="btn-close-idea-modal" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="idea-edit-id" />
+        <div class="field">
+          <label for="idea-title-input">제목 (선택)</label>
+          <input id="idea-title-input" type="text" placeholder="예: 3화 엔딩 반전 대사" />
+        </div>
+        <div class="field">
+          <label for="idea-tag-input">태그 (선택)</label>
+          <input id="idea-tag-input" type="text" placeholder="예: 대사, 복선, 설정, 장면" />
+        </div>
+        <div class="field">
+          <label for="idea-content-input">내용</label>
+          <textarea id="idea-content-input" rows="6" placeholder="갑자기 떠오른 생각이나 장면을 자유롭게 적어두세요."></textarea>
+        </div>
+        <div class="field">
+          <label>관련 캐릭터</label>
+          <div id="idea-char-chips" class="chip-group"></div>
+        </div>
+        <div class="field">
+          <label>해당되는 화</label>
+          <div id="idea-chapter-chips" class="chip-group"></div>
+        </div>
+        <div class="field">
+          <label>해당되는 플롯</label>
+          <div id="idea-plot-chips" class="chip-group"></div>
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button id="btn-delete-idea" type="button" class="btn btn-danger hidden">삭제</button>
+        <div style="display:flex;gap:8px;margin-left:auto;">
+          <button id="btn-cancel-idea" type="button" class="btn">취소</button>
+          <button id="btn-save-idea" type="button" class="btn btn-accent">저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TRANSCRIPTION MODAL ==================== -->
+  <div id="tr-modal" class="modal-backdrop hidden">
+    <div class="modal-card md" style="max-width:560px;">
+      <div class="modal-head">
+        <h3 id="tr-modal-title" class="font-serif">필사 문장 추가</h3>
+        <button id="btn-close-tr-modal" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="tr-edit-id" />
+        <div class="field">
+          <label for="tr-date-input">날짜</label>
+          <input id="tr-date-input" type="date" />
+        </div>
+        <div class="field">
+          <label for="tr-sentence-input">문장</label>
+          <textarea id="tr-sentence-input" rows="3" class="font-serif" placeholder="인상 깊었던 문장을 그대로 옮겨 적어보세요."></textarea>
+        </div>
+        <div class="tr-form-row">
+          <div class="field">
+            <label for="tr-work-input">작품 이름</label>
+            <input id="tr-work-input" type="text" placeholder="예: 채식주의자" />
+          </div>
+          <div class="field">
+            <label for="tr-page-input">페이지 수</label>
+            <input id="tr-page-input" type="text" inputmode="numeric" placeholder="예: 42" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="tr-reason-input">이 문장이 인상 깊었던 이유</label>
+          <textarea id="tr-reason-input" rows="3" placeholder="어떤 감정이나 리듬, 시선이 좋았는지 적어보세요."></textarea>
+        </div>
+        <div class="field">
+          <label for="tr-takeaway-input">배울 점</label>
+          <textarea id="tr-takeaway-input" rows="3" placeholder="내 글에 어떻게 적용할 수 있을지 정리해보세요."></textarea>
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button id="btn-delete-tr" type="button" class="btn btn-danger hidden">삭제</button>
+        <div style="display:flex;gap:8px;margin-left:auto;">
+          <button id="btn-cancel-tr" type="button" class="btn">취소</button>
+          <button id="btn-save-tr" type="button" class="btn btn-accent">저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toast" class="toast hidden">
     <span class="ico ico-sm" data-icon="check" style="color:#FBBF24;"></span>
@@ -1904,7 +2141,9 @@
         'file-plus': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/>',
         'folder-open': '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
         'check': '<path d="M20 6 9 17l-5-5"/>',
-        'printer': '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>'
+        'printer': '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
+        'lightbulb': '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+        'book-open': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'
       };
 
       function svgIcon(name) { return `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`; }
@@ -2068,6 +2307,7 @@
           charSearch: '',
           activeNovelId: sample.id,
           settings: getDefaultSettings(),
+          transcriptionNotes: [],
           novels: [sample]
         };
       }
@@ -2105,6 +2345,16 @@
           return {
             ...fallback,
             ...raw,
+            transcriptionNotes: Array.isArray(raw.transcriptionNotes) ? raw.transcriptionNotes : [],
+            novels: raw.novels.map(n => ({
+              ...n,
+              ideas: Array.isArray(n.ideas) ? n.ideas.map(i => ({
+                ...i,
+                relatedCharIds: Array.isArray(i.relatedCharIds) ? i.relatedCharIds : [],
+                relatedChapterIds: Array.isArray(i.relatedChapterIds) ? i.relatedChapterIds : [],
+                relatedPlotIds: Array.isArray(i.relatedPlotIds) ? i.relatedPlotIds : []
+              })) : []
+            })),
             settings: { ...getDefaultSettings(), ...(raw.settings || {}) },
             activeNovelId: raw.novels.some(n => n.id === raw.activeNovelId) ? raw.activeNovelId : raw.novels[0].id
           };
@@ -2145,6 +2395,8 @@
         chapters: { active: false, ids: new Set() },
         characters: { active: false, ids: new Set() },
         plots: { active: false, ids: new Set() },
+        ideas: { active: false, ids: new Set() },
+        transcriptions: { active: false, ids: new Set() },
         novels: { active: false, ids: new Set() }
       };
 
@@ -2824,22 +3076,38 @@
         document.getElementById('manuscript-editor').innerHTML = textToParagraphHtml(ch.content || '');
         refreshEmptyLineClasses();
         updateStats();
+        renderChapterIdeasDrawer();
+      }
+
+      function autoResizeLogline() {
+        const el = document.getElementById('story-logline-input');
+        if (!el) return;
+        el.style.height = 'auto';
+        el.style.height = Math.max(24, el.scrollHeight) + 'px';
       }
 
       function switchTab(tab, skipEditFlag = false) {
+        const valid = ['write', 'characters', 'plot', 'ideas', 'transcription'];
+        if (!valid.includes(tab)) tab = 'write';
         lib.activeTab = tab;
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+        const trBtn = document.getElementById('btn-open-transcription');
+        if (trBtn) trBtn.classList.toggle('active', tab === 'transcription');
         document.getElementById('view-write').classList.toggle('hidden', tab !== 'write');
         document.getElementById('view-characters').classList.toggle('hidden', tab !== 'characters');
         document.getElementById('view-plot').classList.toggle('hidden', tab !== 'plot');
+        document.getElementById('view-ideas').classList.toggle('hidden', tab !== 'ideas');
+        document.getElementById('view-transcription').classList.toggle('hidden', tab !== 'transcription');
         const sbToggleBtn = document.getElementById('btn-toggle-sidebar');
         if (sbToggleBtn) {
           sbToggleBtn.style.visibility = (tab === 'write') ? 'visible' : 'hidden';
           sbToggleBtn.style.pointerEvents = (tab === 'write') ? 'auto' : 'none';
         }
         if (tab === 'characters') renderCharacters();
-        if (tab === 'plot') renderPlot();
-        if (tab === 'write') { renderChapterList(); updateStats(); }
+        if (tab === 'plot') { renderPlot(); requestAnimationFrame(autoResizeLogline); }
+        if (tab === 'ideas') renderIdeas();
+        if (tab === 'transcription') renderTranscriptions();
+        if (tab === 'write') { renderChapterList(); updateStats(); renderChapterIdeasDrawer(); }
         if (window.__seojaePushNativeStatus) window.__seojaePushNativeStatus();
         persistState(false, !skipEditFlag);
       }
@@ -2993,6 +3261,7 @@
           selectedCharColor = hex;
           renderColorDots('char-color-picker', selectedCharColor, arguments.callee);
         });
+        renderLinkedIdeasInContainer('char-linked-ideas', existing ? getIdeasForChar(nv, existing.id) : []);
         document.getElementById('btn-delete-char').classList.toggle('hidden', !existing);
         document.getElementById('char-modal').classList.remove('hidden');
       }
@@ -3036,6 +3305,7 @@
         const nv = getActiveNovel();
         if (!nv) return;
         document.getElementById('story-logline-input').value = nv.logline || '';
+        autoResizeLogline();
         const isBoard = lib.plotView === 'board';
         const actFilter = lib.plotFilterAct || 'all';
         document.getElementById('btn-plot-view-board').classList.toggle('active', isBoard);
@@ -3223,6 +3493,7 @@
             });
           });
         }
+        renderLinkedIdeasInContainer('plot-linked-ideas', existing ? getIdeasForPlot(nv, existing.id) : []);
         document.getElementById('btn-delete-plot').classList.toggle('hidden', !existing);
         document.getElementById('plot-modal').classList.remove('hidden');
       }
@@ -3551,7 +3822,7 @@
         if (sbEl && typeof MutationObserver !== 'undefined') {
           new MutationObserver(() => syncSidebarBackdrop()).observe(sbEl, { attributes: true, attributeFilter: ['class'] });
         }
-        window.addEventListener('resize', syncSidebarBackdrop);
+        window.addEventListener('resize', () => { syncSidebarBackdrop(); autoResizeLogline(); });
         syncSidebarBackdrop();
 
         document.getElementById('btn-focus-mode').addEventListener('click', () => {
@@ -3920,6 +4191,7 @@
           });
         });
         document.getElementById('story-logline-input').addEventListener('input', e => {
+          autoResizeLogline();
           const nv = getActiveNovel();
           if (nv) { nv.logline = e.target.value; touchNovel(); persistState(); }
         });
@@ -4207,6 +4479,544 @@
         });
       }
 
+      // ---- IDEA NOTES (PER NOVEL) & TRANSCRIPTION NOTES (GLOBAL) ----
+      let ideaSearchQuery = '';
+      let trSearchQuery = '';
+
+      function todayYMD() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function formatMemoDate(ts) {
+        if (!ts) return '';
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return '';
+        return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function ensureIdeasArray(nv) {
+        if (!nv) return [];
+        if (!Array.isArray(nv.ideas)) nv.ideas = [];
+        return nv.ideas;
+      }
+
+      function ensureTrArray() {
+        if (!Array.isArray(lib.transcriptionNotes)) lib.transcriptionNotes = [];
+        return lib.transcriptionNotes;
+      }
+
+      function getFilteredIdeas(nv) {
+        const list = ensureIdeasArray(nv);
+        const q = ideaSearchQuery.trim().toLowerCase();
+        const sorted = [...list].sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+        if (!q) return sorted;
+        return sorted.filter(item =>
+          (item.title || '').toLowerCase().includes(q) ||
+          (item.tag || '').toLowerCase().includes(q) ||
+          (item.content || '').toLowerCase().includes(q)
+        );
+      }
+
+      let ideaSelectedChars = new Set();
+      let ideaSelectedChapters = new Set();
+      let ideaSelectedPlots = new Set();
+
+      function getIdeasForChar(nv, charId) {
+        return ensureIdeasArray(nv).filter(i => Array.isArray(i.relatedCharIds) && i.relatedCharIds.includes(charId));
+      }
+      function getIdeasForChapter(nv, chId) {
+        return ensureIdeasArray(nv).filter(i => Array.isArray(i.relatedChapterIds) && i.relatedChapterIds.includes(chId));
+      }
+      function getIdeasForPlot(nv, plotId) {
+        return ensureIdeasArray(nv).filter(i => Array.isArray(i.relatedPlotIds) && i.relatedPlotIds.includes(plotId));
+      }
+
+      function renderLinkedIdeaItemsHtml(ideas) {
+        return ideas.map(item => {
+          const title = (item.title || '').trim() || '제목 없음';
+          const tagHtml = (item.tag || '').trim() ? `<span class="memo-tag">${escapeHtml(item.tag.trim())}</span>` : '';
+          const body = (item.content || '').trim();
+          return `
+            <button type="button" class="linked-idea-item" data-open-linked-idea="${item.id}">
+              <div class="linked-idea-head">
+                <span class="linked-idea-name">${escapeHtml(title)}</span>
+                ${tagHtml}
+              </div>
+              ${body ? `<div class="linked-idea-body">${escapeHtml(body)}</div>` : ''}
+            </button>`;
+        }).join('');
+      }
+
+      function renderLinkedIdeasInContainer(containerId, ideas) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        if (!ideas || ideas.length === 0) {
+          el.classList.add('hidden');
+          el.innerHTML = '';
+          return;
+        }
+        el.classList.remove('hidden');
+        el.innerHTML = `
+          <div class="linked-ideas-title">
+            <span class="ico ico-xs" data-icon="lightbulb"></span>
+            <span>연결된 아이디어 노트 (${ideas.length}개)</span>
+          </div>
+          <div class="linked-ideas-list">${renderLinkedIdeaItemsHtml(ideas)}</div>`;
+        renderIcons(el);
+        el.querySelectorAll('[data-open-linked-idea]').forEach(btn => {
+          btn.addEventListener('click', () => openIdeaModal(btn.dataset.openLinkedIdea));
+        });
+      }
+
+      function renderChapterIdeasDrawer() {
+        const drawer = document.getElementById('chapter-ideas-drawer');
+        const toggleBtn = document.getElementById('btn-toggle-chapter-ideas');
+        const label = document.getElementById('chapter-ideas-toggle-label');
+        const stateEl = document.getElementById('chapter-ideas-toggle-state');
+        const panel = document.getElementById('chapter-ideas-panel');
+        if (!drawer || !panel || !toggleBtn) return;
+        const nv = getActiveNovel();
+        const ch = getActiveChapter();
+        const ideas = (nv && ch) ? getIdeasForChapter(nv, ch.id) : [];
+        if (ideas.length === 0) {
+          drawer.classList.add('hidden');
+          panel.classList.add('hidden');
+          panel.innerHTML = '';
+          return;
+        }
+        drawer.classList.remove('hidden');
+        const isOpen = !!lib.showChapterIdeas;
+        label.textContent = `연결된 아이디어 ${ideas.length}개`;
+        toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        stateEl.innerHTML = `<span>${isOpen ? '접기' : '펼치기'}</span><span class="ico ico-xs" data-icon="${isOpen ? 'chevron-up' : 'chevron-down'}"></span>`;
+        renderIcons(stateEl);
+        panel.classList.toggle('hidden', !isOpen);
+        if (isOpen) {
+          panel.innerHTML = renderLinkedIdeaItemsHtml(ideas);
+          panel.querySelectorAll('[data-open-linked-idea]').forEach(btn => {
+            btn.addEventListener('click', () => openIdeaModal(btn.dataset.openLinkedIdea));
+          });
+        }
+      }
+
+      function renderIdeaRefChipsHtml(nv, item) {
+        const chips = [];
+        (item.relatedCharIds || []).forEach(cid => {
+          const c = (nv.characters || []).find(x => x.id === cid);
+          if (!c) return;
+          chips.push(`<button type="button" class="idea-ref-chip" data-idea-jump-char="${c.id}" title="캐릭터 보기"><span class="idea-ref-dot" style="background-color:${c.color || PALETTE[0]};"></span>${escapeHtml(c.name)}</button>`);
+        });
+        (item.relatedChapterIds || []).forEach(chid => {
+          const idx = (nv.chapters || []).findIndex(x => x.id === chid);
+          if (idx < 0) return;
+          chips.push(`<button type="button" class="idea-ref-chip" data-idea-jump-ch="${chid}" title="해당 화로 이동">${idx + 1}화</button>`);
+        });
+        (item.relatedPlotIds || []).forEach(pid => {
+          const p = (nv.plots || []).find(x => x.id === pid);
+          if (!p) return;
+          chips.push(`<button type="button" class="idea-ref-chip" data-idea-jump-plot="${p.id}" title="플롯 보기">플롯 · ${escapeHtml(p.title)}</button>`);
+        });
+        return chips.length ? `<div class="idea-ref-chips">${chips.join('')}</div>` : '';
+      }
+
+      function renderIdeas() {
+        const nv = getActiveNovel();
+        const container = document.getElementById('idea-list-container');
+        if (!container || !nv) return;
+        const filtered = getFilteredIdeas(nv);
+        const idBulk = bulk.ideas;
+        document.getElementById('idea-count-label').textContent = `총 ${ensureIdeasArray(nv).length}개` + (ideaSearchQuery.trim() ? ` (검색 ${filtered.length}개)` : '');
+        document.getElementById('idea-bulk-bar').classList.toggle('hidden', !idBulk.active);
+        document.getElementById('btn-idea-select-mode').textContent = idBulk.active ? '완료' : '선택 삭제';
+        document.getElementById('idea-bulk-count').textContent = `${idBulk.ids.size}개 선택됨`;
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="memo-empty" style="grid-column:1/-1;">${ideaSearchQuery.trim() ? '검색 결과가 없습니다.' : '등록된 아이디어가 없습니다.<br/>오른쪽 위 <strong>아이디어 추가</strong> 버튼으로 가볍게 메모해보세요.'}</div>`;
+          return;
+        }
+        container.innerHTML = filtered.map(item => {
+          const checked = idBulk.ids.has(item.id);
+          const title = (item.title || '').trim() || '제목 없음';
+          const tagHtml = (item.tag || '').trim() ? `<span class="memo-tag">${escapeHtml(item.tag.trim())}</span>` : '';
+          const refHtml = renderIdeaRefChipsHtml(nv, item);
+          return `
+            <article class="memo-card ${idBulk.active && checked ? 'bulk-selected' : ''}" data-idea-id="${item.id}">
+              <div class="memo-card-head">
+                <div style="display:flex;align-items:flex-start;gap:8px;min-width:0;">
+                  ${idBulk.active ? `<input type="checkbox" class="bulk-check" data-idea-check="${item.id}" ${checked ? 'checked' : ''} style="margin-top:3px;flex-shrink:0;" />` : ''}
+                  <div class="memo-card-title">${escapeHtml(title)}</div>
+                </div>
+                ${tagHtml}
+              </div>
+              <div class="memo-body">${escapeHtml(item.content || '')}</div>
+              ${refHtml}
+              <div class="memo-meta">
+                <span>${formatMemoDate(item.updatedAt || item.createdAt)}</span>
+                ${!idBulk.active ? `<button type="button" class="btn" data-idea-del="${item.id}" style="padding:3px 7px;font-size:11px;color:var(--danger,#B91C1C);border-color:transparent;background:transparent;">삭제</button>` : ''}
+              </div>
+            </article>`;
+        }).join('');
+      }
+
+      function renderIdeaLinkChipGroup(containerId, items, selectedSet, getLabel, getColor) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        if (!items || items.length === 0) {
+          el.innerHTML = `<span style="font-size:11px;color:var(--text-muted);">등록된 항목이 없습니다.</span>`;
+          return;
+        }
+        el.innerHTML = items.map(it => {
+          const active = selectedSet.has(it.id);
+          const color = getColor ? getColor(it) : '';
+          return `<button type="button" data-link-id="${it.id}" class="chip-btn ${active ? 'active' : ''}" style="${active && color ? `background-color:${color};` : ''}">${escapeHtml(getLabel(it))}</button>`;
+        }).join('');
+        el.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const lid = btn.dataset.linkId;
+            if (selectedSet.has(lid)) selectedSet.delete(lid);
+            else selectedSet.add(lid);
+            const active = selectedSet.has(lid);
+            btn.classList.toggle('active', active);
+            const it = items.find(x => x.id === lid);
+            const color = (it && getColor) ? getColor(it) : '';
+            btn.style.backgroundColor = (active && color) ? color : '';
+          });
+        });
+      }
+
+      function openIdeaModal(ideaId = null) {
+        const nv = getActiveNovel();
+        if (!nv) return;
+        const list = ensureIdeasArray(nv);
+        const item = ideaId ? list.find(x => x.id === ideaId) : null;
+        document.getElementById('idea-modal-title').textContent = item ? '아이디어 수정' : '아이디어 추가';
+        document.getElementById('idea-edit-id').value = item ? item.id : '';
+        document.getElementById('idea-title-input').value = item ? (item.title || '') : '';
+        document.getElementById('idea-tag-input').value = item ? (item.tag || '') : '';
+        document.getElementById('idea-content-input').value = item ? (item.content || '') : '';
+
+        ideaSelectedChars = new Set(item && Array.isArray(item.relatedCharIds) ? item.relatedCharIds : []);
+        ideaSelectedChapters = new Set(item && Array.isArray(item.relatedChapterIds) ? item.relatedChapterIds : []);
+        ideaSelectedPlots = new Set(item && Array.isArray(item.relatedPlotIds) ? item.relatedPlotIds : []);
+
+        renderIdeaLinkChipGroup('idea-char-chips', nv.characters || [], ideaSelectedChars, c => c.name, c => c.color || PALETTE[0]);
+        renderIdeaLinkChipGroup('idea-chapter-chips', nv.chapters || [], ideaSelectedChapters, (ch) => {
+          const idx = (nv.chapters || []).findIndex(x => x.id === ch.id);
+          return `${idx + 1}화${ch.title ? ' · ' + ch.title : ''}`;
+        }, null);
+        renderIdeaLinkChipGroup('idea-plot-chips', nv.plots || [], ideaSelectedPlots, p => p.title, null);
+
+        document.getElementById('btn-delete-idea').classList.toggle('hidden', !item);
+        document.getElementById('idea-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById(item ? 'idea-content-input' : 'idea-title-input').focus(), 50);
+      }
+
+      function closeIdeaModal() {
+        document.getElementById('idea-modal').classList.add('hidden');
+      }
+
+      function getFilteredTranscriptions() {
+        const list = ensureTrArray();
+        const q = trSearchQuery.trim().toLowerCase();
+        const sorted = [...list].sort((a, b) => {
+          const dCmp = (b.date || '').localeCompare(a.date || '');
+          if (dCmp !== 0) return dCmp;
+          return (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0);
+        });
+        if (!q) return sorted;
+        return sorted.filter(item =>
+          (item.date || '').toLowerCase().includes(q) ||
+          (item.sentence || '').toLowerCase().includes(q) ||
+          (item.workTitle || '').toLowerCase().includes(q) ||
+          (item.page || '').toString().toLowerCase().includes(q) ||
+          (item.reason || '').toLowerCase().includes(q) ||
+          (item.takeaway || '').toLowerCase().includes(q)
+        );
+      }
+
+      function renderTranscriptions() {
+        const container = document.getElementById('tr-list-container');
+        if (!container) return;
+        const filtered = getFilteredTranscriptions();
+        const trBulk = bulk.transcriptions;
+        document.getElementById('tr-count-label').textContent = `총 ${ensureTrArray().length}개` + (trSearchQuery.trim() ? ` (검색 ${filtered.length}개)` : '');
+        document.getElementById('tr-bulk-bar').classList.toggle('hidden', !trBulk.active);
+        document.getElementById('btn-tr-select-mode').textContent = trBulk.active ? '완료' : '선택 삭제';
+        document.getElementById('tr-bulk-count').textContent = `${trBulk.ids.size}개 선택됨`;
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="memo-empty">${trSearchQuery.trim() ? '검색 결과가 없습니다.' : '아직 기록된 필사 문장이 없습니다.<br/>오른쪽 위 <strong>문장 추가</strong> 버튼으로 인상 깊은 문장을 남겨보세요.'}</div>`;
+          return;
+        }
+        container.innerHTML = filtered.map(item => {
+          const checked = trBulk.ids.has(item.id);
+          const workLabel = (item.workTitle || '').trim();
+          const pageLabel = (item.page || '').toString().trim();
+          const reason = (item.reason || '').trim();
+          const takeaway = (item.takeaway || '').trim();
+          return `
+            <article class="tr-card ${trBulk.active && checked ? 'bulk-selected' : ''}" data-tr-id="${item.id}">
+              <div class="tr-card-meta">
+                <div class="tr-source-chip">
+                  ${trBulk.active ? `<input type="checkbox" class="bulk-check" data-tr-check="${item.id}" ${checked ? 'checked' : ''} />` : ''}
+                  <span>${escapeHtml(item.date || '')}</span>
+                  ${(workLabel || pageLabel) ? `<span style="opacity:0.45;">·</span>` : ''}
+                  ${workLabel ? `<span class="tr-work">${escapeHtml(workLabel)}</span>` : ''}
+                  ${pageLabel ? `<span>p. ${escapeHtml(pageLabel)}</span>` : ''}
+                </div>
+                ${!trBulk.active ? `<button type="button" class="btn" data-tr-del="${item.id}" style="padding:3px 7px;font-size:11px;color:var(--danger,#B91C1C);border-color:transparent;background:transparent;">삭제</button>` : ''}
+              </div>
+              <blockquote class="tr-quote font-serif">${escapeHtml(item.sentence || '')}</blockquote>
+              ${(reason || takeaway) ? `
+                <div class="tr-notes-grid">
+                  ${reason ? `<div class="tr-note-box"><div class="tr-note-label">이 문장이 인상 깊었던 이유</div><div class="tr-note-text">${escapeHtml(reason)}</div></div>` : ''}
+                  ${takeaway ? `<div class="tr-note-box"><div class="tr-note-label">배울 점</div><div class="tr-note-text">${escapeHtml(takeaway)}</div></div>` : ''}
+                </div>` : ''}
+            </article>`;
+        }).join('');
+      }
+
+      function openTrModal(trId = null) {
+        const list = ensureTrArray();
+        const item = trId ? list.find(x => x.id === trId) : null;
+        document.getElementById('tr-modal-title').textContent = item ? '필사 문장 수정' : '필사 문장 추가';
+        document.getElementById('tr-edit-id').value = item ? item.id : '';
+        document.getElementById('tr-date-input').value = item ? (item.date || todayYMD()) : todayYMD();
+        document.getElementById('tr-sentence-input').value = item ? (item.sentence || '') : '';
+        document.getElementById('tr-work-input').value = item ? (item.workTitle || '') : '';
+        document.getElementById('tr-page-input').value = item ? (item.page || '') : '';
+        document.getElementById('tr-reason-input').value = item ? (item.reason || '') : '';
+        document.getElementById('tr-takeaway-input').value = item ? (item.takeaway || '') : '';
+        document.getElementById('btn-delete-tr').classList.toggle('hidden', !item);
+        document.getElementById('tr-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('tr-sentence-input').focus(), 50);
+      }
+
+      function closeTrModal() {
+        document.getElementById('tr-modal').classList.add('hidden');
+      }
+
+      function bindIdeaAndTrEvents() {
+        // Transcription global button
+        const trNavBtn = document.getElementById('btn-open-transcription');
+        if (trNavBtn) trNavBtn.addEventListener('click', () => switchTab('transcription'));
+
+        // Ideas
+        document.getElementById('btn-new-idea').addEventListener('click', () => openIdeaModal());
+        document.getElementById('btn-close-idea-modal').addEventListener('click', closeIdeaModal);
+        document.getElementById('btn-cancel-idea').addEventListener('click', closeIdeaModal);
+        document.getElementById('idea-modal').addEventListener('click', e => { if (e.target.id === 'idea-modal') closeIdeaModal(); });
+        document.getElementById('idea-search-input').addEventListener('input', e => { ideaSearchQuery = e.target.value; renderIdeas(); });
+        document.getElementById('btn-idea-select-mode').addEventListener('click', () => {
+          bulk.ideas.active = !bulk.ideas.active;
+          if (!bulk.ideas.active) bulk.ideas.ids.clear();
+          renderIdeas();
+        });
+        document.getElementById('btn-idea-select-all').addEventListener('click', () => {
+          getFilteredIdeas(getActiveNovel()).forEach(x => bulk.ideas.ids.add(x.id));
+          renderIdeas();
+        });
+        document.getElementById('btn-idea-unselect-all').addEventListener('click', () => {
+          bulk.ideas.ids.clear();
+          renderIdeas();
+        });
+        document.getElementById('btn-idea-delete-bulk').addEventListener('click', () => {
+          const count = bulk.ideas.ids.size;
+          if (!count) return;
+          openConfirm('아이디어 선택 삭제', `선택한 아이디어 ${count}개를 삭제할까요?`, () => {
+            const nv = getActiveNovel();
+            if (!nv) return;
+            nv.ideas = ensureIdeasArray(nv).filter(x => !bulk.ideas.ids.has(x.id));
+            bulk.ideas.ids.clear();
+            bulk.ideas.active = false;
+            touchNovel(); persistState(true); renderIdeas(); renderChapterIdeasDrawer();
+            showToast(`${count}개 아이디어가 삭제되었습니다`);
+          });
+        });
+        document.getElementById('btn-save-idea').addEventListener('click', () => {
+          const nv = getActiveNovel();
+          if (!nv) return;
+          const id = document.getElementById('idea-edit-id').value;
+          const title = document.getElementById('idea-title-input').value.trim();
+          const tag = document.getElementById('idea-tag-input').value.trim();
+          const content = document.getElementById('idea-content-input').value.trim();
+          if (!title && !content) { showToast('제목이나 내용을 입력해주세요'); return; }
+          const relatedCharIds = [...ideaSelectedChars];
+          const relatedChapterIds = [...ideaSelectedChapters];
+          const relatedPlotIds = [...ideaSelectedPlots];
+          const list = ensureIdeasArray(nv);
+          const now = Date.now();
+          if (id) {
+            const idx = list.findIndex(x => x.id === id);
+            if (idx >= 0) list[idx] = { ...list[idx], title, tag, content, relatedCharIds, relatedChapterIds, relatedPlotIds, updatedAt: now };
+          } else {
+            list.unshift({ id: uid('idea'), title, tag, content, relatedCharIds, relatedChapterIds, relatedPlotIds, createdAt: now, updatedAt: now });
+          }
+          touchNovel(); persistState(true); closeIdeaModal(); renderIdeas(); renderChapterIdeasDrawer();
+          const openCharId = document.getElementById('char-id').value;
+          if (!document.getElementById('char-modal').classList.contains('hidden') && openCharId) {
+            renderLinkedIdeasInContainer('char-linked-ideas', getIdeasForChar(nv, openCharId));
+          }
+          const openPlotId = document.getElementById('plot-id').value;
+          if (!document.getElementById('plot-modal').classList.contains('hidden') && openPlotId) {
+            renderLinkedIdeasInContainer('plot-linked-ideas', getIdeasForPlot(nv, openPlotId));
+          }
+          showToast(id ? '아이디어가 수정되었습니다' : '아이디어가 저장되었습니다');
+        });
+        document.getElementById('btn-delete-idea').addEventListener('click', () => {
+          const nv = getActiveNovel();
+          const id = document.getElementById('idea-edit-id').value;
+          if (!nv || !id) return;
+          openConfirm('아이디어 삭제', '이 아이디어를 삭제할까요?', () => {
+            nv.ideas = ensureIdeasArray(nv).filter(x => x.id !== id);
+            touchNovel(); persistState(true); closeIdeaModal(); renderIdeas(); renderChapterIdeasDrawer();
+            const openCharId = document.getElementById('char-id').value;
+            if (!document.getElementById('char-modal').classList.contains('hidden') && openCharId) {
+              renderLinkedIdeasInContainer('char-linked-ideas', getIdeasForChar(nv, openCharId));
+            }
+            const openPlotId = document.getElementById('plot-id').value;
+            if (!document.getElementById('plot-modal').classList.contains('hidden') && openPlotId) {
+              renderLinkedIdeasInContainer('plot-linked-ideas', getIdeasForPlot(nv, openPlotId));
+            }
+            showToast('아이디어가 삭제되었습니다');
+          });
+        });
+        const toggleChIdeasBtn = document.getElementById('btn-toggle-chapter-ideas');
+        if (toggleChIdeasBtn) {
+          toggleChIdeasBtn.addEventListener('click', () => {
+            lib.showChapterIdeas = !lib.showChapterIdeas;
+            renderChapterIdeasDrawer();
+            persistState(false, false);
+          });
+        }
+
+        document.getElementById('idea-list-container').addEventListener('click', e => {
+          const jumpChar = e.target.closest('[data-idea-jump-char]');
+          if (jumpChar) { e.stopPropagation(); openCharModal(jumpChar.dataset.ideaJumpChar); return; }
+          const jumpCh = e.target.closest('[data-idea-jump-ch]');
+          if (jumpCh) {
+            e.stopPropagation();
+            const nv = getActiveNovel();
+            if (nv) {
+              nv.activeChapterId = jumpCh.dataset.ideaJumpCh;
+              loadActiveChapterIntoEditor();
+              switchTab('write');
+            }
+            return;
+          }
+          const jumpPlot = e.target.closest('[data-idea-jump-plot]');
+          if (jumpPlot) { e.stopPropagation(); openPlotModal(jumpPlot.dataset.ideaJumpPlot); return; }
+          const delBtn = e.target.closest('[data-idea-del]');
+          if (delBtn) {
+            e.stopPropagation();
+            const id = delBtn.dataset.ideaDel;
+            openConfirm('아이디어 삭제', '이 아이디어를 삭제할까요?', () => {
+              const nv = getActiveNovel();
+              if (!nv) return;
+              nv.ideas = ensureIdeasArray(nv).filter(x => x.id !== id);
+              touchNovel(); persistState(true); renderIdeas(); renderChapterIdeasDrawer();
+              showToast('아이디어가 삭제되었습니다');
+            });
+            return;
+          }
+          const card = e.target.closest('[data-idea-id]');
+          if (!card) return;
+          const id = card.dataset.ideaId;
+          if (bulk.ideas.active) {
+            if (bulk.ideas.ids.has(id)) bulk.ideas.ids.delete(id); else bulk.ideas.ids.add(id);
+            renderIdeas();
+          } else {
+            openIdeaModal(id);
+          }
+        });
+
+        // Transcription notes
+        document.getElementById('btn-new-tr').addEventListener('click', () => openTrModal());
+        document.getElementById('btn-close-tr-modal').addEventListener('click', closeTrModal);
+        document.getElementById('btn-cancel-tr').addEventListener('click', closeTrModal);
+        document.getElementById('tr-modal').addEventListener('click', e => { if (e.target.id === 'tr-modal') closeTrModal(); });
+        document.getElementById('tr-search-input').addEventListener('input', e => { trSearchQuery = e.target.value; renderTranscriptions(); });
+        document.getElementById('btn-tr-select-mode').addEventListener('click', () => {
+          bulk.transcriptions.active = !bulk.transcriptions.active;
+          if (!bulk.transcriptions.active) bulk.transcriptions.ids.clear();
+          renderTranscriptions();
+        });
+        document.getElementById('btn-tr-select-all').addEventListener('click', () => {
+          getFilteredTranscriptions().forEach(x => bulk.transcriptions.ids.add(x.id));
+          renderTranscriptions();
+        });
+        document.getElementById('btn-tr-unselect-all').addEventListener('click', () => {
+          bulk.transcriptions.ids.clear();
+          renderTranscriptions();
+        });
+        document.getElementById('btn-tr-delete-bulk').addEventListener('click', () => {
+          const count = bulk.transcriptions.ids.size;
+          if (!count) return;
+          openConfirm('필사노트 선택 삭제', `선택한 필사 문장 ${count}개를 삭제할까요?`, () => {
+            lib.transcriptionNotes = ensureTrArray().filter(x => !bulk.transcriptions.ids.has(x.id));
+            bulk.transcriptions.ids.clear();
+            bulk.transcriptions.active = false;
+            persistState(true); renderTranscriptions();
+            showToast(`${count}개 문장이 삭제되었습니다`);
+          });
+        });
+        document.getElementById('btn-save-tr').addEventListener('click', () => {
+          const id = document.getElementById('tr-edit-id').value;
+          const date = document.getElementById('tr-date-input').value || todayYMD();
+          const sentence = document.getElementById('tr-sentence-input').value.trim();
+          const workTitle = document.getElementById('tr-work-input').value.trim();
+          const page = document.getElementById('tr-page-input').value.trim();
+          const reason = document.getElementById('tr-reason-input').value.trim();
+          const takeaway = document.getElementById('tr-takeaway-input').value.trim();
+          if (!sentence) { showToast('문장을 입력해주세요'); return; }
+          const list = ensureTrArray();
+          const now = Date.now();
+          if (id) {
+            const idx = list.findIndex(x => x.id === id);
+            if (idx >= 0) list[idx] = { ...list[idx], date, sentence, workTitle, page, reason, takeaway, updatedAt: now };
+          } else {
+            list.unshift({ id: uid('tr'), date, sentence, workTitle, page, reason, takeaway, createdAt: now, updatedAt: now });
+          }
+          persistState(true); closeTrModal(); renderTranscriptions();
+          showToast(id ? '필사 문장이 수정되었습니다' : '필사 문장이 저장되었습니다');
+        });
+        document.getElementById('btn-delete-tr').addEventListener('click', () => {
+          const id = document.getElementById('tr-edit-id').value;
+          if (!id) return;
+          openConfirm('필사 문장 삭제', '이 필사 문장을 삭제할까요?', () => {
+            lib.transcriptionNotes = ensureTrArray().filter(x => x.id !== id);
+            persistState(true); closeTrModal(); renderTranscriptions();
+            showToast('필사 문장이 삭제되었습니다');
+          });
+        });
+        document.getElementById('tr-list-container').addEventListener('click', e => {
+          const delBtn = e.target.closest('[data-tr-del]');
+          if (delBtn) {
+            e.stopPropagation();
+            const id = delBtn.dataset.trDel;
+            openConfirm('필사 문장 삭제', '이 필사 문장을 삭제할까요?', () => {
+              lib.transcriptionNotes = ensureTrArray().filter(x => x.id !== id);
+              persistState(true); renderTranscriptions();
+              showToast('필사 문장이 삭제되었습니다');
+            });
+            return;
+          }
+          const card = e.target.closest('[data-tr-id]');
+          if (!card) return;
+          const id = card.dataset.trId;
+          if (bulk.transcriptions.active) {
+            if (bulk.transcriptions.ids.has(id)) bulk.transcriptions.ids.delete(id); else bulk.transcriptions.ids.add(id);
+            renderTranscriptions();
+          } else {
+            openTrModal(id);
+          }
+        });
+      }
+
       function initRender() {
         if (window.innerWidth <= 820) document.getElementById('chapter-sidebar').classList.add('mobile-hidden');
         renderIcons(document);
@@ -4217,11 +5027,14 @@
         loadActiveChapterIntoEditor();
         renderCharacters();
         renderPlot();
+        renderIdeas();
+        renderTranscriptions();
         switchTab(lib.activeTab || 'write', true);
       }
 
       window.addEventListener('DOMContentLoaded', () => {
         bindEvents();
+        bindIdeaAndTrEvents();
         initRender();
         // Auto-register Service Worker on GitHub Pages / HTTPS for offline support
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
