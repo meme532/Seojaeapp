@@ -700,7 +700,7 @@
       top: var(--vv-top, 0px);
       bottom: auto;
       height: var(--vv-height, 100dvh);
-      align-items: flex-start;
+      align-items: center;
       padding-top: max(10px, env(safe-area-inset-top, 0px));
       padding-bottom: 10px;
     }
@@ -1257,7 +1257,7 @@
       margin-top: 1px;
     }
     body.native-statusbar-active .statusbar { display: none !important; }
-    body.native-statusbar-active .manuscript-scroll { padding-bottom: 76px; }
+    body.native-statusbar-active .manuscript-scroll { padding-bottom: 148px; }
 
     /* Fix iPhone modal horizontal overflow / right-side white clip */
     .modal-card, .modal-body, .modal-head, .modal-foot,
@@ -1324,7 +1324,7 @@
           <span style="min-width:0;display:flex;flex-direction:column;overflow:hidden;">
             <span style="display:flex;align-items:center;gap:5px;min-width:0;">
               <span id="project-title-display" class="brand-title font-serif">안개 낀 항구의 시계공</span>
-              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v37</span>
+              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v38</span>
             </span>
             <span id="save-status" class="brand-sub hide-xs">자동 저장됨</span>
           </span>
@@ -2260,7 +2260,7 @@
         });
       }
 
-      const APP_WEB_VERSION = 'v37';
+      const APP_WEB_VERSION = 'v38';
       const LIB_STORAGE_KEY = 'seojae_library_v2';
       const LEGACY_STORAGE_KEY = 'seojae_novel_studio_v1';
       const NATIVE_BACKUP_FILE = 'seojae_library.json';
@@ -5362,17 +5362,85 @@
           });
         }
         window.__seojaeRefreshAutoGrow = refreshAutoGrow;
+          function revealInModalBody(target) {
+            const modalBody = target && target.closest('.modal-body');
+            if (!modalBody) return;
+            const bodyRect = modalBody.getBoundingClientRect();
+            const tRect = target.getBoundingClientRect();
+            const pad = 16;
+            if (tRect.bottom > bodyRect.bottom - pad) {
+              modalBody.scrollTop += (tRect.bottom - (bodyRect.bottom - pad));
+            } else if (tRect.top < bodyRect.top + pad) {
+              modalBody.scrollTop -= ((bodyRect.top + pad) - tRect.top);
+            }
+          }
           document.addEventListener('focusin', (e) => {
             const target = e.target;
             if (!target || !target.closest('.modal-body')) return;
             if (!/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
             syncViewport();
-            const scrollTarget = () => {
-              try { target.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (_) { target.scrollIntoView(); }
-            };
-            setTimeout(scrollTarget, 120);
-            setTimeout(() => { syncViewport(); scrollTarget(); }, 340);
+            setTimeout(() => { syncViewport(); revealInModalBody(target); }, 160);
+            setTimeout(() => { syncViewport(); revealInModalBody(target); }, 380);
           });
+
+          // Keep hardware/software keyboard caret inside visible .manuscript-scroll above bottom bar
+          function keepEditorCaretVisible() {
+            const editor = document.getElementById('manuscript-editor');
+            const scroller = document.querySelector('.manuscript-scroll');
+            if (!editor || !scroller) return;
+            const sel = window.getSelection();
+            if (!sel || sel.rangeCount === 0) return;
+            const range = sel.getRangeAt(0);
+            if (!editor.contains(range.startContainer)) return;
+
+            let rect = null;
+            const rects = range.getClientRects();
+            if (rects && rects.length > 0) {
+              rect = rects[rects.length - 1];
+            } else {
+              const r = range.cloneRange();
+              r.collapse(true);
+              const marker = document.createElement('span');
+              marker.appendChild(document.createTextNode('\u200b'));
+              r.insertNode(marker);
+              rect = marker.getBoundingClientRect();
+              const parent = marker.parentNode;
+              if (parent) {
+                parent.removeChild(marker);
+                parent.normalize();
+              }
+            }
+            if (!rect || (rect.top === 0 && rect.bottom === 0)) return;
+
+            const sRect = scroller.getBoundingClientRect();
+            const statusReserve = document.body.classList.contains('native-statusbar-active') ? 96 : 64;
+            const visibleBottom = sRect.bottom - statusReserve;
+            const visibleTop = sRect.top + 24;
+
+            if (rect.bottom > visibleBottom) {
+              scroller.scrollTop += (rect.bottom - visibleBottom);
+            } else if (rect.top < visibleTop) {
+              scroller.scrollTop -= (visibleTop - rect.top);
+            }
+          }
+          let caretRaf = null;
+          function scheduleKeepCaret() {
+            if (caretRaf) cancelAnimationFrame(caretRaf);
+            caretRaf = requestAnimationFrame(() => {
+              caretRaf = null;
+              keepEditorCaretVisible();
+            });
+          }
+          const edEl = document.getElementById('manuscript-editor');
+          if (edEl) {
+            edEl.addEventListener('input', scheduleKeepCaret);
+            edEl.addEventListener('compositionend', scheduleKeepCaret);
+            edEl.addEventListener('keyup', (e) => {
+              if (['Enter', 'ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Backspace', 'PageDown', 'PageUp', 'End', 'Home'].includes(e.key)) {
+                scheduleKeepCaret();
+              }
+            });
+          }
           document.addEventListener('focusout', () => {
             setTimeout(() => {
               const active = document.activeElement;
