@@ -1321,6 +1321,28 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon.png" />
   <meta name="theme-color" content="#2b211a" />
+<style media="screen">
+html[data-design="new"] body[data-theme=paper]{--bg-app:#f1eee6;--bg-surface:#fffdf7;--bg-panel:#e9e7db;--bg-elevated:#f8f6ef;--text-primary:#24352f;--text-secondary:#52635c;--text-muted:#68736a;--border:#deded2;--border-strong:#b6c0b3}
+html[data-design="new"] body:not([data-theme=dark]){--accent:#23614e;--accent-hover:#184a39;--accent-soft:#dcece3;--accent-fg:white}
+html[data-design="new"] body[data-theme=dark]{--accent:#9cd6bc;--accent-hover:#b3e7d0;--accent-soft:#213e36;--accent-fg:#142921;--bg-panel:#182320;--bg-app:#121b19;--bg-surface:#202b28;--bg-elevated:#26332f;--border:#34453e}
+html[data-design="new"] .topbar{background:var(--bg-surface);box-shadow:0 2px 12px #132e2308}
+html[data-design="new"] .brand-mark{background:var(--accent);color:var(--accent-fg);border-radius:10px 3px 10px 3px}
+html[data-design="new"] .nav-tabs{background:var(--bg-panel);border-radius:14px;padding:3px}
+html[data-design="new"] .tab-btn.active{background:var(--bg-surface);box-shadow:0 1px 5px #12271e19;border-radius:11px}
+html[data-design="new"] .sidebar{background:linear-gradient(160deg,var(--bg-panel),var(--bg-app))}
+html[data-design="new"] .chapter-item{border-radius:12px;padding-block:12px}
+html[data-design="new"] .chapter-item.active{background:var(--bg-surface);box-shadow:inset 3px 0 var(--accent),0 4px 14px #132e230a}
+html[data-design="new"] .manuscript-scroll{background:radial-gradient(ellipse at top,var(--bg-elevated),var(--bg-app) 78%)}
+html[data-design="new"] .manuscript-sheet{border-radius:5px 20px 20px 5px;box-shadow:inset 4px 0 var(--accent-soft),0 12px 38px #14281c0d}
+html[data-design="new"] .sheet-ep{color:var(--accent);font-weight:700}
+html[data-design="new"] .sheet-meta{padding-bottom:13px;border-bottom:1px solid var(--border);margin-bottom:20px}
+html[data-design="new"] .chapter-title-input{letter-spacing:-.035em}
+html[data-design="new"] .novel-card,html[data-design="new"] .char-card,html[data-design="new"] .plot-card{border-radius:16px;box-shadow:0 4px 16px #19281809}
+html[data-design="new"] .novel-card.active{box-shadow:0 0 0 2px var(--accent),0 6px 18px #19382b11}
+html[data-design="new"] .novel-card-body{padding:18px;gap:12px}
+html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
+@media(max-width:600px){html[data-design="new"] .nav-tabs{padding:2px}.manuscript-sheet{padding-inline:17px;border-radius:12px;box-shadow:none}.sheet-meta{margin-bottom:12px}}
+</style>
 </head>
 <body data-theme="paper">
   <div class="app-shell">
@@ -1335,7 +1357,7 @@
           <span style="min-width:0;display:flex;flex-direction:column;overflow:hidden;">
             <span style="display:flex;align-items:center;gap:5px;min-width:0;">
               <span id="project-title-display" class="brand-title font-serif">안개 낀 항구의 시계공</span>
-              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v40</span>
+              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v41</span>
             </span>
             <span id="storage-warning" role="alert" hidden style="position:fixed;left:5%;right:5%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99999;background:#8c2131;color:white;padding:10px;border-radius:10px;font-size:13px;pointer-events:none">기기 저장 실패 · 닫기 전에 전체 JSON 백업을 저장해 주세요.</span>
         <span id="save-status" class="brand-sub hide-xs">자동 저장됨</span>
@@ -1704,7 +1726,7 @@
           <button id="btn-close-type-popover" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
         </div>
         <div class="field">
-          <label>본문 글꼴</label>
+          <button type="button" id="design-switch" class="btn" style="color:var(--accent);background:var(--accent-soft);border:0;border-radius:10px;font-size:13px;font-weight:600;min-height:36px;padding:7px 12px">기존 UI로</button><small role="status" id="design-notice"></small><label>본문 글꼴</label>
           <div class="font-list">
             <button data-font="'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', Georgia, serif" data-label="고운바탕" class="font-opt">
               <span style="font-family:'Gowun Batang','AppleMyungjo',serif;">고운바탕</span><small>감성 명조</small>
@@ -2303,7 +2325,7 @@
         });
       }
 
-      const APP_WEB_VERSION = 'v40';
+      const APP_WEB_VERSION = 'v41';
       const LIB_STORAGE_KEY = 'seojae_library_v2';
       const LEGACY_STORAGE_KEY = 'seojae_novel_studio_v1';
       const NATIVE_BACKUP_FILE = 'seojae_library.json';
@@ -5797,5 +5819,32 @@
     </div>
   </div>
 
+<script>
+(() => {
+  const key = 'seojae_design_v1';
+  const button = document.getElementById('design-switch');
+  const notice = document.getElementById('design-notice');
+  function read(k) { try { return localStorage.getItem(k); } catch { return null; } }
+  function write(k,v) {
+    try { localStorage.setItem(k,v); notice.textContent = ''; }
+    catch { notice.textContent = '이번 실행에만 적용됨'; }
+  }
+  function apply(mode) {
+    document.documentElement.dataset.design = mode;
+    button.textContent = mode === 'new' ? '기존 UI로' : '숲 UI로';
+  }
+  apply(read(key) === 'classic' ? 'classic' : 'new');
+  button.addEventListener('click', () => {
+    const next = document.documentElement.dataset.design === 'new' ? 'classic' : 'new';
+    apply(next);
+    write(key,next);
+  });
+  const ctx = document.getElementById('context-mode');
+  if (ctx) {
+    ctx.checked = read('kakuyomu_context_v1') !== 'off';
+    ctx.addEventListener('change', () => write('kakuyomu_context_v1',ctx.checked ? 'on' : 'off'));
+  }
+})();
+</script>
 </body>
 </html>
