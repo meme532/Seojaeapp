@@ -1335,9 +1335,10 @@
           <span style="min-width:0;display:flex;flex-direction:column;overflow:hidden;">
             <span style="display:flex;align-items:center;gap:5px;min-width:0;">
               <span id="project-title-display" class="brand-title font-serif">안개 낀 항구의 시계공</span>
-              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v39</span>
+              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v40</span>
             </span>
-            <span id="save-status" class="brand-sub hide-xs">자동 저장됨</span>
+            <span id="storage-warning" role="alert" hidden style="position:fixed;left:5%;right:5%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99999;background:#8c2131;color:white;padding:10px;border-radius:10px;font-size:13px;pointer-events:none">기기 저장 실패 · 닫기 전에 전체 JSON 백업을 저장해 주세요.</span>
+        <span id="save-status" class="brand-sub hide-xs">자동 저장됨</span>
           </span>
         </button>
       </div>
@@ -2302,7 +2303,7 @@
         });
       }
 
-      const APP_WEB_VERSION = 'v39';
+      const APP_WEB_VERSION = 'v40';
       const LIB_STORAGE_KEY = 'seojae_library_v2';
       const LEGACY_STORAGE_KEY = 'seojae_novel_studio_v1';
       const NATIVE_BACKUP_FILE = 'seojae_library.json';
@@ -2540,6 +2541,9 @@
       let lib = loadLibrary();
       let isComposing = false;
       let saveTimer = null;
+      let pendingEdit = false;
+      let editRevision = 0;
+      let localSaveFailed = false;
       let confirmCallback = null;
       let draggedPlotId = null;
 
@@ -2628,6 +2632,7 @@
         const lastEl = document.getElementById('cloud-last-sync');
         if (lastEl && showFeedback) lastEl.textContent = '클라우드에 올리는 중...';
         try {
+          const uploadingRevision = editRevision;
           lib.updatedAt = Date.now();
           const bodyObj = {
             description: '서재 (Seojae) 소설 라이브러리 백업',
@@ -2659,7 +2664,7 @@
           cloudCfg.lastSync = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
           saveCloudConfig(cloudCfg);
           updateCloudUI();
-          hasPendingCloudPush = false;
+          hasPendingCloudPush = editRevision !== uploadingRevision;
           if (showFeedback) showToast('클라우드(Gist)에 저장했습니다');
         } catch (err) {
           const msg = err && err.message ? err.message : '알 수 없는 오류';
@@ -2709,6 +2714,7 @@
           if (!rawContent) throw new Error('빈 파일');
           const remote = normalizeImportedData(JSON.parse(rawContent));
           if (!remote) throw new Error('잘못된 데이터 형식');
+          if (onlyIfNewer && (pendingEdit || hasPendingCloudPush || localSaveFailed)) return;
           if (onlyIfNewer && (remote.updatedAt || 0) <= (lib.updatedAt || 0)) {
             return;
           }
@@ -2737,6 +2743,7 @@
       }
 
       document.addEventListener('visibilitychange', () => {
+        if (document.hidden) flushPendingSave();
         if (!document.hidden && cloudCfg.autoSync && cloudCfg.token && cloudCfg.gistId && navigator.onLine) {
           pullFromCloudGist(false, true);
         }
@@ -2826,7 +2833,7 @@
           updateFileSyncUI('파일 앱 자동 저장 ON');
           if (showFeedback) showToast(`나의 iPad → 서재 → ${NATIVE_BACKUP_FILE} 저장 완료`);
         } catch (err) {
-          if (statusEl) statusEl.textContent = '내부 저장됨';
+          if (statusEl) statusEl.textContent = localSaveFailed ? '기기 저장 실패' : '내부 저장됨';
           if (showFeedback) showToast('파일 앱 저장에 실패했습니다');
         } finally {
           isWritingNative = false;
@@ -3010,20 +3017,40 @@
         }
       }
 
+      function flushPendingSave() {
+        if (saveTimer !== null) persistState(true, false);
+      }
+      window.addEventListener('pagehide', flushPendingSave);
+
       function persistState(immediate, isContentEdit = true) {
         const statusEl = document.getElementById('save-status');
-        if (statusEl && isContentEdit) statusEl.textContent = '저장 중…';
+        if (isContentEdit) {
+          pendingEdit = true;
+          editRevision++;
+          if (statusEl) statusEl.textContent = '저장 중…';
+        }
         clearTimeout(saveTimer);
         const doSave = () => {
-          if (isContentEdit) {
+          saveTimer = null;
+          const edited = pendingEdit;
+          pendingEdit = false;
+          if (edited) {
             lib.updatedAt = Date.now();
             hasPendingCloudPush = true;
           }
-          try { localStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(lib)); } catch (e) {}
-          if (statusEl) statusEl.textContent = (nativeFs || fileHandle) ? '파일 동기화 대기…' : '자동 저장됨';
+          try {
+            localStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(lib));
+            localSaveFailed = false;
+            if (statusEl) statusEl.textContent = (nativeFs || fileHandle) ? '파일 동기화 대기…' : '자동 저장됨';
+          } catch (error) {
+            if (statusEl) statusEl.textContent = '기기 저장 실패';
+            if (!localSaveFailed) showToast('기기 저장 실패 · 앱을 닫기 전에 전체 JSON 백업을 저장해 주세요');
+            localSaveFailed = true;
+          }
+          document.getElementById('storage-warning').hidden = !localSaveFailed;
           scheduleNativeSave(immediate);
           scheduleLinkedFileSave(immediate);
-          if (isContentEdit) scheduleCloudSync();
+          if (edited) scheduleCloudSync();
         };
         if (immediate) doSave();
         else saveTimer = setTimeout(doSave, 250);
@@ -4450,7 +4477,7 @@
         document.getElementById('btn-sync-disconnect').addEventListener('click', () => {
           fileHandle = null; clearTimeout(fileSaveTimer); updateFileSyncUI();
           const statusEl = document.getElementById('save-status');
-          if (statusEl) statusEl.textContent = '자동 저장됨';
+          if (statusEl) statusEl.textContent = localSaveFailed ? '기기 저장 실패' : '자동 저장됨';
           showToast('파일 자동 저장 연결이 해제되었습니다');
         });
 
