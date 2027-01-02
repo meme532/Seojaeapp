@@ -1343,8 +1343,462 @@ html[data-design="new"] .novel-card-body{padding:18px;gap:12px}
 html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
 @media(max-width:600px){html[data-design="new"] .nav-tabs{padding:2px}.manuscript-sheet{padding-inline:17px;border-radius:12px;box-shadow:none}.sheet-meta{margin-bottom:12px}}
 </style>
+<style>
+  .studio-only {display:none}
+  #no-match[hidden] {display:none}
+  .designs {display:flex;border:1px solid var(--border);background:var(--bg-panel);border-radius:12px;padding:3px;gap:3px}
+  .designs button {flex:1;min-height:36px;font-size:13px;color:var(--text-secondary);border-radius:9px}
+  .designs [aria-pressed=true] {color:var(--accent-fg);background:var(--accent);font-weight:700}
+</style>
+<style id="studio-css" media="not all">
+/* Moonlit studio. This stylesheet is only enabled in the studio layout. */
+body {
+  --ink:#1b2944; --gold:#ffdaa1; --sun:#efac7b; --ridge:#597293;
+  --rail:82px; --body-font:var(--app-font,'Noto Sans KR','Apple SD Gothic Neo',system-ui,sans-serif);
+  --card-shadow:0 3px 4px #16264403,0 9px 24px #16264406;
+  --shadow-pop:0 24px 70px #0c142637,0 4px 10px #0b1b3112;
+  --backdrop:#111e3580;
+  --accent:#314d79; --accent-hover:#22395d; --accent-soft:#e3eaf4; --accent-fg:white;
+  --text-primary:#202940; --text-secondary:#4d586e; --text-muted:#677186;
+  --border:#e3e3e2; --border-strong:#bdc4d0; --hover-bg:#3753840c;
+  --bg-app:#f5f4f1; --bg-panel:#f0efec; --bg-surface:#fffefa; --bg-elevated:#faf9f6;
+  --badge-draft-bg:#f7e9d6; --badge-draft-fg:#8d501b;
+  --badge-revise-bg:#e7e6f6; --badge-revise-fg:#534c92;
+  --badge-done-bg:#dff0e8; --badge-done-fg:#21614d;
+  letter-spacing:-.015em;
+}
+body[data-theme=white] {
+  --bg-app:#f2f5fa; --bg-panel:#eaf0f8; --bg-surface:white; --bg-elevated:#f9fbff;
+  --accent:#23569b; --accent-hover:#184686; --accent-soft:#e1edff; --border:#dbe2ed;
+  --ridge:#567aaa; --sun:#ffc57b; --ink:#162c50;
+}
+body[data-theme=dark] {
+  color-scheme:dark;
+  --ink:#0d1526; --bg-app:#131a27; --bg-panel:#222d40; --bg-surface:#1b2535; --bg-elevated:#182231;
+  --text-primary:#edf0f8; --text-secondary:#c0cadb; --text-muted:#a1aec5;
+  --border:#303d51; --border-strong:#4a5a74; --hover-bg:#cadfff12;
+  --accent:#b8d2ff; --accent-soft:#2a3c59; --accent-hover:#d4e3ff; --accent-fg:#142440;
+  --badge-draft-bg:#523929; --badge-draft-fg:#ffd19b;
+  --badge-revise-bg:#373552; --badge-revise-fg:#d0c8ff;
+  --badge-done-bg:#233e39; --badge-done-fg:#a5ebd4;
+  --sun:#ffe1a3; --ridge:#8eaace; --card-shadow:none;
+}
+button,input,select,textarea {accent-color:var(--accent)}
+button:focus-visible,[role=button]:focus-visible,.field :is(input,select,textarea):focus-visible,
+.search-input:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.btn {border-radius:10px;font-weight:550;min-height:34px;white-space:nowrap}
+.btn-accent,.tr-page-pill.active {background:var(--accent);color:var(--accent-fg)}
+.studio-only {display:flex}
+.app-shell {padding-left:calc(var(--rail) + env(safe-area-inset-left,0px))}
+.topbar {
+  display:flex;justify-content:space-between;gap:8px;flex-wrap:nowrap;
+  padding:env(safe-area-inset-top,0px) calc(23px + env(safe-area-inset-right)) 0 18px;
+  min-height:calc(66px + env(safe-area-inset-top));background:var(--bg-surface);z-index:32
+}
+.topbar-left {flex:1;min-width:0;gap:10px}
+.topbar-right {gap:6px}
+.topbar-right .btn,.topbar-left>.btn {border-color:transparent;background:transparent;min-height:40px;min-width:40px;justify-content:center;color:var(--text-secondary)}
+.topbar .btn:hover {background:var(--hover-bg)!important}
+#btn-toggle-type-popover {gap:8px}
+#btn-toggle-type-popover .font-serif {font-size:18px!important}
+.brand-mark {display:none}
+.brand-btn {gap:11px;max-width:100%;padding-inline:5px;position:relative}
+.brand-title {max-width:none;letter-spacing:-.04em;font-size:17px}
+.brand-sub,#save-status.hide-xs {font:500 11px/1.45 var(--body-font);display:block!important;color:var(--text-muted)}
+#save-status:before {content:'';display:inline-block;width:6px;height:6px;background:#6d9b89;border-radius:100%;margin-right:6px;vertical-align:2px}
+#storage-warning:not([hidden])+#save-status:before {background:var(--danger)}
+.app-ver-badge {display:none}
+.brand-btn>.ico {flex-shrink:0;color:var(--text-muted)}
+.nav-tabs {
+  position:fixed;z-index:31;inset:0 auto 0 0;display:flex;flex-direction:column;justify-content:flex-start;
+  width:calc(var(--rail) + env(safe-area-inset-left));gap:8px;overflow:auto;scrollbar-width:none;
+  padding:calc(12px + env(safe-area-inset-top)) 10px calc(14px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+  background:var(--ink);border:0;border-radius:0;box-shadow:none
+}
+.nav-tabs .tab-btn,.nav-tabs .tr-nav-btn,.studio-home {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:0;
+  font:500 11.5px/1.3 var(--body-font);background:transparent;color:#c0cbe0;border:0;border-radius:14px;
+  width:100%;flex:0 0 64px;padding:4px 0;position:relative;white-space:nowrap
+}
+.nav-tabs .ico {width:22px;height:22px}
+.nav-tabs .ico svg {stroke-width:1.65}
+.nav-tabs .active,.nav-tabs .tr-nav-btn.active {color:var(--gold);background:#ffffff17;font-weight:700}
+.nav-tabs .active:before {content:'';position:absolute;left:-10px;height:25px;width:3px;background:var(--gold);border-radius:0 4px 4px 0}
+.nav-tabs button:hover {color:var(--gold)}
+.nav-tabs button:focus-visible {outline-color:var(--gold)}
+.studio-home {margin-bottom:16px;font-size:14px;font-weight:700;color:var(--gold);letter-spacing:.1em;gap:0}
+.studio-home svg {width:38px;height:38px}
+.studio-home:after {content:'';position:absolute;inset:auto 11px -12px;height:1px;background:#ffffff24}
+.studio-edition {margin-top:auto;color:#cad7efab;font:11px Georgia,serif;letter-spacing:.08em;padding-top:14px}
+#btn-toggle-sidebar[style*="visibility: hidden"] {display:none}
+@media (min-width:821px) {
+  .topbar-left {overflow:visible}
+  .sidebar {width:clamp(256px,25vw,314px)}
+  .topbar {padding-inline-start:14px}
+  .brand-mark {display:flex;background:transparent;color:var(--accent);width:22px}
+  .brand-mark .ico {width:21px;height:21px}
+  .brand-btn {gap:8px}
+  .studio-quiet .app-shell {padding-left:env(safe-area-inset-left)}
+}
+/* Places and chapters */
+.sidebar {background:var(--bg-elevated);z-index:33;padding-bottom:env(safe-area-inset-bottom)}
+.sidebar-novel-bar {position:relative;isolation:isolate;overflow:hidden;margin:15px 14px 5px;min-height:clamp(96px,9.3vw,118px);padding:12px;border-radius:15px;align-items:flex-start;border:0;background:#203150}
+.studio-landscape {position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.novel-switch-btn {color:white;padding:4px 0;gap:7px}
+.novel-switch-btn:hover {background:#ffffff10}
+.novel-switch-btn>span:nth-of-type(2) {width:100%;gap:5px}
+.novel-switch-btn>span:nth-of-type(2)>span:first-child {color:#f6dda8!important;font-weight:500;letter-spacing:.04em;font-size:11px!important}
+#sidebar-novel-color {position:absolute;left:0;top:0;border-radius:0;height:100%;width:4px}
+#sidebar-novel-name {font-size:18px!important;line-height:1.45;letter-spacing:-.03em;text-shadow:0 1px 4px #061b39;max-width:94%}
+#btn-open-project-settings {border-radius:100%;background:#0b1a3d6b!important;color:white;min-width:34px;justify-content:center}
+#btn-open-project-settings .ico {width:17px;height:17px}
+.sidebar-head {border:0;padding:10px 16px 9px;color:var(--text-primary);font-size:14px}
+.sidebar-head .btn {min-height:32px;font-size:12px!important}
+#btn-add-chapter {background:var(--accent);color:var(--accent-fg);padding-inline:10px!important}
+.chapter-search {margin:0 15px 8px;width:auto;flex-shrink:0;align-items:center}
+.chapter-search .search-input {padding-block:9px;background:var(--bg-panel);border-color:transparent}
+.chapter-list {padding:1px 11px 16px;gap:4px}
+.chapter-item {position:relative;padding:12px 12px 14px;border-radius:12px;flex-shrink:0}
+.chapter-item.active {background:var(--accent-soft);border-color:transparent;box-shadow:none}
+.chapter-item.active:before {content:'';position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:3px;background:var(--accent)}
+.chapter-item-meta {gap:8px;margin-bottom:6px}
+.chapter-name {font-size:14px;color:var(--text-primary);letter-spacing:-.02em}
+.chapter-num,.chapter-count {font-size:11.5px;font-variant-numeric:tabular-nums}
+.chapter-count {margin:0;position:absolute;right:11px;top:15px}
+.chapter-actions {position:absolute;bottom:6px;right:6px;gap:0;opacity:.78}
+.chapter-act-btn {width:30px;height:32px;display:grid;place-items:center}
+.chapter-act-btn .ico {width:15px;height:15px}
+.chapter-item-info {padding-right:82px}
+.chapter-item-meta {white-space:nowrap}
+.chapter-items-empty {padding:10px 16px;font-size:13px;color:var(--text-muted)}
+.sidebar-foot {gap:10px;padding:13px 15px;background:var(--bg-surface)}
+.sidebar-row {font-size:12px}
+.sidebar-foot .btn {min-height:36px;font-size:12px!important}
+.sidebar-btn-row .btn {padding-inline:3px!important;gap:4px}
+@media(max-height:650px) {
+  .sidebar-novel-bar {min-height:65px;margin-top:8px;padding-block:4px}
+  .sidebar-foot {gap:4px;padding-block:6px}
+  .sidebar-head {padding-block:4px}
+  .chapter-list {min-height:92px!important}
+  .sidebar {overflow:auto}
+  .sidebar>* {flex-shrink:0}
+}
+/* Manuscript */
+.editor-main {background:var(--bg-app)}
+.editor-toolbar {background:var(--bg-surface);padding:6px clamp(12px,2.2vw,28px);gap:6px;flex-wrap:nowrap}
+.toolbar-group {gap:4px;flex-wrap:nowrap}
+.editor-toolbar .btn {font-size:12px;padding:7px 10px;gap:6px;border-color:transparent;background:transparent;color:var(--text-secondary);min-height:36px}
+.editor-toolbar .btn:hover {background:var(--hover-bg)}
+.editor-toolbar .btn .ico-sm {width:17px;height:17px}
+#chapter-status-select {color:var(--accent);border:0;font-weight:600;border-radius:9px;background:var(--accent-soft);padding:7px;min-height:34px}
+#btn-focus-mode {width:38px;justify-content:center}
+.chapter-ideas-drawer {background:var(--bg-elevated)}
+.chapter-ideas-toggle {min-height:37px;padding-inline:clamp(18px,3vw,38px)}
+.manuscript-scroll {padding:clamp(14px,2vw,32px) clamp(12px,2.7vw,54px) 48px;scroll-padding-top:30px}
+.manuscript-sheet {position:relative;padding:clamp(34px,4vw,65px) clamp(32px,5vw,78px) 64px;max-width:830px;min-height:100%;border-radius:4px;box-shadow:0 2px 2px #12254a04,0 12px 32px #16264808}
+.sheet-meta {position:relative;min-height:24px;margin-bottom:11px;justify-content:flex-start;gap:14px}
+.sheet-ep {color:var(--accent);letter-spacing:.07em;font-weight:700;font-size:13px}
+.sheet-ep:before {content:'';display:inline-block;width:22px;height:2px;border-radius:1px;vertical-align:4px;background:var(--sun);margin-right:9px}
+.sheet-font-badge {font-size:11px;letter-spacing:0;border-left:1px solid var(--border-strong);padding-left:14px}
+.studio-dawn {pointer-events:none;position:absolute;width:min(43%,221px);height:auto;right:0;bottom:-63px;color:var(--ridge);opacity:.86;mask-image:linear-gradient(to right,transparent 0,#000 42%);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 42%)}
+.chapter-title-input {position:relative;font-size:28px;line-height:1.55;margin:0 0 30px;border-bottom:1px solid var(--border);padding:0 0 16px;letter-spacing:-.04em;text-shadow:0 0 4px var(--bg-surface),0 0 8px var(--bg-surface)}
+.manuscript-sheet.long-title .studio-dawn,.manuscript-sheet:focus-within:has(.chapter-title-input:focus) .studio-dawn {visibility:hidden}
+#manuscript-editor {letter-spacing:normal;overflow-wrap:anywhere}
+.statusbar {box-shadow:0 -4px 18px #131e3503;gap:8px;font-size:12px}
+.goal-track {width:88px;height:5px;border:0;background:var(--bg-panel)}
+.goal-btn {color:var(--text-secondary);font-size:12px}
+.studio-quiet :is(.topbar,.nav-tabs,.sidebar,.editor-toolbar,.chapter-ideas-drawer,.sidebar-backdrop) {display:none!important}
+#dismiss-keys {display:none}
+body:is(.native-typing,.kb-open) #dismiss-keys {display:flex;font-size:13px;font-weight:650;color:var(--accent);padding:5px}
+body:is(.native-typing,.kb-open) #btn-cycle-theme {display:none}
+.toast {background:var(--ink);border-radius:14px;white-space:normal;line-height:1.6;pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
+#studio-edition {justify-content:center}
+@media(max-width:820px) {
+  .toast {bottom:calc(112px + env(safe-area-inset-bottom));min-width:0;width:max-content}
+  #seojae-ota-banner {bottom:calc(110px + env(safe-area-inset-bottom))!important}
+}
+.studio-quiet .manuscript-scroll {background:var(--bg-surface)}
+.studio-quiet .manuscript-sheet {border:0;box-shadow:none}
+#leave-quiet {display:none}
+.studio-quiet #leave-quiet {display:flex;gap:7px;align-items:center;position:fixed;top:calc(env(safe-area-inset-top) + 9px);right:calc(env(safe-area-inset-right) + 12px);z-index:40;box-shadow:var(--card-shadow);border-radius:24px;padding:9px 13px;background:var(--bg-panel);color:var(--text-secondary);font-size:12px}
+.studio-quiet .manuscript-sheet {padding-top:calc(58px + env(safe-area-inset-top))}
+@media(min-width:821px) and (max-width:1080px) {
+  #btn-paste-rules-pill span:not(.ico) {display:none}
+  .editor-toolbar .btn {padding:6px}
+  .toolbar-group {gap:1px}
+  .manuscript-scroll {padding-inline:15px}
+  .stats-left {gap:12px}
+}
+/* Notebooks, boards, and library */
+.view-scroll {padding:32px clamp(22px,4vw,64px) 54px}
+.page-header {align-items:center;gap:18px;padding-bottom:19px;border-bottom:1px solid var(--border)}
+.page-header>div:first-child {flex:1 1 280px}
+.page-header h1 {font-size:28px;letter-spacing:-.04em}
+.page-header p {font-size:13px;word-break:keep-all;line-height:1.6}
+.page-header h1:before {content:var(--plate);display:block;font:600 11px/1.5 Georgia,serif;color:var(--accent);letter-spacing:.18em;margin-bottom:6px}
+#view-characters {--plate:"01    /    CAST"}
+#view-plot {--plate:"02    /    PLOT"}
+#view-ideas {--plate:"03    /    NOTES"}
+#view-transcription {--plate:"04    /    QUOTES"}
+.page-header>div:last-child {gap:7px!important}
+.page-header .btn,.segmented,.filter-pills .btn {min-height:38px;font-size:13px!important;border-radius:10px}
+.seg-btn {min-height:30px}
+.search-input {min-height:39px;padding-left:36px;background:var(--bg-surface);border-radius:11px}
+.filter-pills .btn {border-color:transparent;background:none;padding-inline:12px;color:var(--text-secondary)}
+.filter-pills .btn.btn-soft {background:var(--accent);color:var(--accent-fg)}
+.filter-pills {gap:3px;max-width:100%}
+.char-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:17px;align-items:start}
+.char-card,.seq-card,.plot-card,.memo-card,.tr-card,.novel-card,.logline-bar {border:1px solid var(--border);border-radius:16px;box-shadow:var(--card-shadow);min-width:0;overflow-wrap:anywhere}
+.char-card {padding:20px;gap:15px}
+.char-avatar {width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 3px var(--bg-surface),0 0 0 4px var(--border)}
+.char-name-row h3 {font-size:18px}
+.char-meta,.char-detail-label,.trait-pill {font-size:12px}
+.char-tagline,.char-detail-text {font-size:14px;line-height:1.7}
+.char-details {gap:12px;padding-top:14px;border-top-style:solid}
+.char-speech {font-size:14px;background:var(--bg-elevated);padding:12px;border:none;border-radius:9px;color:var(--accent)}
+.trait-pill,.memo-tag {border:none;background:var(--accent-soft);color:var(--accent);padding:4px 9px}
+.seq-num {color:var(--accent);border-radius:50%;font:700 17px Georgia,serif;width:35px;height:35px}
+.seq-arrow {padding-left:27px;color:var(--accent)}
+.logline-bar {border-left:4px solid var(--sun);border-radius:4px 14px 14px 4px;padding:16px}
+.seq-card {padding:18px;gap:15px}
+.seq-title-group {flex:1 1 190px}
+.seq-title-group strong {max-width:100%;word-break:break-word}
+.seq-act-select,.seq-controls button {min-height:32px}
+.plot-column {padding:12px;border:none;min-width:0}
+.plot-card h4 {font-size:15px}
+.plot-card p,.plot-col-title span {font-size:13px}
+.memo-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,295px),1fr));gap:16px}
+.memo-card {border-radius:5px 5px 16px 16px;padding:20px;border-top:4px solid var(--sun)}
+.memo-card:nth-child(3n+2) {border-top-color:#7aa79f}
+.memo-card:nth-child(3n) {border-top-color:#869ac0}
+.memo-card-title {font:700 18px/1.5 var(--editor-font)}
+.memo-body {font-size:14px;line-height:1.75}
+.memo-meta {border-top:1px solid var(--border);padding-top:10px;flex-wrap:wrap}
+.tr-card {padding:22px;gap:17px}
+.tr-pages-bar {overflow:auto;scrollbar-width:thin}
+.tr-page-pill {min-height:36px}
+.tr-quote {font:500 18px/1.95 var(--editor-font);position:relative;background:var(--bg-elevated);border:none;padding:21px 20px 20px 54px;border-radius:12px}
+.tr-quote:before {content:"“";position:absolute;top:4px;left:15px;color:var(--sun);font:60px Georgia,serif}
+.tr-note-box {border:0;background:transparent;padding:5px 10px}
+.tr-note-label {font-size:12px}
+.tr-note-text {font-size:14px}
+.memo-empty,.empty-state {border:1px dashed var(--border-strong);line-height:1.8;font-size:14px;word-break:keep-all;padding:40px 23px}
+.bulk-bar {flex-wrap:wrap;gap:7px}
+.is-selected-card,.bulk-selected {outline:2px solid var(--accent);outline-offset:-2px}
+.modal-backdrop {padding:14px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:75}
+.modal-card {max-height:min(90vh,calc(100dvh - 48px));border-radius:22px;box-shadow:var(--shadow-pop)}
+.modal-card.lg {width:min(92vw,820px)!important}
+.modal-card.sm {width:min(94vw,470px)!important}
+.modal-card.xs {width:min(94vw,360px)!important}
+.modal-head,.modal-foot {gap:9px;flex-wrap:wrap;padding:16px 18px}
+.modal-head h3 {letter-spacing:-.025em;font-size:18px}
+.modal-body {padding:20px!important;gap:16px}
+.popover {border-radius:18px;padding:18px;width:340px;top:calc(70px + env(safe-area-inset-top));max-height:calc(100dvh - 120px)}
+.popover-head h3 {font-size:16px}
+.font-opt,.field :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select),.modal-foot .btn {min-height:40px}
+.field textarea {line-height:1.65}
+.novel-grid {gap:16px}
+.novel-card {padding:15px;gap:16px;display:grid;grid-template-columns:74px minmax(0,1fr);align-items:start;overflow:visible;position:relative}
+.novel-card.active {box-shadow:inset 0 0 0 1px var(--accent)}
+.novel-card-body {display:contents}
+.novel-card-top,.novel-card-stats {grid-column:2;min-width:0}
+.novel-card-stats {font-size:12px;gap:4px 9px}
+.novel-card h4 {font-size:18px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.novel-card-foot {grid-column:1/-1;gap:5px;flex-wrap:wrap}
+.novel-card-foot .btn {font-size:12px!important}
+.novel-spine {grid-column:1;grid-row:1/3;width:74px;height:104px;overflow:hidden;position:relative;border-radius:3px 8px 8px 3px;box-shadow:inset 5px 0 #0c111e26,inset 6px 0 #ffffff42,inset 0 -3px #0c111e26,1px 4px 7px #03143225}
+.novel-spine:before {content:'';position:absolute;inset:7px 6px 8px 10px;border:1px solid #ffffec88;border-radius:1px}
+.studio-cover {width:140px;position:absolute;right:0;bottom:18px;color:#fffaeb;--sun:#ffe5ac;opacity:.86}
+.novel-spine:after {content:'✦';color:#fff3cd;position:absolute;top:13px;left:0;width:100%;text-align:center}
+#library-modal .modal-body {background:var(--bg-app)}
+@media(max-width:820px) {
+  .app-shell {padding:0}
+  .topbar {min-height:calc(59px + env(safe-area-inset-top));padding-inline:calc(env(safe-area-inset-left) + 10px) calc(env(safe-area-inset-right) + 10px);gap:5px}
+  .topbar-left {gap:4px}
+  .brand-title {font-size:16px;max-width:none}
+  .brand-btn {gap:6px}
+  .topbar-right {gap:2px}
+  .nav-tabs {
+    position:static;flex-direction:row;flex-shrink:0;order:3;gap:2px;background:var(--bg-surface);border-top:1px solid var(--border);
+    width:100%;padding:5px calc(9px + env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) calc(9px + env(safe-area-inset-left));overflow:visible
+  }
+  .nav-tabs .tab-btn,.nav-tabs .tr-nav-btn {color:var(--text-muted);width:auto;flex:1 1 0;min-height:50px;font-size:11px;gap:3px;border-radius:12px}
+  .nav-tabs .active,.nav-tabs .tr-nav-btn.active {background:var(--accent-soft);color:var(--accent)}
+  .nav-tabs button:hover {color:var(--accent)}
+  .nav-tabs .active:before,.nav-tabs .studio-home,.studio-edition {display:none}
+  .workspace {padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+  .sidebar-novel-bar {min-height:min(32vw,124px)}
+  .sidebar {width:min(88vw,340px)!important;padding-left:env(safe-area-inset-left);z-index:60}
+  .sidebar-backdrop.open {backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .statusbar {min-height:37px;padding:5px 14px;background:var(--bg-surface);font-size:11px}
+  .goal-btn {font-size:11px}
+  .goal-track {width:60px}
+  .goal-btn,.stats-left {gap:7px}
+  .view-scroll {padding:21px 18px 45px}
+  .page-header {gap:13px;padding-bottom:14px;align-items:flex-start}
+  .page-header h1 {font-size:24px}
+  .page-header p {font-size:13px;margin-top:6px}
+  .page-header>div:first-child {flex-basis:100%}
+  .page-header>div:last-child {width:100%;justify-content:space-between}
+  .page-header .btn-accent {margin-left:auto}
+  .container-lg,.container-xl {gap:16px}
+  .search-box:not(.chapter-search) {width:100%}
+  .filter-bar:has(.filter-pills) .search-box {order:-1}
+  .filter-pills {flex-wrap:nowrap;overflow-x:auto;padding:2px 0;scrollbar-width:none}
+  .filter-pills .btn {padding-inline:12px;flex-shrink:0}
+  .modal-card.lg {width:96vw!important}
+  .modal-backdrop {padding:8px}
+  .modal-head,.modal-foot {padding:12px 15px;row-gap:8px}
+  .modal-body {padding:15px!important}
+  .popover {top:calc(60px + env(safe-area-inset-top));max-height:calc(100dvh - 115px)}
+  .editor-toolbar {padding:4px 12px}
+  .editor-toolbar .btn {padding:6px 8px}
+  .manuscript-scroll {padding:0 0 68px;background:var(--bg-surface)}
+  .manuscript-sheet {border:none;padding:34px clamp(20px,5vw,46px) 48px;box-shadow:none}
+  .sheet-meta {margin-bottom:8px}
+  .chapter-title-input {font-size:25px;margin-bottom:24px;padding-bottom:14px}
+  .studio-dawn {width:36%;bottom:-57px}
+}
+body.native-statusbar-active[data-panel=write] .app-shell {padding-bottom:41px}
+body.native-statusbar-active[data-panel=write] .sidebar {padding-bottom:41px}
+body.native-statusbar-active[data-panel=write] .manuscript-scroll {padding-bottom:80px}
+body.native-statusbar-active .modal-backdrop {padding-bottom:46px}
+body.native-statusbar-active #storage-warning {bottom:60px!important}
+@media(max-width:820px) {
+  .native-typing .nav-tabs,.kb-open .nav-tabs {display:none}
+  body.native-statusbar-active .nav-tabs {padding-bottom:5px}
+}
+@media(max-width:680px) {
+  .brand-mark {display:flex;flex-shrink:0;align-items:center;justify-content:center;width:32px;height:36px;border-radius:5px 10px 10px 5px;color:var(--gold);background:var(--ink);box-shadow:inset 3px 0 #ffffff24}
+  .brand-mark .ico {width:20px;height:20px}
+  .sidebar-head {font-size:13px}
+  .editor-toolbar {gap:3px;padding-inline:8px}
+  .editor-toolbar .btn {font-size:12px;padding-inline:6px;gap:4px}
+  .toolbar-group {gap:1px}
+  #chapter-status-select {font-size:12px;padding:5px}
+  #btn-copy-menu .ico-xs {display:none}
+  .dropdown-menu {left:auto;right:-55px}
+  .sheet-ep {font-size:12px}
+  .sheet-ep:before {width:17px;margin-right:7px}
+  .sheet-font-badge {padding-left:10px}
+  .sheet-meta {gap:10px}
+  .manuscript-sheet {padding-top:27px}
+  .studio-dawn {width:42%;max-width:160px;bottom:-53px}
+  .char-card,.seq-card,.memo-card,.tr-card {padding:16px}
+  .seq-card {gap:10px}
+  .seq-num {width:28px;height:28px;font-size:14px}
+  .seq-arrow {padding-left:20px}
+  .tr-quote {padding:18px 16px 18px 43px;font-size:17px}
+  .tr-quote:before {left:10px;font-size:48px}
+  .tr-notes-grid {grid-template-columns:minmax(0,1fr)}
+  .tr-form-row {grid-template-columns:minmax(0,1fr) 104px}
+  .tr-page-pill {flex-shrink:0}
+  .novel-card {padding:13px}
+  .novel-card-foot>div {margin-left:auto}
+  #library-modal .modal-head {position:relative;padding:15px 17px 12px}
+  #library-modal .modal-head>div:last-child {width:100%;justify-content:space-between}
+  #btn-close-library {position:absolute;top:9px;right:11px}
+  #view-plot .segmented {order:4;width:100%}
+  #view-plot .seg-btn {flex:1}
+  .page-header .btn {padding-inline:10px!important}
+  .modal-head>div {max-width:100%;flex-wrap:wrap}
+}
+@media(max-width:370px) {
+  .topbar .brand-mark {display:none}
+  .editor-toolbar .btn {padding-inline:4px;font-size:11.5px}
+  #btn-copy-menu .ico-sm {display:none}
+  #btn-focus-mode {width:29px}
+  .sheet-font-badge {font-size:10px}
+  .goal-track {width:38px}
+  .studio-dawn {width:36%}
+  .page-header .btn {padding-inline:6px!important;font-size:12px!important}
+}
+@media(max-height:500px) {
+  .topbar {min-height:calc(44px + env(safe-area-inset-top))}
+  .editor-toolbar {padding-block:1px}
+  .manuscript-sheet {padding-top:17px}
+  .nav-tabs {padding-block:2px}
+  .nav-tabs .tab-btn,.nav-tabs .tr-nav-btn {flex-direction:row;min-height:35px;gap:5px}
+  .nav-tabs .ico {width:17px;height:17px}
+  .studio-quiet .manuscript-sheet {padding-top:48px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .view-scroll:not(.hidden)>.container-lg,.view-scroll:not(.hidden)>.container-xl,.modal-backdrop:not(.hidden)>.modal-card {animation:appear .18s ease-out}
+  @keyframes appear {from {opacity:0}to {opacity:1}}
+}
+
+@media(max-height:500px) {
+  .sidebar-novel-bar {min-height:62px}
+  .modal-backdrop {padding-top:4px}
+  .modal-head,.modal-foot {padding-block:7px}
+}
+@media(min-width:821px) and (max-height:500px) {
+  .nav-tabs .tab-btn,.nav-tabs .tr-nav-btn {flex-direction:column;flex-basis:51px}
+}
+.studio-turns {max-width:830px;gap:12px;margin:20px auto 0}
+.studio-turns button {display:flex;flex-direction:column;gap:5px;padding:12px 15px;min-width:0;width:50%;border:1px solid var(--border);border-radius:14px;background:var(--bg-surface);align-items:flex-start}
+.studio-turns button:hover {background:var(--accent-soft)}
+.studio-turns small {color:var(--accent);font-size:12px;font-weight:600}
+.studio-turns span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;max-width:100%}
+.studio-turns [hidden],.studio-turns[hidden],.studio-quiet .studio-turns {display:none}
+#next-chapter {margin-left:auto;align-items:flex-end}
+@media(max-width:820px) { .studio-turns {margin:0 18px} }
+</style>
 </head>
 <body data-theme="paper">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#172541"/><stop offset=".49" stop-color="#51638b"/><stop offset=".79" stop-color="#eca886"/><stop offset="1" stop-color="#f7d9a2"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#f9c393"/><stop offset=".3" stop-color="#938799"/><stop offset="1" stop-color="#334669"/>
+    </linearGradient>
+    <path id="pine" d="M0 0 -2 10 -1 9 -5 17 -2 15 -7 24 -3 22 -9 31 -4 30 -11 40 -1 38 -1 44 1 44 1 38 10 40 4 30 8 32 3 21 6 24 2 14 5 17 1 8 3 10Z"/>
+    <path id="glint" d="M0 -5Q0 0 4 0Q0 0 0 5Q0 0 -4 0 Q0 0 0 -5" fill="#fff2ce"/>
+    <symbol id="night-lake" viewBox="0 0 360 146">
+      <path fill="url(#dusk)" d="M0 0h360v146H0z"/>
+      <g fill="#ffedc9"><circle cx="269" cy="48" r="19"/>
+        <path d="M204 61h98l-55 1zM257 57h88l-55 1zM236 71h73l-39 1zM199 64h26l-16 1z"/>
+        <path d="M25 18h1v1h-1zm47 21h1v1h-1zm16-24h1v1h-1zm42 8h1v1h-1zm20 26h1v1h-1zm18-39h1v1h-1zm42 32h1v1h-1zm60-27h1v1h-1zm40 9h1v1h-1zm31-15h1v1h-1zm-15 39h1v1h-1z"/>
+        <use href="#glint" x="221" y="24"/><use href="#glint" transform="translate(332 32) scale(.6)"/>
+      </g>
+      <path fill="#727291" d="M0 61l89-12 90 28 12-4 9 1 10-4 13 5 9-1 23 10 14 1 29-10 10 1 22-10 30-4v51H0"/>
+      <path fill="#44577a" d="M0 44l120 29 19-3 23 4 19 7 20 1 8 4 15-2 17 7 16 4 23-1 32-11 21-4 27-16v50H0"/>
+      <path fill="url(#water)" d="M0 96h360v50H0z"/>
+      <path fill="#ffdfae" d="M259 98h51l-30 1zm12 4h24l-8 1zm4 4h21l-12 1zm-7 4h15l-11 1zm9 2h16l-6 1zm8 4h16l-11 1zm-14 5h18l-8 1zm13 5h9l-4 1z"/>
+      <path fill="#2a3c5c" d="M0 52l42 12 24-2 46 24 40-2 37 12 39 1-44 3 43 3-41 2-42 13-144-4zm360 26-16 2-19 11-38 6 37 1-6 4 42 4"/>
+      <g fill="#14233f">
+        <use href="#pine" x="356" y="34"/><use href="#pine" x="346" y="54"/><use href="#pine" transform="translate(334 69) scale(.7)"/>
+        <path d="M0 103l60-17 42 5 36 12 41 2 20 6 45 9-60 4 20 5 18 2 38 15H0zM360 85l-34 23-22 5 26 2-15 9-24 10-34 12h103z"/>
+        <use href="#pine" x="347" y="77"/><use href="#pine" transform="translate(333 89) scale(.67)"/>
+        <use href="#pine" transform="translate(315 113) scale(.47)"/>
+        <use href="#pine" x="131" y="63"/><use href="#pine" x="148" y="74"/><use href="#pine" x="140" y="79"/>
+        <use href="#pine" transform="translate(199 92) scale(.49)"/><use href="#pine" transform="translate(207 86) scale(.7)"/>
+        <path d="M158 113V98l11-10h15l11 11h-4v14zM182 88v-5h3v9z"/>
+      </g>
+      <path fill="#ffcf7e" d="M163 100h3v5h-3zm5 0h3v5h-3zm12-1h3v5h-3zm5 0h3v5h-3z"/>
+      <path d="M184 81c0-6-12-5-9-10s1-6-4-8" fill="none" stroke="#ffedcb" opacity=".45"/>
+      <path d="M0 0H360V146H0z" fill="url(#shade)"/>
+    </symbol>
+    <linearGradient id="shade"><stop stop-color="#111f3b" stop-opacity=".94"/><stop offset=".68" stop-color="#111f3b" stop-opacity="0"/></linearGradient>
+    <symbol id="dawn" viewBox="0 0 260 92">
+      <circle cx="175" cy="29" r="19" fill="var(--sun)"/>
+      <path fill="currentColor" opacity=".2" d="m12 60 28-7 12 2 21-8 13 1 12-6 10 3 14-6 25 9 12-2 15 4 14-2 14-7 21-1 37-21v54H0z"/>
+      <path fill="currentColor" opacity=".4" d="M0 61l47-5 18-3 13 2 16-5 16 4 14-1 14 5 22 1 29-6 28-8 14 2 29-13v36H0z"/>
+      <path fill="currentColor" opacity=".8" d="m260 26-22 11-13 15-15 2-21 8-43 4 24 1 90-1zM0 56l42 2 22-3 12 4 19 1 18 4 22 2H0"/>
+      <path stroke="currentColor" stroke-width="1" opacity=".55" d="M20 70h83m-30 4h55m-44 7h24m54-9h84m-49 5h51m-74 3h29m-45 6h24m-45-17h12"/>
+      <path d="M147 80h19l-4 3h-11zm9-18v16h-8zm2-6v22h10z" fill="currentColor"/>
+      <path d="M97 16q5-1 8 4 1-4 8-5m-30 12q4 0 6 3 1-3 5-4m24 4q4-1 6 3 2-4 6-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      <g fill="currentColor">
+        <use href="#pine" transform="translate(253 4) scale(1.38)"/><use href="#pine" transform="translate(243 23) scale(.96)"/>
+        <use href="#pine" transform="translate(231 37) scale(.65)"/><use href="#pine" transform="translate(222 32) scale(.74)"/>
+        <path d="M260 54l-64 11 41 4-15 4 38 9z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
   <div class="app-shell">
     <!-- TOP BAR -->
     <header class="topbar">
@@ -1357,7 +1811,7 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
           <span style="min-width:0;display:flex;flex-direction:column;overflow:hidden;">
             <span style="display:flex;align-items:center;gap:5px;min-width:0;">
               <span id="project-title-display" class="brand-title font-serif">안개 낀 항구의 시계공</span>
-              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v41</span>
+              <span id="app-web-version" class="app-ver-badge" title="현재 웹 버전">v42</span>
             </span>
             <span id="storage-warning" role="alert" hidden style="position:fixed;left:5%;right:5%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99999;background:#8c2131;color:white;padding:10px;border-radius:10px;font-size:13px;pointer-events:none">기기 저장 실패 · 닫기 전에 전체 JSON 백업을 저장해 주세요.</span>
         <span id="save-status" class="brand-sub hide-xs">자동 저장됨</span>
@@ -1366,6 +1820,12 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
       </div>
 
       <nav class="nav-tabs" aria-label="주요 메뉴">
+        <button id="studio-home" type="button" class="studio-only studio-home" aria-label="내 서재">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M4 17q9-1 16 6 7-7 16-6v14q-9-1-16 5-7-6-16-5Z M20 23v13M8 22q6 0 9 4m6 0q3-4 9-4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/>
+            <path fill="currentColor" d="M20 3a7 7 0 1 0 6 11A8 8 0 0 1 20 3"/><use href="#glint" x="29" y="8"/>
+          </svg>서재
+        </button>
         <button data-tab="write" class="tab-btn active">
           <span class="ico ico-sm" data-icon="pen-line"></span>
           <span>원고</span>
@@ -1382,9 +1842,11 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
           <span class="ico ico-sm" data-icon="lightbulb"></span>
           <span>아이디어</span>
         </button>
+        <span id="studio-edition" class="studio-edition studio-only">v42</span>
       </nav>
 
       <div class="topbar-right">
+        <button type="button" id="dismiss-keys" class="studio-only btn" aria-label="키보드 닫기">완료</button>
         <button id="btn-open-transcription" class="btn btn-elevated tr-nav-btn" title="필사노트 (인상 깊은 문장 모음)">
           <span class="ico ico-sm" data-icon="book-open"></span>
           <span>필사노트</span>
@@ -1406,6 +1868,7 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
         <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
         <aside id="chapter-sidebar" class="sidebar">
           <div class="sidebar-novel-bar">
+            <svg class="studio-only studio-landscape" aria-hidden="true" viewBox="0 0 360 146" preserveAspectRatio="xMidYMid slice"><use href="#night-lake"/></svg>
             <button id="btn-sidebar-library" class="novel-switch-btn" title="작품 전환 및 새 소설 추가">
               <span id="sidebar-novel-color" class="novel-color-bar" style="background-color:#8A653A;"></span>
               <span style="min-width:0;display:flex;flex-direction:column;">
@@ -1426,6 +1889,11 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
               </button>
             </div>
           </div>
+          <label class="studio-only chapter-search search-box">
+            <span class="ico ico-sm" data-icon="search"></span>
+            <input type="search" id="chapter-search" placeholder="회차 번호, 제목, 상태 검색" aria-label="회차 검색" class="search-input" autocomplete="off"/>
+          </label>
+          <div id="no-match" class="studio-only chapter-items-empty" role="status" hidden>일치하는 회차가 없습니다.</div>
           <div id="ch-bulk-bar" class="bulk-bar compact hidden">
             <span id="ch-bulk-count" style="font-weight:600;color:var(--accent);">0개 선택</span>
             <div style="display:flex;gap:4px;">
@@ -1461,6 +1929,7 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
         </aside>
 
         <main class="editor-main">
+          <button type="button" id="leave-quiet" class="studio-only"><span class="ico ico-sm" data-icon="minimize-2"></span>집중 종료</button>
           <div class="editor-toolbar">
             <div class="toolbar-group">
               <button id="btn-clean-format" class="btn" title="줄바꿈·공백·특수기호를 현재 서식으로 깔끔하게 정리">
@@ -1523,6 +1992,7 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
           <div class="manuscript-scroll">
             <article class="manuscript-sheet">
               <div class="sheet-meta">
+                <svg aria-hidden="true" class="studio-only studio-dawn" viewBox="0 0 260 92"><use href="#dawn"/></svg>
                 <span id="editor-chapter-label" class="sheet-ep">제 1 화</span>
                 <span id="active-font-badge" class="sheet-font-badge">고운바탕 · 17px</span>
               </div>
@@ -1537,6 +2007,10 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
                 spellcheck="false"
               ></div>
             </article>
+            <nav class="studio-only studio-turns" aria-label="회차 이동" hidden>
+              <button type="button" id="previous-chapter" hidden><small>← 이전 화</small><span></span></button>
+              <button type="button" id="next-chapter" hidden><small>다음 화 →</small><span></span></button>
+            </nav>
           </div>
 
           <footer class="statusbar">
@@ -1726,7 +2200,13 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
           <button id="btn-close-type-popover" class="btn btn-icon" style="border:none;background:transparent;"><span class="ico" data-icon="x"></span></button>
         </div>
         <div class="field">
-          <button type="button" id="design-switch" class="btn" style="color:var(--accent);background:var(--accent-soft);border:0;border-radius:10px;font-size:13px;font-weight:600;min-height:36px;padding:7px 12px">기존 UI로</button><small role="status" id="design-notice"></small><label>본문 글꼴</label>
+          <label>화면 디자인 · v42</label>
+          <div class="designs" role="group" aria-label="화면 디자인">
+            <button type="button" data-design-option="studio">달빛 서재</button>
+            <button type="button" data-design-option="new">숲</button>
+            <button type="button" data-design-option="classic">기존 UI</button>
+          </div>
+          <small role="status" id="design-notice"></small><label>본문 글꼴</label>
           <div class="font-list">
             <button data-font="'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', Georgia, serif" data-label="고운바탕" class="font-opt">
               <span style="font-family:'Gowun Batang','AppleMyungjo',serif;">고운바탕</span><small>감성 명조</small>
@@ -2325,7 +2805,7 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
         });
       }
 
-      const APP_WEB_VERSION = 'v41';
+      const APP_WEB_VERSION = 'v42';
       const LIB_STORAGE_KEY = 'seojae_library_v2';
       const LEGACY_STORAGE_KEY = 'seojae_novel_studio_v1';
       const NATIVE_BACKUP_FILE = 'seojae_library.json';
@@ -3303,6 +3783,8 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
         const valid = ['write', 'characters', 'plot', 'ideas', 'transcription'];
         if (!valid.includes(tab)) tab = 'write';
         lib.activeTab = tab;
+        document.body.dataset.panel = tab;
+        if (tab !== 'write') document.body.classList.remove('studio-quiet');
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
         const trBtn = document.getElementById('btn-open-transcription');
         if (trBtn) trBtn.classList.toggle('active', tab === 'transcription');
@@ -3351,7 +3833,7 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
           const totalChars = countNovelChars(nv);
           return `
             <article data-open-novel="${nv.id}" class="novel-card ${active && !nvBulk.active ? 'active' : ''} ${checked ? 'is-selected-card' : ''}">
-              <div class="novel-spine" style="background-color:${nv.color || PALETTE[0]};"></div>
+              <div class="novel-spine" style="background-color:${nv.color || PALETTE[0]};"><svg class="studio-only studio-cover" aria-hidden="true" viewBox="0 0 260 92"><use href="#dawn"/></svg></div>
               <div class="novel-card-body">
                 <div class="novel-card-top">
                   ${nvBulk.active ? `<input type="checkbox" class="bulk-check" data-bulk-novel="${nv.id}" ${checked ? 'checked' : ''} style="margin-top:2px;" />` : ''}
@@ -3967,6 +4449,7 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
 
       // ---- BIND EVENTS ----
             window.__seojaeSetKeyboard = function(offsetPx, durationSec) {
+        document.body.classList.toggle('native-typing', offsetPx > 0);
         var dur = (typeof durationSec === 'number' && durationSec > 0) ? durationSec : 0.25;
         var curve = 'cubic-bezier(0.22, 1, 0.36, 1)';
         var sc = document.querySelector('.manuscript-scroll');
@@ -4027,6 +4510,7 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
             return;
           }
           if (window.innerWidth <= 820) {
+            if (document.documentElement.dataset.design === 'studio') document.body.classList.remove('focus-mode');
             if (document.activeElement && typeof document.activeElement.blur === 'function') {
               document.activeElement.blur();
             }
@@ -4052,6 +4536,10 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
         syncSidebarBackdrop();
 
         document.getElementById('btn-focus-mode').addEventListener('click', () => {
+          if (document.documentElement.dataset.design === 'studio') {
+            if (document.getElementById('storage-warning').hidden) document.body.classList.add('studio-quiet');
+            return;
+          }
           document.body.classList.toggle('focus-mode');
           const iconEl = document.querySelector('#btn-focus-mode [data-icon]');
           if (iconEl) {
@@ -5821,29 +6309,126 @@ html[data-design="new"] .novel-card h4{font-size:17px;letter-spacing:-.025em}
 
 <script>
 (() => {
-  const key = 'seojae_design_v1';
-  const button = document.getElementById('design-switch');
-  const notice = document.getElementById('design-notice');
-  function read(k) { try { return localStorage.getItem(k); } catch { return null; } }
-  function write(k,v) {
-    try { localStorage.setItem(k,v); notice.textContent = ''; }
-    catch { notice.textContent = '이번 실행에만 적용됨'; }
+  const byId = id => document.getElementById(id);
+  const key = 'seojae_design_v2';
+  const notice = byId('design-notice');
+  const designs = [...document.querySelectorAll('[data-design-option]')];
+  const nav = document.querySelector('.nav-tabs');
+  const right = document.querySelector('.topbar-right');
+  const notebook = byId('btn-open-transcription');
+  const sidebar = byId('chapter-sidebar');
+  const search = byId('chapter-search');
+  const chapters = byId('chapter-list');
+  const title = byId('editor-chapter-title');
+  const sheet = document.querySelector('.manuscript-sheet');
+  const studio = () => document.documentElement.dataset.design === 'studio';
+  const leave = () => document.body.classList.remove('studio-quiet');
+  const turns = document.querySelector('.studio-turns');
+  const directions = { 'previous-chapter':'previousElementSibling', 'next-chapter':'nextElementSibling' };
+  for (const [id,side] of Object.entries(directions)) {
+    byId(id).addEventListener('click',()=>{
+      const dest = chapters.querySelector('.chapter-item.active')?.[side];
+      if (!studio() || !dest || !byId('ch-bulk-bar').classList.contains('hidden')) return;
+      resetSearch();
+      dest.click();
+      document.querySelector('.manuscript-scroll').scrollTop = 0;
+      document.querySelector('.chapter-item.active')?.scrollIntoView({block:'nearest'});
+    });
   }
-  function apply(mode) {
+  function filterChapters() {
+    // Disable filtering during multi-select so selection always describes the visible list.
+    const selecting = !byId('ch-bulk-bar').classList.contains('hidden');
+    const current = chapters.querySelector('.chapter-item.active');
+    turns.hidden = !studio() || !current || chapters.childElementCount < 2;
+    if (!turns.hidden) {
+      for (const [id,side] of Object.entries(directions)) {
+        const btn = byId(id);
+        const row = current[side];
+        btn.hidden = !row;
+        if (row) btn.querySelector('span').textContent = row.querySelector('.chapter-name').textContent;
+      }
+    }
+    search.disabled = selecting;
+    if (selecting || !studio()) search.value = '';
+    const term = search.value.toLowerCase().replace(/\s/g,'');
+    if(!term && !chapters.querySelector('.chapter-item.hidden')) {
+      byId('no-match').hidden = true;
+      return;
+    }
+    let count = 0;
+    for (const row of chapters.children) {
+      const value = row.querySelector('.chapter-item-info')?.textContent || '';
+      const hide = !!term && !value.toLowerCase().replace(/\s/g,'').includes(term);
+      row.classList.toggle('hidden',hide);
+      if (!hide) count++;
+    }
+    byId('no-match').hidden = !term || count>0;
+  }
+  new MutationObserver(() => {
+    if (!byId('storage-warning').hidden) leave();
+  }).observe(byId('storage-warning'), {attributes:true,attributeFilter:['hidden']});
+  byId('dismiss-keys').addEventListener('click',() => document.activeElement?.blur());
+  const resetSearch = () => { if(search.value) {search.value='';filterChapters();} };
+  search.addEventListener('input',filterChapters);
+  new MutationObserver(filterChapters).observe(chapters,{childList:true});
+  for(const id of ['btn-add-chapter','btn-toggle-sidebar','btn-sidebar-library','btn-open-library','sidebar-backdrop']) {
+    byId(id).addEventListener('click',resetSearch);
+  }
+  chapters.addEventListener('click',e=>{if(!e.target.closest('button')) resetSearch()});
+  const ctx = document.createElement('canvas').getContext('2d');
+  function fitArt() {
+    if (!studio() || !title.clientWidth || !ctx) return;
+    const s=getComputedStyle(title);
+    ctx.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;
+    const width=ctx.measureText(title.value||title.placeholder).width;
+    sheet.classList.toggle('long-title',width>title.clientWidth*.59);
+  }
+  new ResizeObserver(fitArt).observe(title);
+  title.addEventListener('input',fitArt);
+  document.fonts?.ready.then(fitArt);
+  new MutationObserver(fitArt).observe(byId('editor-chapter-label'),{childList:true});
+  function layout(mode) {
+    leave();
     document.documentElement.dataset.design = mode;
-    button.textContent = mode === 'new' ? '기존 UI로' : '숲 UI로';
+    byId('studio-css').media = studio() ? 'screen' : 'not all';
+    for(const btn of designs) btn.setAttribute('aria-pressed',String(btn.dataset.designOption===mode));
+    if(studio()) {
+      document.querySelector('.app-shell').append(nav);
+      byId('studio-edition').before(notebook);
+    } else {
+      right.before(nav);
+      right.prepend(notebook);
+    }
+    filterChapters();
+    requestAnimationFrame(fitArt);
   }
-  apply(read(key) === 'classic' ? 'classic' : 'new');
-  button.addEventListener('click', () => {
-    const next = document.documentElement.dataset.design === 'new' ? 'classic' : 'new';
-    apply(next);
-    write(key,next);
+  let mode;
+  try { mode=localStorage.getItem(key); } catch {}
+  layout(designs.some(b=>b.dataset.designOption===mode)?mode:'studio');
+  for(const btn of designs) btn.addEventListener('click',()=>{
+    const choice=btn.dataset.designOption;
+    layout(choice);
+    try {localStorage.setItem(key,choice);notice.textContent='';}
+    catch {notice.textContent='이번 실행에만 적용됨';}
   });
-  const ctx = document.getElementById('context-mode');
-  if (ctx) {
-    ctx.checked = read('kakuyomu_context_v1') !== 'off';
-    ctx.addEventListener('change', () => write('kakuyomu_context_v1',ctx.checked ? 'on' : 'off'));
+  byId('studio-home').addEventListener('click',()=>byId('btn-open-library').click());
+  byId('leave-quiet').addEventListener('click',leave);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')leave()});
+  function updateTabs() {
+    for (const btn of nav.querySelectorAll('.tab-btn,.tr-nav-btn')) {
+      if (btn.classList.contains('active')) btn.setAttribute('aria-current','page');
+      else btn.removeAttribute('aria-current');
+    }
   }
+  new MutationObserver(updateTabs).observe(document.body,{attributes:true,attributeFilter:['data-panel']});
+  updateTabs();
+  const small=matchMedia('(max-width:820px)');
+  small.addEventListener('change',()=>{
+    if(studio() && small.matches) {
+      document.body.classList.remove('focus-mode');
+      sidebar.classList.add('mobile-hidden');
+    }
+  });
 })();
 </script>
 </body>
